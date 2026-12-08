@@ -41,7 +41,7 @@
     ],
     "file": "0001-bulbasaur.png",
     "portrait": "bulbasaur",
-    "hash": "88d700331bc6d4927d015ff95e5d586c5de0ebb779460ee1d6f0668c4c36a890"
+    "hash": "5d5f1c9cc182ca6270273728b2e5a829b364b354296ceb120135c5bed354dc2b"
   },
   "0002-ivysaur": {
     "number": 2,
@@ -86,7 +86,7 @@
     ],
     "file": "0002-ivysaur.png",
     "portrait": "ivysaur",
-    "hash": "875bfe6641faac031db4823eba55e768fd8a4c1d69c0652bd4201b8cd5aca563"
+    "hash": "5036702ed20a03ec88a239cce93e1f233b71cd2aa0e30cad3c32e7d3875bb84e"
   },
   "0003-venusaur-m": {
     "number": 3,
@@ -141,7 +141,7 @@
     ],
     "file": "0003-venusaur-m.png",
     "portrait": "venusaur-mega",
-    "hash": "aca240ae4a7939e2110dd18399b00ef8944113d7a349561dad260a0c24b18fe1"
+    "hash": "de443eb9bffcde5a1248fc5c34e0e00d476c80e3af1ccde9c5397e095d77059e"
   },
   "0003-venusaur": {
     "number": 3,
@@ -187,7 +187,7 @@
     ],
     "file": "0003-venusaur.png",
     "portrait": "venusaur",
-    "hash": "7a34fc8ae4fe8f100084bf67e4f304d55572a6b5a697f21e85221ec9ca2083d1"
+    "hash": "3fd52cb365c355cd5e1c76747a0e8abef065396aaed161f6e4de3c7822e9f694"
   },
   "0004-charmander": {
     "number": 4,
@@ -228,7 +228,7 @@
     ],
     "file": "0004-charmander.png",
     "portrait": "charmander",
-    "hash": "df3232fe2a5ec2469999c903c275a5d249814dc809591f8a53f83238f3783208"
+    "hash": "4279e97591cfc77b819c3394fd14af38adc4f5e60717d2033ddea064d998658a"
   },
   "0005-charmeleon": {
     "number": 5,
@@ -271,7 +271,7 @@
     ],
     "file": "0005-charmeleon.png",
     "portrait": "charmeleon",
-    "hash": "9a8bd393769c719835627d514104567f8f5ae3dd676b33aa650ffe0c6bf6a2c4"
+    "hash": "e27df5a8a53fc106b8c29bdeaa12e4a9d472e314fe4e5382cdd3f3f224efd8d7"
   },
   "0006-charizard-m": {
     "number": 6,
@@ -325,7 +325,7 @@
     ],
     "file": "0006-charizard-m.png",
     "portrait": "charizard-mega-x",
-    "hash": "77617f48a9b76aa7651926799f708b4760d1a0db8b4b42954a7e9fcded74b4f9"
+    "hash": "1f267ef1c8b96e9b0c0fead345362aec4096d7407f3375bf587fccab32382bee"
   },
   "0006-charizard": {
     "number": 6,
@@ -370,7 +370,7 @@
     ],
     "file": "0006-charizard.png",
     "portrait": "charizard",
-    "hash": "eb5aad30bd31b8e0f95b54ec892088d15d9283794cdf0882c6111642d17e19e5"
+    "hash": "21d000a10f3a28fe4dcd511dae6c853435b4d95bcfc21fb35f58fe387f2b2918"
   },
   "0007-squirtle": {
     "number": 7,
@@ -411,7 +411,7 @@
     ],
     "file": "0007-squirtle.png",
     "portrait": "squirtle",
-    "hash": "7b0db475caa5f041db787487d4ceffcfaf8e131aba56bdfff696e1e2ac5ca709"
+    "hash": "40a367cd5d5d1716fe5145bc6fda4a87dcd24b6b68f3de1b23fc6bf17662af0f"
   },
   "0008-wartortle": {
     "number": 8,
@@ -455,7 +455,7 @@
     ],
     "file": "0008-wartortle.png",
     "portrait": "wartortle",
-    "hash": "1cde22030c5e95ec21ca02587383d1d021a86ae0aa555e20d3d58d512de1735f"
+    "hash": "84ffbe5999f76d62b59b4883710aedbc639fc80424f076c746f838f41c7299a0"
   },
   "0009-blastoise-m": {
     "number": 9,
@@ -507,7 +507,7 @@
     ],
     "file": "0009-blastoise-m.png",
     "portrait": "blastoise-mega",
-    "hash": "4697c13132c8a84b5565fb3b2cd215805a6d9ec640a86489f99b028e69e1b1b3"
+    "hash": "5d9f0f49f699b0b14e52f92685423d1d150b5c53044f2c0ec8a6daa7c5bd99db"
   },
   "0009-blastoise": {
     "number": 9,
@@ -551,7 +551,7 @@
     ],
     "file": "0009-blastoise.png",
     "portrait": "blastoise",
-    "hash": "604f0254dbc2d827e5038fb178dce71784206f9cecc91dfeb80babeadeb581ae"
+    "hash": "aeb2a9dcb341faa6e3e3d59d500dba7a48367f707bb65c52a7455bbf5241fefd"
   },
   "0010-caterpie": {
     "number": 10,
@@ -590,7 +590,7 @@
     ],
     "file": "0010-caterpie.png",
     "portrait": "caterpie",
-    "hash": "9dd3dd952a088aa66e455555f41d6db4cbf08f77501e49d5cc890cc5763dd675"
+    "hash": "902fa64b378a772e9c65dcbbddd41d937f224f038f646a37ca874a75f484af66"
   },
   "0011-metapod": {
     "number": 11,
@@ -622,7 +622,7 @@
     ],
     "file": "0011-metapod.png",
     "portrait": "metapod",
-    "hash": "d886a036b5cf73a7974b635b698972b2738cc9898ec055fc25e256a6ccfe1a6a"
+    "hash": "631d233ec57c96e032f49c933313bb638342f6a4624180b2aec707a383fb77f0"
   },
   "0012-butterfree": {
     "number": 12,
@@ -664,7 +664,7 @@
     ],
     "file": "0012-butterfree.png",
     "portrait": "butterfree",
-    "hash": "68f60ae4acf37bb00cbf3b25bd9346ffc4648da611c0521e0778860f5c4e358b"
+    "hash": "b9f5572211a244dc4db2df73f8e6045b4b3433bcd4997c0ccdd17a6e10a2de9a"
   },
   "0012-butterfree-m": {
     "number": 12,
@@ -717,7 +717,7 @@
     ],
     "file": "0012-butterfree-m.png",
     "portrait": null,
-    "hash": "5be157bd9c76ea636c936b8acb26adc49c3a77a75b87707f11c2f06993ce2491"
+    "hash": "6a3270febbc8e562c571bc45da348ed7c46bab44aa61bcb9f36cd58172b53c7c"
   },
   "0013-weedle": {
     "number": 13,
@@ -757,7 +757,7 @@
     ],
     "file": "0013-weedle.png",
     "portrait": "weedle",
-    "hash": "7c1abd09bf7401d811dc12be8710645b5c7809c71d450aaac80395b3dbf8b8d9"
+    "hash": "7d39f1c6a4c3dec08bb3f6705a4593ad88b542275eee44ecc859f9be5ebbbef7"
   },
   "0014-kakuna": {
     "number": 14,
@@ -790,7 +790,7 @@
     ],
     "file": "0014-kakuna.png",
     "portrait": "kakuna",
-    "hash": "0f9eddfbe43fdae9640f27f7212225e3e0d5cac120f91342a7836158378eef2a"
+    "hash": "68273fdea120940bb59d031ab517237a42514cc66049d567c99f59e50df8c078"
   },
   "0015-beedrill": {
     "number": 15,
@@ -832,7 +832,7 @@
     ],
     "file": "0015-beedrill.png",
     "portrait": "beedrill",
-    "hash": "4556225ee847f13de2c2370d2e865ff2ec9f27005102d98713afab433a9eedd8"
+    "hash": "bc38296f42dbcd6170a2db95a6eef88685667507033250f2680132c0d3ee7661"
   },
   "0015-beedrill-m": {
     "number": 15,
@@ -888,7 +888,7 @@
     ],
     "file": "0015-beedrill-m.png",
     "portrait": "beedrill-mega",
-    "hash": "f3d67c6ce75c8e30ca0bfca24d4e172763af41b325f94ae0fb5f6394f061d0db"
+    "hash": "5d718805d139c7d9a34e312e8c333d8a8099925cfc449e448bb4233e8d90e25b"
   },
   "0016-pidgey": {
     "number": 16,
@@ -930,7 +930,7 @@
     ],
     "file": "0016-pidgey.png",
     "portrait": "pidgey",
-    "hash": "b19659d40cfc615b8183b78db685795ff30b2f962d5ea9e486451a7b9934b247"
+    "hash": "a7c6f45714cc9d9263c2f9ba1f0108e0ce864847fca5d5213fea83f63661afaa"
   },
   "0017-pidgeotto": {
     "number": 17,
@@ -972,7 +972,7 @@
     ],
     "file": "0017-pidgeotto.png",
     "portrait": "pidgeotto",
-    "hash": "1e3b6abac788a75e75da1db561885bfe0b89ae74ef0e7d492b547b117c99c557"
+    "hash": "7ec4fa373567779a99ddde88f8e266ace4c45f39124a3ac986b43daae729c6bc"
   },
   "0018-pidgeot-m": {
     "number": 18,
@@ -1028,7 +1028,7 @@
     ],
     "file": "0018-pidgeot-m.png",
     "portrait": "pidgeot-mega",
-    "hash": "b0ce60b70be7c0e5c37f04628a26be58a2b5a2ce86bcef2ea7f52dfdeb611cc0"
+    "hash": "0bf2806f6501490d0efadc18f702b12a7dd7c0c450786038ec23c411a637407f"
   },
   "0018-pidgeot": {
     "number": 18,
@@ -1072,7 +1072,7 @@
     ],
     "file": "0018-pidgeot.png",
     "portrait": "pidgeot",
-    "hash": "1ad8b39a4f98cd3fad35376cf780f2ba47530850167f37f97538f52de70a2301"
+    "hash": "5cc7ca816c9c5b04d0f9efbf36c0473c2c6a7d8b4bebfade4dc4044adf20561a"
   },
   "0019-rattata-r": {
     "number": 19,
@@ -1116,7 +1116,7 @@
     ],
     "file": "0019-rattata-r.png",
     "portrait": "rattata-alola",
-    "hash": "ef65938dc83f0ba23a1bb1861abea8812af6e2b992ef6fe1a24d5aea8a58c054"
+    "hash": "b2231c75244eba020a8c982bc1d2cd8bd5fd8883d4239440dd108366820b21d9"
   },
   "0019-rattata": {
     "number": 19,
@@ -1159,7 +1159,7 @@
     ],
     "file": "0019-rattata.png",
     "portrait": "rattata",
-    "hash": "badb61df13602cd2b0a56223dff2cfdeadc9ec5afd59129384d9998e5143140d"
+    "hash": "480b6eb85f49402b3cf0594d82bc9928d32d37798e03ad97b0cb4fab3ce21341"
   },
   "0020-raticate-r": {
     "number": 20,
@@ -1203,7 +1203,7 @@
     ],
     "file": "0020-raticate-r.png",
     "portrait": null,
-    "hash": "db7e5f543a9b23b4bf692551da4073050559edaa37a9863fe8b7458e8f2d7ec2"
+    "hash": "64baaef69c234b1b6a4198b974607a192f55e002492bdd39244394e7a7f6856f"
   },
   "0020-raticate": {
     "number": 20,
@@ -1244,7 +1244,7 @@
     ],
     "file": "0020-raticate.png",
     "portrait": "raticate",
-    "hash": "8a5b4b41886eac5532602d39f20a91fe34eac8924a6e39f9a8cc90bf8c6d6235"
+    "hash": "b53eea11cc1549dd06e5f365a407dac2a84f89694189506eaf4595219e960040"
   },
   "0021-spearow": {
     "number": 21,
@@ -1285,7 +1285,7 @@
     ],
     "file": "0021-spearow.png",
     "portrait": "spearow",
-    "hash": "d36d19369039742c395984853cf81045f4393ef4ce679abc73a4fcc43c9d68c7"
+    "hash": "b5e8426fa8df6c8d05a29f0ce195785813bfddf7ad27d8194c419c5caeae40de"
   },
   "0022-fearow": {
     "number": 22,
@@ -1329,7 +1329,7 @@
     ],
     "file": "0022-fearow.png",
     "portrait": "fearow",
-    "hash": "f5e71154aabb665669d483cbf612b840837cb45ec2bd84c005454e44e916b4c8"
+    "hash": "6fd506d2fd98bce136876a3c16bdf25977508ab987957b1580148aec126cc12b"
   },
   "0023-ekans": {
     "number": 23,
@@ -1374,7 +1374,7 @@
     ],
     "file": "0023-ekans.png",
     "portrait": "ekans",
-    "hash": "0dcc7db5528fc13fe2ccff063b8b483a36d254fd03a2c6ee0a987a7722c024f1"
+    "hash": "afdebfb79e5101018e85ad72e949dfb1c55d8c700c884eb30cb9c45837a03e33"
   },
   "0024-arbok": {
     "number": 24,
@@ -1420,7 +1420,7 @@
     ],
     "file": "0024-arbok.png",
     "portrait": "arbok",
-    "hash": "8046b832ceabad8e0524d63631e4062cb9e0f001f1f8cbc782c43ac7194e758b"
+    "hash": "09eb98759bc559aff788694b021f262310717613799ff2ff8f489cb19bbe0802"
   },
   "0025-pikachu": {
     "number": 25,
@@ -1463,7 +1463,7 @@
     ],
     "file": "0025-pikachu.png",
     "portrait": "pikachu",
-    "hash": "3ab8be76a5c58a1716fd5bca375527e4345fbeffb8579732243ded1943f07195"
+    "hash": "1a1e7c2590cd59020b1f572d22593899ed383327695599a60e0bc4a5407ba0be"
   },
   "0026-raichu-r": {
     "number": 26,
@@ -1506,7 +1506,7 @@
     ],
     "file": "0026-raichu-r.png",
     "portrait": "raichu-alola",
-    "hash": "8fb78ea191efe88625650a238dd407a6b1e5ec7c381de429a9bcb37847e55a5f"
+    "hash": "e307ef3e7216786eea380fb6bfa9502380c4790050ce7b118635c01641c4278e"
   },
   "0026-raichu": {
     "number": 26,
@@ -1551,7 +1551,7 @@
     ],
     "file": "0026-raichu.png",
     "portrait": "raichu",
-    "hash": "fde8c038f92f7781c3d6163971cac81a2696e402cd393e7abba9e1099668c84c"
+    "hash": "a8cd521f504ef622255ef2f4d55ada83fa4090c8f9e874de9ecc2a7be93bc475"
   },
   "0027-sandshrew-r": {
     "number": 27,
@@ -1597,7 +1597,7 @@
     ],
     "file": "0027-sandshrew-r.png",
     "portrait": "sandshrew-alola",
-    "hash": "03be82b334e8e320504a155a1a2fe1b0932b23c02a14c28b167c0a729bcafd54"
+    "hash": "6460045dbdf5e8bb8a3bcb9b5e35fafda031ddb1123097500b08b3099844131f"
   },
   "0027-sandshrew": {
     "number": 27,
@@ -1641,7 +1641,7 @@
     ],
     "file": "0027-sandshrew.png",
     "portrait": "sandshrew",
-    "hash": "b18097b68d47fb021a7c0311c67536d37341890b329ab52286443d3a4e3c1c3e"
+    "hash": "536112624f4e073af5df8d9d6e2ed9ac33709ab61354651286b07aafb5b5c12d"
   },
   "0028-sandslash-r": {
     "number": 28,
@@ -1684,7 +1684,7 @@
     ],
     "file": "0028-sandslash-r.png",
     "portrait": "sandslash-alola",
-    "hash": "209bc98639f66eed72b9220b6b452de160771329c2764fbfa203d3cc52f05404"
+    "hash": "281c7779d22de46d3e08679174377cfe61a941e5d2678f50e496b8e49e58186e"
   },
   "0028-sandslash": {
     "number": 28,
@@ -1728,7 +1728,7 @@
     ],
     "file": "0028-sandslash.png",
     "portrait": "sandslash",
-    "hash": "2a13eb391271cec279282eb732d23c0b20716effed070bc69ab9c3a02cfd8094"
+    "hash": "9931f27fdc156a0b4a350624b5f38a8f44be5db7294ba15f3f0bc80fde776abc"
   },
   "0029-nidoran-f": {
     "number": 29,
@@ -1767,7 +1767,7 @@
     ],
     "file": "0029-nidoran-f.png",
     "portrait": "nidoran-f",
-    "hash": "9ac74f1a58f975bfd0aa31ad3c91f92379b2170acec05d246653be19a8a52254"
+    "hash": "f6317b3dba0de99af2bd0ad7d1e1335c5890623fba013895bdb9bb97de1184e6"
   },
   "0030-nidorina": {
     "number": 30,
@@ -1811,7 +1811,7 @@
     ],
     "file": "0030-nidorina.png",
     "portrait": "nidorina",
-    "hash": "bc4593b794aa7e4b1bd72f828e7e60d6d1f281e78976edd7b25d27cd84f0a04d"
+    "hash": "e75da0870291e836a9b4b457cd8a58fe035d8410dd2604b5c731310b93617fad"
   },
   "0031-nidoqueen": {
     "number": 31,
@@ -1858,7 +1858,7 @@
     ],
     "file": "0031-nidoqueen.png",
     "portrait": "nidoqueen",
-    "hash": "e52e96655f18aec718dffa59338afa4572005a93e49b64fd03f84444e2cbb9e6"
+    "hash": "db96c1df6ee8508454ecd5537958259d17f98328a89a414e4a19bd74e1dfab66"
   },
   "0032-nidoran-m": {
     "number": 32,
@@ -1897,7 +1897,7 @@
     ],
     "file": "0032-nidoran-m.png",
     "portrait": "nidoran-m",
-    "hash": "afa5013d7c6a10d1fd5256d31795576daf54708db4492bfdf9df38045d47734f"
+    "hash": "d912be93e3b83e651d5afca328ed4a7d80dd4c1cb75ceade90f9995fa31ba0f5"
   },
   "0033-nidorino": {
     "number": 33,
@@ -1941,7 +1941,7 @@
     ],
     "file": "0033-nidorino.png",
     "portrait": "nidorino",
-    "hash": "72afb9e59172548126d06ee4adbb9652811337dfe61970d6bc41ea3158081d65"
+    "hash": "fea4bf63e9d1a9991ccee8a0fc5b9b79bdad9d908edeae94667d5e4f59986960"
   },
   "0034-nidoking": {
     "number": 34,
@@ -1986,7 +1986,7 @@
     ],
     "file": "0034-nidoking.png",
     "portrait": "nidoking",
-    "hash": "68ee2c128e256054c113095224b77ed7ad16fc0c2ee264ce26cd0891d24ae505"
+    "hash": "f5419ae6e58d2537d9c9a700a49baa7f1142f6e4d244375d5029cc7374b06d79"
   },
   "0035-clefairy": {
     "number": 35,
@@ -2029,7 +2029,7 @@
     ],
     "file": "0035-clefairy.png",
     "portrait": "clefairy",
-    "hash": "b8f3dc0842fbcbc149872e1b0ca17317c9a7310023f7de65bf414a756c7d8396"
+    "hash": "0d3b997157fa89b24b0050bd1c39528a33f7235611a5bcbd3358c568ec2e2d1d"
   },
   "0036-clefable": {
     "number": 36,
@@ -2072,7 +2072,7 @@
     ],
     "file": "0036-clefable.png",
     "portrait": "clefable",
-    "hash": "62b90e64855776f7ba1e9e3c029c4bff2d49edeaa88aa7a6dde7b3738d60f3e1"
+    "hash": "d3c90b07a1faa5d35c273cfdefc8d9091a8a6b95f610e9f0ee04cad4315e9082"
   },
   "0037-vulpix": {
     "number": 37,
@@ -2114,7 +2114,7 @@
     ],
     "file": "0037-vulpix.png",
     "portrait": "vulpix",
-    "hash": "83ac3cdf96353dccd395f796402296992f321dfac28a63e086be130e244ae58d"
+    "hash": "19137ec90e8d56e61a860417128758b2de4c737a43b22d8eb54bdcf2698dbd70"
   },
   "0037-vulpix-r": {
     "number": 37,
@@ -2156,7 +2156,7 @@
     ],
     "file": "0037-vulpix-r.png",
     "portrait": null,
-    "hash": "ebb6c95bc8e88b9b1a00f233731ed3f0d246e5d088e08c2e3f3d219a194f8253"
+    "hash": "f81dba895866c0bf155daa6e0f9207f52029054ea9d35ab1a0e9868f476a9574"
   },
   "0038-ninetales": {
     "number": 38,
@@ -2200,7 +2200,7 @@
     ],
     "file": "0038-ninetales.png",
     "portrait": "ninetales",
-    "hash": "82ba52e8a4077922ec225af04cec6e76c064aa13c4b7523bf54eaab9748237ff"
+    "hash": "5ea37d61a7dcc0cca19eef71774297b95360328b78f95242606a620a5ee24369"
   },
   "0038-ninetales-r": {
     "number": 38,
@@ -2244,7 +2244,7 @@
     ],
     "file": "0038-ninetales-r.png",
     "portrait": "ninetales-alola",
-    "hash": "61b4f9797dc78243081fd57e20ca2dcebe6592b80fb8825337272783b9d7dac8"
+    "hash": "a5d29f8fca21276410e4ab01d3c41848ed8806964e43f2f41e318dc4b21f8c77"
   },
   "0039-jigglypuff": {
     "number": 39,
@@ -2289,7 +2289,7 @@
     ],
     "file": "0039-jigglypuff.png",
     "portrait": "jigglypuff",
-    "hash": "786c519043e6cdd7ad5571e7eb73bd0e10c4d73f91114b2a2921181ced152207"
+    "hash": "42640c290ecfc61c6e34f44077ca137d42f0c6c17908c8eabc544aff0ad219bb"
   },
   "0040-wigglytuff": {
     "number": 40,
@@ -2333,7 +2333,7 @@
     ],
     "file": "0040-wigglytuff.png",
     "portrait": "wigglytuff",
-    "hash": "4728e74d7f4f95a3a2bd785ce5f2d13a18aef8488059e994cf8de9b65ecfd43a"
+    "hash": "17f0ae652899140db5beb8fc7de13f8b22f964050728ef5ee5d907695693ff14"
   },
   "0041-zubat": {
     "number": 41,
@@ -2377,7 +2377,7 @@
     ],
     "file": "0041-zubat.png",
     "portrait": "zubat",
-    "hash": "ac526ceba67b2c18a11dcc74e81e08c931b2396e2bec4efa2cbc5357fe791782"
+    "hash": "87f1991e5139559001b4c14e2aa0937a9292deb84039f4ceef15385fb9a57f45"
   },
   "0042-golbat": {
     "number": 42,
@@ -2421,7 +2421,7 @@
     ],
     "file": "0042-golbat.png",
     "portrait": "golbat",
-    "hash": "6ebba9b3f8321a1233d8b8a8de512b23800e4a9b4d113254806b7997ed492f35"
+    "hash": "48c1b5ff147aee64d34e91bd66123489a41fa8099f1595e664c6a85343918969"
   },
   "0043-oddish": {
     "number": 43,
@@ -2465,7 +2465,7 @@
     ],
     "file": "0043-oddish.png",
     "portrait": "oddish",
-    "hash": "bc0726ccf70edc111f64f54d0c7fe85f6e11cadc5445275be954540213c96d80"
+    "hash": "b791044300f7d0169c0789f0672f87e1bd670478077357ff961203e3ec19f4c3"
   },
   "0044-gloom": {
     "number": 44,
@@ -2509,7 +2509,7 @@
     ],
     "file": "0044-gloom.png",
     "portrait": "gloom",
-    "hash": "a3a793825e2e3a87bd6ea91fed7bbe218fda209579ef58548422c552567a642b"
+    "hash": "31b5867889a4bcf9e087a751e79f7f91a77f0934bf22efea148dc7d64a3f2577"
   },
   "0045-vileplume": {
     "number": 45,
@@ -2553,7 +2553,7 @@
     ],
     "file": "0045-vileplume.png",
     "portrait": "vileplume",
-    "hash": "309f0fb3ea5353f46733afaba925e9a318fc2931d8d0ab26709d6309784adbbf"
+    "hash": "2d1ca1b3237d05ba69beaef0fabeff5d488c41031b8a65d49b3f0873dc16bfe4"
   },
   "0046-paras": {
     "number": 46,
@@ -2597,7 +2597,7 @@
     ],
     "file": "0046-paras.png",
     "portrait": "paras",
-    "hash": "826c7a0ac019e73a26bcd47b86861bd7e11e30ac659945d14a75c68bcfed49a3"
+    "hash": "f6eba459cb74a740ab5500c4d16501760f435c52c8de47362f779c02e8189645"
   },
   "0047-parasect": {
     "number": 47,
@@ -2641,7 +2641,7 @@
     ],
     "file": "0047-parasect.png",
     "portrait": "parasect",
-    "hash": "793f0c6ab03e9bf90bc1052742950d3017a55ed30b6805c723fb6dc0d44694cc"
+    "hash": "72f25bfbaaf6880ae93c77bede9d9b77a2db192b60c83e05d7e236c5c87f2337"
   },
   "0048-venonat": {
     "number": 48,
@@ -2686,7 +2686,7 @@
     ],
     "file": "0048-venonat.png",
     "portrait": "venonat",
-    "hash": "79875aeccd09c3ff8d954b924748e116fbf054abf89539caa747c47dcc715b3b"
+    "hash": "301d234f4d61605af4d63a4b303749febd9e4256cafbb3076dfea60b69f41bd5"
   },
   "0049-venomoth": {
     "number": 49,
@@ -2732,7 +2732,7 @@
     ],
     "file": "0049-venomoth.png",
     "portrait": "venomoth",
-    "hash": "f951a29c15b1768a65a02065140f67df1884273bdd385d0e181524500ec72d54"
+    "hash": "0054740fea3460b09d247f5f1cac7fdf9c198a65fd28c868c9d4f54751231f47"
   },
   "0050-diglett-r": {
     "number": 50,
@@ -2776,7 +2776,7 @@
     ],
     "file": "0050-diglett-r.png",
     "portrait": "diglett-alola",
-    "hash": "4e71a8b75072fc246e19f65cbd829efe2c42b774b06319134bce51694ed1146b"
+    "hash": "1e58e6e47c91759d226326ac6bf918119939b3c628f4b3c954ab2bd0c8309c2a"
   },
   "0050-diglett": {
     "number": 50,
@@ -2819,7 +2819,7 @@
     ],
     "file": "0050-diglett.png",
     "portrait": "diglett",
-    "hash": "7b8a31ecb011f4ee84f04b45098fd31eaf860cbeb631cf2bf76677af3ccf49b8"
+    "hash": "f7ef8f9fa943ac5e6a3a981c29ad75dffdac1c59e9bdb8e436984db3742fc75e"
   },
   "0051-dugtrio-r": {
     "number": 51,
@@ -2863,7 +2863,7 @@
     ],
     "file": "0051-dugtrio-r.png",
     "portrait": "dugtrio-alola",
-    "hash": "79ee3ef64a8a68e0b2cb4455d806ddeae035b377f3a7a0e340b7d2e94da12ee3"
+    "hash": "6f5dc9525d58aaf1a68b150289f9e7d7d88374f94d1f432a1ac3aa71a419c08b"
   },
   "0051-dugtrio": {
     "number": 51,
@@ -2907,7 +2907,7 @@
     ],
     "file": "0051-dugtrio.png",
     "portrait": "dugtrio",
-    "hash": "ea4454fb07b8930e054aa5647c273b98446310aa4dbf7c64538bf270dd806ca1"
+    "hash": "25932daf8aa0ba38141c0d8eaf9a049154989b051b5bec88c82e7b7a0a30f032"
   },
   "0052-meowth": {
     "number": 52,
@@ -2950,7 +2950,7 @@
     ],
     "file": "0052-meowth.png",
     "portrait": "meowth",
-    "hash": "3df78cf8c691b4adc5fea1e890e3ad8a3fe54c704ba45c7af2056619b5ebef7a"
+    "hash": "9eef5070734a345d3722d3e0f50c9495ff620a6fb4026f96860ce2317a33ad03"
   },
   "0052-meowth-r": {
     "number": 52,
@@ -2993,7 +2993,7 @@
     ],
     "file": "0052-meowth-r.png",
     "portrait": "meowth-alola",
-    "hash": "6ad01c04ff618885a99968457ec1de574e5e4364e153631a0f6e7b1fa82573ac"
+    "hash": "26a274c9114d94e2858ad65e57fa7b9097b364dbdf4afe26a7e2310b0c34471c"
   },
   "0052-meowth-r2": {
     "number": 52,
@@ -3036,7 +3036,7 @@
     ],
     "file": "0052-meowth-r2.png",
     "portrait": "meowth-galar",
-    "hash": "77ddeaf15c2219da624de06528b6da2c28cd64e5146ed87f1e2d174ca5aa5294"
+    "hash": "d47d6fbe492d66f70572ad6cb3303096039232d418136929036ec2134f6bfa80"
   },
   "0053-persian": {
     "number": 53,
@@ -3079,7 +3079,7 @@
     ],
     "file": "0053-persian.png",
     "portrait": "persian",
-    "hash": "ccaa2341609eea760148d3c9def312d46eddaee1f66a78a78b2a9095fede1419"
+    "hash": "7967999f9cd5844b28e9fd643af1c4bb7f96a08ed5984acc2499a90942412b94"
   },
   "0053-persian-r": {
     "number": 53,
@@ -3124,7 +3124,7 @@
     ],
     "file": "0053-persian-r.png",
     "portrait": "persian-alola",
-    "hash": "35d7492416b937f84e35b1eab78b6661b3add4aec6f50d7eb5637ea769793939"
+    "hash": "8cc5159976d5be6953cb203ce2d9254549a89193686b1018eac2c1a62e952698"
   },
   "0054-psyduck": {
     "number": 54,
@@ -3169,7 +3169,7 @@
     ],
     "file": "0054-psyduck.png",
     "portrait": "psyduck",
-    "hash": "98fd6490e8c5c8d5e086de85dc7cbce2a71c0611141dada870faa144742e9991"
+    "hash": "6bae87004a699da1cec84862b79548db9dd96ab56e0d81601c9f6659b9919350"
   },
   "0055-golduck": {
     "number": 55,
@@ -3214,7 +3214,7 @@
     ],
     "file": "0055-golduck.png",
     "portrait": "golduck",
-    "hash": "573212165218e16cf8da5b979fb211011c3c28e4062cdab2512b7b07040bb247"
+    "hash": "7bcc644c1996bfe3cf2a01ac44c5f59cd2ed9e7fff2f86a7c2274258db0138bf"
   },
   "0056-mankey": {
     "number": 56,
@@ -3253,7 +3253,7 @@
     ],
     "file": "0056-mankey.png",
     "portrait": "mankey",
-    "hash": "2dc9602ed36fb9202f67a16e9ceb22eec250ca52f5c16f209a158d2672e1a27c"
+    "hash": "dc9aa245bd8622dda040be3541146e0e038daeea0cc7c0ecef76a0fe7ae73b30"
   },
   "0057-primeape": {
     "number": 57,
@@ -3294,7 +3294,7 @@
     ],
     "file": "0057-primeape.png",
     "portrait": "primeape",
-    "hash": "1a5836c77c229827f164daf4b0f66255dd19e097ffe6adfbdecd75abca616713"
+    "hash": "1fadff849c243c2260a8c8d6f2e9ab23857e0108af30382d4961d7e62c3b9f36"
   },
   "0058-growlithe": {
     "number": 58,
@@ -3337,7 +3337,7 @@
     ],
     "file": "0058-growlithe.png",
     "portrait": "growlithe",
-    "hash": "41190acd53a89002d8e208d626c68a5185789fe322b0baa07119cd05752a54c6"
+    "hash": "cfb7d33f9c4ee7a66b42c9695ac395cb1820e0f6292b6006fe5045d518564cb7"
   },
   "0058-growlithe-r": {
     "number": 58,
@@ -3381,7 +3381,7 @@
     ],
     "file": "0058-growlithe-r.png",
     "portrait": "growlithe-hisui",
-    "hash": "64e9bf7cd540e1b71d8240134bf90161c335f5b847ed60fee70601f86ac31bfa"
+    "hash": "536eda4d38dc0ecd99296a0304e29c3b6db782b8e53670aae41c24e2fe5e90dc"
   },
   "0059-arcanine": {
     "number": 59,
@@ -3427,7 +3427,7 @@
     ],
     "file": "0059-arcanine.png",
     "portrait": "arcanine",
-    "hash": "b2f2c8e4f1e33cd5e08537697c06feea74d63113ec3c429952f7acd7eb043930"
+    "hash": "5a630deeb6ec3d6ec28c154d854d5847e67c51dd918c8c0d2633e420c8e1571a"
   },
   "0059-arcanine-r": {
     "number": 59,
@@ -3473,7 +3473,7 @@
     ],
     "file": "0059-arcanine-r.png",
     "portrait": "arcanine-hisui",
-    "hash": "8cd3a6099d77210647559a6413787ea38fdf49a149e10d89617ca9ea563cc156"
+    "hash": "de103c5af554e2a2515c20ea5e9039a0f3bca1f3fd9c44b4b4dd3332946f840f"
   },
   "0060-poliwag": {
     "number": 60,
@@ -3516,7 +3516,7 @@
     ],
     "file": "0060-poliwag.png",
     "portrait": "poliwag",
-    "hash": "a87410b1efe9ea979126e674e3b38009f7fe7595747d0121037166fa9eb174d0"
+    "hash": "2c8a1403e0ab0c751f0768d235dcbd95ab5d8837fb0980d0faa2d0e3c80c9df3"
   },
   "0061-poliwhirl": {
     "number": 61,
@@ -3560,7 +3560,7 @@
     ],
     "file": "0061-poliwhirl.png",
     "portrait": "poliwhirl",
-    "hash": "90f42a494feec2347c6ab6eb36f4357be7b8f1360169f5c284561344251cfa6e"
+    "hash": "a14b05924081f523e2d80e6d87afc0e8697f0f9f67c70259eb721f8bb154102d"
   },
   "0062-poliwrath": {
     "number": 62,
@@ -3605,7 +3605,7 @@
     ],
     "file": "0062-poliwrath.png",
     "portrait": "poliwrath",
-    "hash": "1b1e41138e1a716a161a95d42947651a9d79f4192c141c653b7b18cfc521151f"
+    "hash": "d71b32e4e9d1e0ee921a54b8552cb216e0b061e52520a0739be93bbd39c486b6"
   },
   "0063-abra": {
     "number": 63,
@@ -3648,7 +3648,7 @@
     ],
     "file": "0063-abra.png",
     "portrait": "abra",
-    "hash": "eb7f77ae3be51a286ca326bac11628e9e3231736b09f220b00165c73dee92075"
+    "hash": "a8c030ce2baef1037a5d74d2d17cfb0c7ad67dcf987347e2fda9303c5cfb98d2"
   },
   "0064-kadabra": {
     "number": 64,
@@ -3692,7 +3692,7 @@
     ],
     "file": "0064-kadabra.png",
     "portrait": "kadabra",
-    "hash": "44adb754771af65d1e2fc56c53655109821fc37d42276488406163a83fe2378e"
+    "hash": "fb605864ca3f7e0167f96dc2777f756ae4dcd90d11c0c8b5bce57d30650f79ff"
   },
   "0065-alakazam-m": {
     "number": 65,
@@ -3748,7 +3748,7 @@
     ],
     "file": "0065-alakazam-m.png",
     "portrait": "alakazam-mega",
-    "hash": "be331ae44a420c68eadbbc1c8f12c2b95337ddaa2bf45f45b7db86d5437ee789"
+    "hash": "80e6181b5f15b6b951232a3251ce905e8e1b29a6bf87ab1caae739351954d1f0"
   },
   "0065-alakazam": {
     "number": 65,
@@ -3792,7 +3792,7 @@
     ],
     "file": "0065-alakazam.png",
     "portrait": "alakazam",
-    "hash": "9504fdbd0f4d3dc8014268b30f5b7d99c93d7ad453230d69cfe421a9a407d48c"
+    "hash": "2c42258368f90fbc053d9da0cd82fb01721464a7beb7784b2e603be30129e206"
   },
   "0066-machop": {
     "number": 66,
@@ -3833,7 +3833,7 @@
     ],
     "file": "0066-machop.png",
     "portrait": "machop",
-    "hash": "7586b30f9570801cdb35dfd9800457c369e14012ea152154068fc1d0ca2f2d1e"
+    "hash": "31a2e78ba1afd9659fe0f6e60eec7a45918d6905724191ea617d69dca168f494"
   },
   "0067-machoke": {
     "number": 67,
@@ -3872,7 +3872,7 @@
     ],
     "file": "0067-machoke.png",
     "portrait": "machoke",
-    "hash": "b4863113e27c4055b3c8452a1ec82ba718ed023fa9a10114e8b7250480c25ba2"
+    "hash": "50a1ca474945b7d204760c69035a754c6c792c9ce27c0c5c1b56e26ffc7af4eb"
   },
   "0068-machamp": {
     "number": 68,
@@ -3913,7 +3913,7 @@
     ],
     "file": "0068-machamp.png",
     "portrait": "machamp",
-    "hash": "8727a828bb386485ced5e5b2b371c3b42a8bb816e42966d4cad89455cffc6e6f"
+    "hash": "7e0cb7dd6885fe1a3274896770572b8be679bee34db6e056ee0599261bfa2778"
   },
   "0069-bellsprout": {
     "number": 69,
@@ -3956,7 +3956,7 @@
     ],
     "file": "0069-bellsprout.png",
     "portrait": "bellsprout",
-    "hash": "1583196ddcb6dace83069fb133c197c81b01c83a9b8a252289be17cda02b270a"
+    "hash": "bedb6309e7d820a085025a127a9a59989cfcf365725489bd77f0379456362a12"
   },
   "0069-bellsprout-r": {
     "number": 69,
@@ -3999,7 +3999,7 @@
     ],
     "file": "0069-bellsprout-r.png",
     "portrait": null,
-    "hash": "a9b44810c9f8ea83ae182d0f6a1c9991208a582d510f108b56e5fb8878fd555a"
+    "hash": "988a6ceb99464111cd778eaf54c1788f9e993c63e262440474a37b1b94137059"
   },
   "0070-weepinbell": {
     "number": 70,
@@ -4042,7 +4042,7 @@
     ],
     "file": "0070-weepinbell.png",
     "portrait": "weepinbell",
-    "hash": "41b687e44353aa1ce0c53d9794f933c5588f9ed369a6660fbf323734aee8aeda"
+    "hash": "7582dca393a303cc330b19522ccd1c791d25a3c6416d9c7091d7958edae637de"
   },
   "0070-weepinbell-r": {
     "number": 70,
@@ -4085,7 +4085,7 @@
     ],
     "file": "0070-weepinbell-r.png",
     "portrait": null,
-    "hash": "dc24a6e3127dbca0771ab85178c6d0448e491cec950cabed1147b6f218a85fb9"
+    "hash": "42d4556ea3888ac0cb7f0c6b325d8a0866ed5465ebd17e92be9952b9805a104b"
   },
   "0071-victreebel": {
     "number": 71,
@@ -4131,7 +4131,7 @@
     ],
     "file": "0071-victreebel.png",
     "portrait": "victreebel",
-    "hash": "d89f6533494e0ccaab1a1748cc1b7023d92d7e2429f813d6545a10955347e7de"
+    "hash": "e8e5fcc1ae75891b55f05901a37678b6e9195959dc92ab934356c1e67f418162"
   },
   "0071-victreebel-r": {
     "number": 71,
@@ -4177,7 +4177,7 @@
     ],
     "file": "0071-victreebel-r.png",
     "portrait": null,
-    "hash": "00d1245d8f6df1f8c1ef9fa9ad67137e0cc518f92c0128a85f882952b7d735f6"
+    "hash": "e315951314002841480456091030a98350415d1c2bb6c03d0571e4dff0ca1dba"
   },
   "0072-tentacool": {
     "number": 72,
@@ -4221,7 +4221,7 @@
     ],
     "file": "0072-tentacool.png",
     "portrait": "tentacool",
-    "hash": "1f687239a00808c35e5a2b444520d35bf163c79b275482693f1c875e1e029835"
+    "hash": "21e99aae4765cb674f6d71b0b0d88db1ec68798ae303380b27ba6d5b03a3fb01"
   },
   "0073-tentacruel": {
     "number": 73,
@@ -4267,7 +4267,7 @@
     ],
     "file": "0073-tentacruel.png",
     "portrait": "tentacruel",
-    "hash": "c53f15f52bbbbae660262317a2a64c8288422836071b37af49410db68c3a21e1"
+    "hash": "098cc7528a0cac5ec128e3d892025728402997f4b733d41a1f8ff52e3630dbbd"
   },
   "0074-geodude-r": {
     "number": 74,
@@ -4309,7 +4309,7 @@
     ],
     "file": "0074-geodude-r.png",
     "portrait": "geodude-alola",
-    "hash": "45c535038772aac6aa13896a557a10194fa0c7483bc74097711b2521b992a1c2"
+    "hash": "dd61a493543f81ba9d9f922f4943f81af39a4bf1117a8366c30e2d7813bdd708"
   },
   "0074-geodude": {
     "number": 74,
@@ -4352,7 +4352,7 @@
     ],
     "file": "0074-geodude.png",
     "portrait": "geodude",
-    "hash": "02e7751260349a42683fe44ee5acc60618d5fe8375f7a27e89a8d3451114227b"
+    "hash": "a3e981b62ccbcd41689ca0aa84c250934602dccbdfe46b09f35e2c6f160750a3"
   },
   "0075-graveler": {
     "number": 75,
@@ -4397,7 +4397,7 @@
     ],
     "file": "0075-graveler.png",
     "portrait": "graveler",
-    "hash": "2f57a57ecedd90850253bd0bcee810a334a74558eb27d66cc5a0f45af72bda57"
+    "hash": "d5f52b8eeed8bca24ab3c6a83abbead4494b7b073db7d0070975ed6a777e0c71"
   },
   "0075-graveler-r": {
     "number": 75,
@@ -4442,7 +4442,7 @@
     ],
     "file": "0075-graveler-r.png",
     "portrait": "graveler-alola",
-    "hash": "6bbcc9bab677973006cb3dfd47de9b7761baaf60723acf741d1bc279ae1444c5"
+    "hash": "fc0cb340f2b262a9bac24b341183c779e4856fd6d938793dc23cf8da15c9f732"
   },
   "0076-golem": {
     "number": 76,
@@ -4487,7 +4487,7 @@
     ],
     "file": "0076-golem.png",
     "portrait": "golem",
-    "hash": "af453a677ed4c002366ca761328c5bee313afdc1ac0423fe07f22c58e5ef4939"
+    "hash": "e7d2338943ef26ac070c10510ec1215e983b552f8635aa19f4fc50f14c1e5e8d"
   },
   "0076-golem-r": {
     "number": 76,
@@ -4530,7 +4530,7 @@
     ],
     "file": "0076-golem-r.png",
     "portrait": "golem-alola",
-    "hash": "f1127110d6be5b1429e5b7f0f7efbabcaf039bbc3be18e53164595703cbbccaf"
+    "hash": "46fc21b2093f76c0d731242f042162143f2e04623c02e1f58046882f8e1d76d4"
   },
   "0077-ponyta": {
     "number": 77,
@@ -4571,7 +4571,7 @@
     ],
     "file": "0077-ponyta.png",
     "portrait": "ponyta",
-    "hash": "83fb2ba8286459da6392ab85ea7012409d855446a7b183a91ad424b8faad8a82"
+    "hash": "86c96fcb0af466e9c1333d976a34630acb169df8de64cbcbc016161f0d6c3560"
   },
   "0077-ponyta-r": {
     "number": 77,
@@ -4612,7 +4612,7 @@
     ],
     "file": "0077-ponyta-r.png",
     "portrait": null,
-    "hash": "5b3bec33c212c40951638226fce08d07245fe1ae4c9b8ebd5d5e2c071893f23c"
+    "hash": "240f6b10d32d22da8315ad543bf1f9b640500a5840c8386606fb3394efb16388"
   },
   "0078-rapidash": {
     "number": 78,
@@ -4653,7 +4653,7 @@
     ],
     "file": "0078-rapidash.png",
     "portrait": "rapidash",
-    "hash": "c28b789b0b681e6228a8395a9eb91e16d1db75510a555eaa2b93e174b49497c8"
+    "hash": "5728a6214c32d949e26116dbabba081b3fd2730aba7f1c31dfea7c9ed91671be"
   },
   "0078-rapidash-r": {
     "number": 78,
@@ -4694,7 +4694,7 @@
     ],
     "file": "0078-rapidash-r.png",
     "portrait": null,
-    "hash": "30e5b200871320037843fd3d57f54933eb70ee587cc4343b636d5eed4f7e322f"
+    "hash": "ab358f5c7fc2efa68da858f09af991f68b490de93b369b8fc482ca1fccf41541"
   },
   "0079-slowpoke": {
     "number": 79,
@@ -4736,7 +4736,7 @@
     ],
     "file": "0079-slowpoke.png",
     "portrait": "slowpoke",
-    "hash": "7a23c7bab387153ce03946ac8bef6ed48b0b948d74ec8bd3970bf7a9ac57144b"
+    "hash": "d8f12cc2d374a203be877626fe5fb1488c3ccf61007be03dae702097f15893c7"
   },
   "0079-slowpoke-r": {
     "number": 79,
@@ -4779,7 +4779,7 @@
     ],
     "file": "0079-slowpoke-r.png",
     "portrait": "slowpoke-galar",
-    "hash": "e44c771f6ac232d075b6535ab23d92847f426a502119232b6cb42e7f66aae1e1"
+    "hash": "f42a0231bb006453153885b76cba530406bef6b0048fe26717a62a79aad25ad0"
   },
   "0080-slowbro": {
     "number": 80,
@@ -4824,7 +4824,7 @@
     ],
     "file": "0080-slowbro.png",
     "portrait": "slowbro",
-    "hash": "df028841b01dd51e60dd39d700480060bca3fde1a4f7bfcd4bce7278aef91100"
+    "hash": "8e6fbfb0378e949b8850fac5f2c375d0f9344250bf08a08b7138dba50b68a92f"
   },
   "0080-slowbro-r": {
     "number": 80,
@@ -4870,7 +4870,7 @@
     ],
     "file": "0080-slowbro-r.png",
     "portrait": "slowbro-galar",
-    "hash": "0f7b0bb9e6e2d2ffeff66646fb663cf7e592f1bb7e79b522cb6aab81e1cbde96"
+    "hash": "d2e66c8c681ce84534f484ff57aa655324b296b902f148e4a3a0cab52151d2ec"
   },
   "0080-slowbro-m": {
     "number": 80,
@@ -4917,7 +4917,7 @@
     ],
     "file": "0080-slowbro-m.png",
     "portrait": "slowbro-mega",
-    "hash": "6868eab046f4614d913e807c37aa2d0840495a6ee6d497dcc74e12372b7efd63"
+    "hash": "840c52e35dc6e6d093d255409da445434716bab7e68933a555d2e8c8feb6419c"
   },
   "0081-magnemite": {
     "number": 81,
@@ -4961,7 +4961,7 @@
     ],
     "file": "0081-magnemite.png",
     "portrait": "magnemite",
-    "hash": "7e454f82a0fb8672f5acb83532511d88605a95f6943485b37669346231ec537b"
+    "hash": "ff68e4230f014e247a3254b86958f06e62c32bae5dd782b4b1eb134272ab2baa"
   },
   "0082-magneton": {
     "number": 82,
@@ -5005,7 +5005,7 @@
     ],
     "file": "0082-magneton.png",
     "portrait": "magneton",
-    "hash": "2ddb81b54b2cd8e18ee6281f9ce3760f895fde5d58bb26566e797b1cfa51836b"
+    "hash": "a8902cd257569e253aaa1d990a615226a208caa7f129d89fcd894f340440abee"
   },
   "0083-farfetch-d": {
     "number": 83,
@@ -5050,7 +5050,7 @@
     ],
     "file": "0083-farfetch-d.png",
     "portrait": "farfetchd",
-    "hash": "e2cf8a7b5d3fbd418996781100bd41a6033efd245f21e5226c3cb45c34f27331"
+    "hash": "f2a023ec95f25dbeb76c3ec9e4771e75a15e5bc5b4c0e02c5271165453307e8c"
   },
   "0083-farfetch-d-r": {
     "number": 83,
@@ -5095,7 +5095,7 @@
     ],
     "file": "0083-farfetch-d-r.png",
     "portrait": null,
-    "hash": "f3c128bb18c217fd739ba372788e15c5f4f9929ceac75830a1d378ca2772f62a"
+    "hash": "3af1910f2b328f64c4ca4691c738085e3268f879f35dd260254de64b71dcd2a6"
   },
   "0084-doduo": {
     "number": 84,
@@ -5140,7 +5140,7 @@
     ],
     "file": "0084-doduo.png",
     "portrait": "doduo",
-    "hash": "90362770513306ae0922b4dd9c54ad9e82b5d1236c0c0adee0d9f3ecf637454a"
+    "hash": "506aba6337e2548ebb12ad5da6e8230e8ed95ca98b675c4df03c602e74bab3e1"
   },
   "0084-doduo-r": {
     "number": 84,
@@ -5185,7 +5185,7 @@
     ],
     "file": "0084-doduo-r.png",
     "portrait": null,
-    "hash": "75ecfe24fc647820f41a3e83c479d36e60ae22749f4054367b09c42a196994cc"
+    "hash": "e40839a93424a31494f9ff8bcde48f57a3b8176334e740f9e81586916376693e"
   },
   "0085-dodrio-r": {
     "number": 85,
@@ -5230,7 +5230,7 @@
     ],
     "file": "0085-dodrio-r.png",
     "portrait": null,
-    "hash": "e3d8f78bbb4064feeb30e08e35662e2f9b8a11ca51228cc4e23d0b1c098a6e13"
+    "hash": "70a6d76c894a80f7289601db0ef0f174480efb56eb6208c314bbd46f8c6a841a"
   },
   "0085-dodrio": {
     "number": 85,
@@ -5277,7 +5277,7 @@
     ],
     "file": "0085-dodrio.png",
     "portrait": "dodrio",
-    "hash": "083f6103e621c5371c8ee2456635d3baf9091822d10870ca7e54d510ca553323"
+    "hash": "5ef21e08544f752b5203a74047d03031d3d833108335170e3daf5e3bdb0dd0a1"
   },
   "0086-seel": {
     "number": 86,
@@ -5320,7 +5320,7 @@
     ],
     "file": "0086-seel.png",
     "portrait": "seel",
-    "hash": "f4175859934c8a81b553879cf1791c49eda8bdd0f8a225ab7e0639517c33118f"
+    "hash": "dab828cbfbf96309de7ca3762bb919a04cb0b9c901afe7774ac22e9b64632343"
   },
   "0087-dewgong": {
     "number": 87,
@@ -5364,7 +5364,7 @@
     ],
     "file": "0087-dewgong.png",
     "portrait": "dewgong",
-    "hash": "2dc3b76e4880b30e64908a9f038dc3fb02e74cf44345eb2c7915a11f5148f043"
+    "hash": "597c0f5e03cd1c7647eded520d6a3c294e968422cacbdb93fd6eb9e94fc14e52"
   },
   "0088-grimer-1": {
     "number": 88,
@@ -5406,7 +5406,7 @@
     ],
     "file": "0088-grimer-1.png",
     "portrait": "grimer-alola",
-    "hash": "22f0e35001db1c15e897a47aeb52fc4c478971e09128062c69d14d6a8e77b5fd"
+    "hash": "e1dd95464b9316aa729900d1fc82c989fe468dff8b3fb1a58a9f1acb43e0f667"
   },
   "0088-grimer-2": {
     "number": 88,
@@ -5445,7 +5445,7 @@
     ],
     "file": "0088-grimer-2.png",
     "portrait": "grimer",
-    "hash": "b0dad56600cdfcafdd0bf2ae18c4dcd75cadd62739d261a32b7fa385896fed40"
+    "hash": "d562dd735b20fec879e68579c43d49d77eec7e2c69cde2f19e5e873df71359a7"
   },
   "0089-muk-1": {
     "number": 89,
@@ -5487,7 +5487,7 @@
     ],
     "file": "0089-muk-1.png",
     "portrait": "muk",
-    "hash": "fbbac67d4a3288d22a4c859c6929a1d63e8ad1bc01415d4f6db88eb0a1802d9d"
+    "hash": "0c21fefabadc87e03f6492deeb043ab4c3c921f9ac706a18a11f867ce1d7806e"
   },
   "0089-muk-2": {
     "number": 89,
@@ -5530,7 +5530,7 @@
     ],
     "file": "0089-muk-2.png",
     "portrait": "muk-alola",
-    "hash": "4f3870e9a93d4df51b701e40283632845a6aeaf5494cc3dbfd53c8675488b458"
+    "hash": "367e3c7698074f795930352e54c84ffbb10fb0614985f12c634c67e581d88392"
   },
   "0090-shellder": {
     "number": 90,
@@ -5574,7 +5574,7 @@
     ],
     "file": "0090-shellder.png",
     "portrait": "shellder",
-    "hash": "47991389ae949f007b4f2740f51c5f2a964bdfa8f2a24f2ec7f5ebbb5ce3a37c"
+    "hash": "ecda78b98c10eeeef9001e7ce2856e1b66a61b84ff22d140ec5d87ebf7816091"
   },
   "0091-cloyster": {
     "number": 91,
@@ -5617,7 +5617,7 @@
     ],
     "file": "0091-cloyster.png",
     "portrait": "cloyster",
-    "hash": "1a56c3b36bc3f60b1cdfbe2ddf9897a20bab57e2e44151dd691e3c6e39682bb3"
+    "hash": "5051087d36b8de8d764b6e90c953870fb462fd43c077790ff96a98ff3f9b0ad3"
   },
   "0092-gastly": {
     "number": 92,
@@ -5663,7 +5663,7 @@
     ],
     "file": "0092-gastly.png",
     "portrait": "gastly",
-    "hash": "8705f1da4c13d4560c26bf21a5954f584d7503da4a2c90ae15f849f0b7f28140"
+    "hash": "e978edbbbec5fc1b5f7569eee7ff001d1143591ff2806d235de06e7044aec0e3"
   },
   "0092-gastly-r": {
     "number": 92,
@@ -5705,7 +5705,7 @@
     ],
     "file": "0092-gastly-r.png",
     "portrait": null,
-    "hash": "f4b3d30186caadfd2cac2b1dd280e1582384c0f1c71e8add7fd524e238dd0823"
+    "hash": "b175a33a124d97b7cb938e2ad0f271bf41c1656bd4067294a6f7b6fcde519225"
   },
   "0093-haunter": {
     "number": 93,
@@ -5749,7 +5749,7 @@
     ],
     "file": "0093-haunter.png",
     "portrait": "haunter",
-    "hash": "36930eeffdda0d37c95baf6efe871a8a1bf2303c42f115a50a70a3bcb51e9908"
+    "hash": "377341992a990b63984e1d4b94fcd29c531b4c76e922a9682842099fedfe12d2"
   },
   "0093-haunter-r": {
     "number": 93,
@@ -5793,7 +5793,7 @@
     ],
     "file": "0093-haunter-r.png",
     "portrait": null,
-    "hash": "d8b358f43551b23a2718bb5f69ba27f7b2c957b6c4769432da0ebac95cc5196e"
+    "hash": "7c7248f11b301f891c23eebc6af118d280e0f75b8221cd5722eadb735a26895d"
   },
   "0094-gengar-m": {
     "number": 94,
@@ -5850,7 +5850,7 @@
     ],
     "file": "0094-gengar-m.png",
     "portrait": "gengar-mega",
-    "hash": "2e6249e5cb693bc99782fbb0f55dd98f01db9ac3c6eba75dc739db864c80c08f"
+    "hash": "d8d4ada8affd483a2878a8631f0ce3e62a1d50e387c75a3aa8cdae89035c4f41"
   },
   "0094-gengar": {
     "number": 94,
@@ -5895,7 +5895,7 @@
     ],
     "file": "0094-gengar.png",
     "portrait": "gengar",
-    "hash": "3f67bf557682197dd4d6c468733ebc45283d257e34916f2d155b9e3cf8d40915"
+    "hash": "9f237bc7ea138d6b437cca1350441068fa7c9343ece7afeda6a24519ddeff0f9"
   },
   "0094-gengar-r": {
     "number": 94,
@@ -5940,7 +5940,7 @@
     ],
     "file": "0094-gengar-r.png",
     "portrait": null,
-    "hash": "1d4edc837d41910c79af0c746830f858e8633e60f6315ac56128654d36a96c3a"
+    "hash": "b345a641e00ec9245a57c7259360c79935164f4db9c053d48433439304418d15"
   },
   "0095-crystal-onix": {
     "number": 95,
@@ -5984,7 +5984,7 @@
     ],
     "file": "0095-crystal-onix.png",
     "portrait": "onix",
-    "hash": "5280754f5397da9bf3dae02cda8ce5f34680d4beae993789c197700348614949"
+    "hash": "fcb7b89d14b3a0d6c81c22a9a34108c96ad1813bd53e4abee4fe611eadb62dc5"
   },
   "0095-onix": {
     "number": 95,
@@ -6028,7 +6028,7 @@
     ],
     "file": "0095-onix.png",
     "portrait": "onix",
-    "hash": "e3a4d74be929fbdd4125e6b8613e49de330d69e651e28f5e5d6e2d273e5b35fc"
+    "hash": "e38a0b419b283604a490c0ffb8452e160bd4818361506c2a5e8439bc092a42b4"
   },
   "0096-drowzee": {
     "number": 96,
@@ -6072,7 +6072,7 @@
     ],
     "file": "0096-drowzee.png",
     "portrait": "drowzee",
-    "hash": "3f3512b5bdf119bc6bef0afcbff0101da63f72452780f2553f85cb797641c836"
+    "hash": "70c0e7e09bdd096740ac451c62ced56e7bd60143094295c560382a29967a5d80"
   },
   "0097-hypno": {
     "number": 97,
@@ -6116,7 +6116,7 @@
     ],
     "file": "0097-hypno.png",
     "portrait": "hypno",
-    "hash": "7132d6ac558128242b0230c67456ec27afd841bca39ec2117789d42ee22d7350"
+    "hash": "b0b2a40071835d33bd30e7224ed31ee352d9ff425ab29a2b88d403121c90daec"
   },
   "0098-krabby": {
     "number": 98,
@@ -6160,7 +6160,7 @@
     ],
     "file": "0098-krabby.png",
     "portrait": "krabby",
-    "hash": "2ef76e4788c48da03443546298a49fbb8fba5c8f96198074a80e279a3bf3a129"
+    "hash": "5c96a64615bbc9b0dd05d66624fbcdfc5506d595dacac1003cd52726468e98d5"
   },
   "0099-kingler": {
     "number": 99,
@@ -6204,7 +6204,7 @@
     ],
     "file": "0099-kingler.png",
     "portrait": "kingler",
-    "hash": "15906494594316d021170d45ee261bb58cbb19d21a097001622a616e56f4778e"
+    "hash": "17ada48c9a1f4ec7da92494e22d77e1f35249fe76879499d8d987aea24645179"
   },
   "0100-voltorb": {
     "number": 100,
@@ -6245,7 +6245,7 @@
     ],
     "file": "0100-voltorb.png",
     "portrait": "voltorb",
-    "hash": "27b8bb3f5e26cb90725dbfbf1625d61ff28cdfd981073d145c06a78eed6dbbc4"
+    "hash": "c4bfe106ae4f255d4ef62516e81828dcaf0ffe619a9f980015ec2cc46d18b25d"
   },
   "0100-voltorb-r": {
     "number": 100,
@@ -6287,7 +6287,7 @@
     ],
     "file": "0100-voltorb-r.png",
     "portrait": "voltorb-hisui",
-    "hash": "ae69de2e5b97e8e3dc84a1f8b777165061af13a767255ae426dd19dd8849385f"
+    "hash": "9e6dabe785be6b714984805c0283d8071303fb79010cf020ca71ae885bfa247a"
   },
   "0101-electrode": {
     "number": 101,
@@ -6330,7 +6330,7 @@
     ],
     "file": "0101-electrode.png",
     "portrait": "electrode",
-    "hash": "0ea4131558ac92c2fee556d3cf99dd3175c357f2d11a862221d5559d004987c9"
+    "hash": "44382865c802a81e9df8981bd05e0c358c175ff9e43d1483ea4da2c4aa74fc2f"
   },
   "0101-electrode-r": {
     "number": 101,
@@ -6374,7 +6374,7 @@
     ],
     "file": "0101-electrode-r.png",
     "portrait": "electrode-hisui",
-    "hash": "c62b67ca1980a220bc345d3ec953ea1185697d502ebc31d7252469ffbefcbeec"
+    "hash": "a55bb81b5588476f737942edc59ba9fc224562e215c0ec174b4aca573a1dacb8"
   },
   "0102-exeggcute": {
     "number": 102,
@@ -6417,7 +6417,7 @@
     ],
     "file": "0102-exeggcute.png",
     "portrait": "exeggcute",
-    "hash": "963e13d94df838cc4310cf89cebdf361c34ad32db0444d1240ca4df11a18784c"
+    "hash": "b0221e1312ecdc2e009204c5da3c23ce0f16531c5a78c10a02dab7c1a04cec3f"
   },
   "0103-exeggutor-r": {
     "number": 103,
@@ -6462,7 +6462,7 @@
     ],
     "file": "0103-exeggutor-r.png",
     "portrait": "exeggutor-alola",
-    "hash": "85bfeee101004f821fa6eb0153df7eaa1291b130a28696e2a5854bd994b201d2"
+    "hash": "0b8fc6de14dfa9edd14a035888a2a21d6ba20d4a53ee4db33c70d000d7fe4903"
   },
   "0103-exeggutor": {
     "number": 103,
@@ -6505,7 +6505,7 @@
     ],
     "file": "0103-exeggutor.png",
     "portrait": "exeggutor",
-    "hash": "3b55de7418c040915a47f7648d4b75ee572bc564015bb1055ad3c2330cfc246a"
+    "hash": "f81ee5319b3c2e7d506780f330ab02e35bf4fa708c5964d2e8964b19c97a373a"
   },
   "0104-cubone": {
     "number": 104,
@@ -6544,7 +6544,7 @@
     ],
     "file": "0104-cubone.png",
     "portrait": "cubone",
-    "hash": "fb64cacd164ecc2a5d41afbca6c2fc9284078fcdea6fd454384c7064fb616fdb"
+    "hash": "b25d6366277132deb5a2a1fb625fb182e560cd811ca26425821b842991879128"
   },
   "0105-marowak-r": {
     "number": 105,
@@ -6590,7 +6590,7 @@
     ],
     "file": "0105-marowak-r.png",
     "portrait": "marowak-alola",
-    "hash": "38838827093c881e01fa1a450c983e52c4fa77b141984655bf5d55acddb099e7"
+    "hash": "35dd60264f826e4b00e606821bfff8aed54cac98bd02eb8036971222252384d8"
   },
   "0105-marowak": {
     "number": 105,
@@ -6631,7 +6631,7 @@
     ],
     "file": "0105-marowak.png",
     "portrait": "marowak",
-    "hash": "541c25e81b2d0e9cc1c7708f7de6f252169197f5fd764ebffc7e6461b8e976ec"
+    "hash": "fd27935ff050bf93f2c172bd1b3c9135de92c011ccfe4a0b73350ec0b54d4070"
   },
   "0106-hitmonlee": {
     "number": 106,
@@ -6672,7 +6672,7 @@
     ],
     "file": "0106-hitmonlee.png",
     "portrait": "hitmonlee",
-    "hash": "02a5b77037f92631f26655cec2ff9d1ffc05afce9fd1dc19c0043fa78b5de847"
+    "hash": "ab68928a00d0f90716193f778a2496008f1813fbfd5fbaec1d48a11f663519e8"
   },
   "0107-hitmonchan": {
     "number": 107,
@@ -6711,7 +6711,7 @@
     ],
     "file": "0107-hitmonchan.png",
     "portrait": "hitmonchan",
-    "hash": "8ebf21b728fd7ce6c680e6b0f5a1d8c7cfd0b8f3c5b9ba3a96a19bb292377d66"
+    "hash": "9b29839aae94f501d9fbc89f2281647c85c1f57961bde07d3694bc3f258aa1ad"
   },
   "0108-lickitung": {
     "number": 108,
@@ -6755,7 +6755,7 @@
     ],
     "file": "0108-lickitung.png",
     "portrait": "lickitung",
-    "hash": "1fc428a93b550475775ad750ecaab41574e1ca2346e3f4fb953babf992dc8af8"
+    "hash": "8b212c8d5d556298b2dc6501a6ab9baef91261c1053ece4e7ad3a35586e4bb09"
   },
   "0109-koffing": {
     "number": 109,
@@ -6798,7 +6798,7 @@
     ],
     "file": "0109-koffing.png",
     "portrait": "koffing",
-    "hash": "19aaf779f001f8f629772db4cc205167e54ab40c42fc7c9aa00dd2d948e1751a"
+    "hash": "05b21c8b11b778e85ccbea88cfba87dd285f3a3a6732a53dfd7ebe7221ecdb3f"
   },
   "0110-weezing-1": {
     "number": 110,
@@ -6841,7 +6841,7 @@
     ],
     "file": "0110-weezing-1.png",
     "portrait": "weezing",
-    "hash": "2174629b1c24f5e69fabf31505b8bcc74a12684c883da61d9678e0f14405c074"
+    "hash": "7fa7e295d28b3c2be80f2f7096a23987d125494ae9d7af824ea0ea7ec1f485d4"
   },
   "0110-weezing-2": {
     "number": 110,
@@ -6886,7 +6886,7 @@
     ],
     "file": "0110-weezing-2.png",
     "portrait": "weezing-galar",
-    "hash": "981aeafbce84d18b2e9207314fd4ce18b2552cc4e9aa13dcf7550240b081b161"
+    "hash": "79b38de46abe678de9d1b0478fa6e47d3301090981e3ff1c052cabec85b155e3"
   },
   "0111-rhyhorn": {
     "number": 111,
@@ -6928,7 +6928,7 @@
     ],
     "file": "0111-rhyhorn.png",
     "portrait": "rhyhorn",
-    "hash": "ed29e984376b534cdff8bca85650ed4145cf94b98fb8156053fcf51eda26d852"
+    "hash": "cc91e7b240839d8405cd9991ee99ffae25ecc4e4cff1b23043a96ef5d4669569"
   },
   "0112-rhydon": {
     "number": 112,
@@ -6973,7 +6973,7 @@
     ],
     "file": "0112-rhydon.png",
     "portrait": "rhydon",
-    "hash": "b9fe17a32966f3b0f173c458ad5871bcef41c3956b94432cfece6d5e1b50b560"
+    "hash": "3e0bc25ec8edca2e786698a4f088fa5bd0b63cad8bdc1e44335fd5464a9b7e2e"
   },
   "0113-chansey": {
     "number": 113,
@@ -7016,7 +7016,7 @@
     ],
     "file": "0113-chansey.png",
     "portrait": "chansey",
-    "hash": "d449158f883a4c88674c58f034127a5835cb1e95425c64513f283718608d0343"
+    "hash": "013ff020135829a381666334611ef0f40dc252e0a579405e46aa7b189cb4f2c5"
   },
   "0114-tangela": {
     "number": 114,
@@ -7061,7 +7061,7 @@
     ],
     "file": "0114-tangela.png",
     "portrait": "tangela",
-    "hash": "cde3f5388b6d4d52d1423f952b403a5fe925abea5409c918f33084c471f291ed"
+    "hash": "dd1f908c0874f0825f919f9f4aed2ae885849c57bd7a732ac926bde2ba4eb210"
   },
   "0115-kangaskhan-m": {
     "number": 115,
@@ -7115,7 +7115,7 @@
     ],
     "file": "0115-kangaskhan-m.png",
     "portrait": "kangaskhan-mega",
-    "hash": "d99bc2a5f0cf8b40961f83e565e50af9d401ff05b4af5a403fb139c7aae7adba"
+    "hash": "c0de98351c524cb7c78adaff3ae357bc973a82398179b8055ecef05267fff814"
   },
   "0115-kangaskhan": {
     "number": 115,
@@ -7159,7 +7159,7 @@
     ],
     "file": "0115-kangaskhan.png",
     "portrait": "kangaskhan",
-    "hash": "5d4f3a3e0e063a51c21acc7acd62b6123b43cac4ba241768a004dfcfc398aadd"
+    "hash": "3c430d510518fe52519b5a0ff328da0ca1d2176c3b4ccf936840793d530cdc8c"
   },
   "0116-horsea": {
     "number": 116,
@@ -7203,7 +7203,7 @@
     ],
     "file": "0116-horsea.png",
     "portrait": "horsea",
-    "hash": "efd7625d2425f5f5f22d211dfa004c72e90ca433636dd195b0009a0628c133b6"
+    "hash": "e479209900bdb953a8975d61776f7b30eb6a607630fda07f13d3a8cecb3eb741"
   },
   "0117-seadra": {
     "number": 117,
@@ -7247,7 +7247,7 @@
     ],
     "file": "0117-seadra.png",
     "portrait": "seadra",
-    "hash": "5703212246486f82d3e96e2d94b77033bd22e15a6d35a858d087cf9194db5891"
+    "hash": "6691f1b7ee40e4b81a58c36b5f63bebce578bc6d954e6e7d4c781f92bc2b2085"
   },
   "0118-goldeen": {
     "number": 118,
@@ -7291,7 +7291,7 @@
     ],
     "file": "0118-goldeen.png",
     "portrait": "goldeen",
-    "hash": "93e169f918b497839bdd208e385c31e8cc31e770976bd0eae241c4b00cf9f90a"
+    "hash": "736c1ee79e7ca7aa8b705eea919918f87ce052d2f41f70cef1d33fce76bd2920"
   },
   "0119-seaking": {
     "number": 119,
@@ -7336,7 +7336,7 @@
     ],
     "file": "0119-seaking.png",
     "portrait": "seaking",
-    "hash": "911a26bca8bdecca1292969c0f8d4118fd4ab912d7f8f70e1d9e5c80bcfd5d72"
+    "hash": "89e66d34b523aa053ae7f32a95b7ffae6a3e771a14d016e8ced6c97de8b7ab28"
   },
   "0120-staryu": {
     "number": 120,
@@ -7379,7 +7379,7 @@
     ],
     "file": "0120-staryu.png",
     "portrait": "staryu",
-    "hash": "3eed4cdd783fb09887933045c45c8a8a3755a04869fc607f5a80f3a21e404b9e"
+    "hash": "7962da59a1d9a5356dc3761629f636208cff7be19f293553376bf3d2785c5c3a"
   },
   "0121-starmie": {
     "number": 121,
@@ -7421,7 +7421,7 @@
     ],
     "file": "0121-starmie.png",
     "portrait": "starmie",
-    "hash": "3a2efddd079c835d41ed3113c18e2dc9fb6a6191c15b1bd65956fde4118ab584"
+    "hash": "ab744901278df12e53e2c8a73350dc817d9839cd4f83cdabae6bc5008b7549a0"
   },
   "0122-mr-mime": {
     "number": 122,
@@ -7463,7 +7463,7 @@
     ],
     "file": "0122-mr-mime.png",
     "portrait": "mr-mime",
-    "hash": "bfd49ce480ad30d0a3c62b5e5970bb2358681f59722bb76427294da7245eab16"
+    "hash": "4c0d9ba1da05c5c75609d4daa998e5ffe0e917b17bed905257b0b91b44032939"
   },
   "0122-mr-mime-r": {
     "number": 122,
@@ -7505,7 +7505,7 @@
     ],
     "file": "0122-mr-mime-r.png",
     "portrait": null,
-    "hash": "73a11e2219053a07d5470f2548608f3c827a0899c52ba266f8a797f607614b81"
+    "hash": "b7f6f7b2a0f7b5b909ebfc872bcc8e6f380f18e792949fd5bab60dfdd09e6363"
   },
   "0123-scyther": {
     "number": 123,
@@ -7548,7 +7548,7 @@
     ],
     "file": "0123-scyther.png",
     "portrait": "scyther",
-    "hash": "3fcf3448e83f5803f2f4ccd4fd3d2e6bee320b38d6a09c7853a5aa65262f67b0"
+    "hash": "1880527cfe09a209abd5b7e2af977e1e71a64d1a522d288dfd9a2f8eb2db23a5"
   },
   "0124-jynx": {
     "number": 124,
@@ -7593,7 +7593,7 @@
     ],
     "file": "0124-jynx.png",
     "portrait": "jynx",
-    "hash": "080f6ecb3486ba3e97810f91c3bd9fe2f39ddef331fcc99114d64045f10e17a1"
+    "hash": "c3e388ded88f170246c77bb463903dc7b0095fb6333a405db505ae4efc31c224"
   },
   "0125-electabuzz": {
     "number": 125,
@@ -7638,7 +7638,7 @@
     ],
     "file": "0125-electabuzz.png",
     "portrait": "electabuzz",
-    "hash": "547a3dd083830c801c8b61dc77303fd16d6982bd6a77b33d48a58e23a9e2e430"
+    "hash": "a53b66791e047376b9d1a56c231d87e2e9c30c4a07bffb4818df75a772e147dd"
   },
   "0126-magmar": {
     "number": 126,
@@ -7682,7 +7682,7 @@
     ],
     "file": "0126-magmar.png",
     "portrait": "magmar",
-    "hash": "52263e1d42e8596be4681e081b6dc7b7c56b3fac8cd773d98f961d8bfbe58c61"
+    "hash": "acf20f262d0434c27348daeea734e635e0fcd7f8389097fb2addcca7c8a897a4"
   },
   "0127-pinsir-m": {
     "number": 127,
@@ -7739,7 +7739,7 @@
     ],
     "file": "0127-pinsir-m.png",
     "portrait": "pinsir-mega",
-    "hash": "e7703cf3b12f2e90537f916983efdc00aa42c8077f6afec07980872e8b521b06"
+    "hash": "9d197c0c9e90e2fe61b406b9199bef7a60ad322b30c309097f6264a1562720c4"
   },
   "0127-pinsir": {
     "number": 127,
@@ -7784,7 +7784,7 @@
     ],
     "file": "0127-pinsir.png",
     "portrait": "pinsir",
-    "hash": "332001fc0da3d2fee83b76aad40224f0b62f9facfcfcd569e5bf1273634cf706"
+    "hash": "7e64db21376d62de06e703324c30b0fc08700b26aabd3a02ee558591740007bf"
   },
   "0128-tauros": {
     "number": 128,
@@ -7828,7 +7828,7 @@
     ],
     "file": "0128-tauros.png",
     "portrait": "tauros",
-    "hash": "b17b5b6c9748cf9ff8d466cde2d9434aa52cf578b08598cbd46a986395b1e1bd"
+    "hash": "8618b51427844ce1a7bdbc0960f2f3400529f1f657e1b74c4e6b039231829b2e"
   },
   "0128-tauros-r1": {
     "number": 128,
@@ -7872,7 +7872,7 @@
     ],
     "file": "0128-tauros-r1.png",
     "portrait": "tauros-paldea-combat-breed",
-    "hash": "e6eaa332061e58a08259d70180b608181f42f396cb6a9cc13982a5210f7ee938"
+    "hash": "676c049c043bee2928a33faa3840af8f019c271966fad8cd1b093a9c53d98abb"
   },
   "0128-tauros-r2": {
     "number": 128,
@@ -7917,7 +7917,7 @@
     ],
     "file": "0128-tauros-r2.png",
     "portrait": "tauros-paldea-blaze-breed",
-    "hash": "bf7d72676f169b376c1caf300760b55ef869eb541539724c9eb751d20efc28fe"
+    "hash": "2a8733e41b4d08f09fe665369cc331eb9329afac3b20f6ed793f8cbaa0bea569"
   },
   "0128-tauros-r3": {
     "number": 128,
@@ -7963,7 +7963,7 @@
     ],
     "file": "0128-tauros-r3.png",
     "portrait": "tauros-paldea-aqua-breed",
-    "hash": "657734cdf878be09ccd922cfc018c5b51e656065e1ce9b68e4c5086ff265e26c"
+    "hash": "ebbdfc3882eb00212f68a1fe88440f235f9711457e896d6a570e628a6087baab"
   },
   "0129-magikarp": {
     "number": 129,
@@ -8002,7 +8002,7 @@
     ],
     "file": "0129-magikarp.png",
     "portrait": "magikarp",
-    "hash": "6f36525e31a24e502c71734f6b0c19300ff87b464a9a8595a34167678a443e3b"
+    "hash": "a622d0f01083cc180e017083e9e49c3f6f05443ac23241b5c29a409ff1af821a"
   },
   "0130-gyarados": {
     "number": 130,
@@ -8045,7 +8045,7 @@
     ],
     "file": "0130-gyarados.png",
     "portrait": "gyarados",
-    "hash": "b3cc6f479c1df3834975183434a08c9e37539e24fdab10777ba7f4cde945e64a"
+    "hash": "18641cc8e7a56e9be5f5615cc046d20c297a206f40f4a0a5c47d758c1d1f0a7c"
   },
   "0130-gyarados-m": {
     "number": 130,
@@ -8101,7 +8101,7 @@
     ],
     "file": "0130-gyarados-m.png",
     "portrait": "gyarados-mega",
-    "hash": "22f3696413d7db02234816155b572c6fb0bef6c6ac79a273709756ad189378f1"
+    "hash": "1f796f5310bafb8fb9b8d9f94f5e31a2adcf28f560e4e4f7ed1bd3d1ddc42bcf"
   },
   "0131-lapras": {
     "number": 131,
@@ -8146,7 +8146,7 @@
     ],
     "file": "0131-lapras.png",
     "portrait": "lapras",
-    "hash": "0bb751ccb20dff6326f85e75bfbf10a9043de622dc98a19d0c9cf0999f0bda0a"
+    "hash": "853fd5b37af06aab7020241fcbf81067d7ebaf1893757d20fc6025296247a69b"
   },
   "0131-lapras-m": {
     "number": 131,
@@ -8204,7 +8204,7 @@
     ],
     "file": "0131-lapras-m.png",
     "portrait": null,
-    "hash": "d3afb4382f4b140f543551f6c4cc9abe83987b744e8bcc3ab3a04292391d2e9b"
+    "hash": "fdcd495fc1969cb2d84d72dc58ce18096454de1156201ed5b5dc8f71a1bf1a0f"
   },
   "0132-ditto": {
     "number": 132,
@@ -8238,7 +8238,7 @@
     ],
     "file": "0132-ditto.png",
     "portrait": "ditto",
-    "hash": "7c7ab2cc6834a67b5c671e6e4166565737c5a38087fc842460e93ca5841ca8d0"
+    "hash": "732548901fedaba5ce6cb54b9667c30e08311798c6eca1c38a66487876c19700"
   },
   "0133-eevee": {
     "number": 133,
@@ -8279,7 +8279,7 @@
     ],
     "file": "0133-eevee.png",
     "portrait": "eevee",
-    "hash": "9faa50256d6e841cbf1da6cba79635c54bcd467fbe10240a262b602010b7defd"
+    "hash": "b3099edbc885b29ead1f81558f1dfdcde87671e75dbc3b70226dd75d46d3f292"
   },
   "0134-vaporeon": {
     "number": 134,
@@ -8323,7 +8323,7 @@
     ],
     "file": "0134-vaporeon.png",
     "portrait": "vaporeon",
-    "hash": "a1cde5b54009aad8912f371ce67c82837bc3a4e23d2cd1ac516daff13a5b619e"
+    "hash": "eb7d242feaa1c1b71b1fc8c2fad79e72f47bee4c36952eac2ae1795948d7d3cf"
   },
   "0135-jolteon": {
     "number": 135,
@@ -8364,7 +8364,7 @@
     ],
     "file": "0135-jolteon.png",
     "portrait": "jolteon",
-    "hash": "5aee9c614dc880b0f73be38159e5e89301d28142b4807396f0466482a324bb7a"
+    "hash": "b3314fd9af9dd087eee26e90b82381a457161889eeffc17942808d2380b7f5d4"
   },
   "0136-flareon": {
     "number": 136,
@@ -8408,7 +8408,7 @@
     ],
     "file": "0136-flareon.png",
     "portrait": "flareon",
-    "hash": "85cf0a58e95ae350797c1c058a426df93d768449d7c777f57dd1b50ab8a0155f"
+    "hash": "573a7856f8778be6aaac8c71822b36ddebead77324a89fcea8fb3f2b83d38402"
   },
   "0137-porygon": {
     "number": 137,
@@ -8451,7 +8451,7 @@
     ],
     "file": "0137-porygon.png",
     "portrait": "porygon",
-    "hash": "3222c707af2e58f2df8039cf81fedd374cefc844fba7e06d9ced1272b9f363bc"
+    "hash": "f22c40b64396ecce3930a37799a7e4a398eba5ce619827d41f21cfd9e3c2b6f6"
   },
   "0138-omanyte": {
     "number": 138,
@@ -8496,7 +8496,7 @@
     ],
     "file": "0138-omanyte.png",
     "portrait": "omanyte",
-    "hash": "bf5d163290657a862bcae318c7e3a3de7df21eaf35d0293c613c79b835b79b8f"
+    "hash": "6c813424645c6895213235b050a299d6e1efabcf044645d326a05ab636ae4a9e"
   },
   "0139-omastar": {
     "number": 139,
@@ -8539,7 +8539,7 @@
     ],
     "file": "0139-omastar.png",
     "portrait": "omastar",
-    "hash": "5f5b8bee84e8a5fc7132440d7cc7b10ebb7a5fecdb067e9e12c6d4855e3561c5"
+    "hash": "099241af7c944754fdcd4279c431de7c517e318115034a659f96569e3b57a240"
   },
   "0140-kabuto": {
     "number": 140,
@@ -8584,7 +8584,7 @@
     ],
     "file": "0140-kabuto.png",
     "portrait": "kabuto",
-    "hash": "141d9411a8b8e291b9ce541b4c2e6d275fe9db06320aa62a77d8d72fc3dc0b43"
+    "hash": "205c14c16e2eeb0248124997bbcce4372cfa293ebe1085a0857afee2e3bf923b"
   },
   "0141-kabutops": {
     "number": 141,
@@ -8628,7 +8628,7 @@
     ],
     "file": "0141-kabutops.png",
     "portrait": "kabutops",
-    "hash": "acae254136b91c2ed638c98d8acb626f189ea5fdc53cc866896ced6c0d310350"
+    "hash": "57b16dfc4c083ce13c5364e68fbba59c06733036ce156d4f5b326329f61f5f98"
   },
   "0142-aerodactyl-m": {
     "number": 142,
@@ -8684,7 +8684,7 @@
     ],
     "file": "0142-aerodactyl-m.png",
     "portrait": "aerodactyl-mega",
-    "hash": "cb93cc278333796daf5b18c6335aba8f5e710962ab6648bc2dc7e7e41a142a28"
+    "hash": "f332754d485406fc35279e3dfc3508aca576a6c626c19635ca04779f86649612"
   },
   "0142-aerodactyl": {
     "number": 142,
@@ -8726,7 +8726,7 @@
     ],
     "file": "0142-aerodactyl.png",
     "portrait": "aerodactyl",
-    "hash": "f571d93ebb455845fce857977c7d9418e56b62bb169b8b870e850eead75a4d9f"
+    "hash": "aff59203bb61c27a02eb7755ab03aa25364440b7dc25b740e5e19bcc1f1382c4"
   },
   "0143-snorlax": {
     "number": 143,
@@ -8771,7 +8771,7 @@
     ],
     "file": "0143-snorlax.png",
     "portrait": "snorlax",
-    "hash": "af0f8a76097f555d553a0705c33353d33f3696617f92e90c17d8fd2176d710ee"
+    "hash": "d269c871407057058364a0f83a74d5c450c5e03857b3ec87f25f3c576eb39def"
   },
   "0143-snorlax-sleeptalker": {
     "number": 143,
@@ -8816,7 +8816,7 @@
     ],
     "file": "0143-snorlax-sleeptalker.png",
     "portrait": "snorlax",
-    "hash": "9d6f6cdc450b3d28fb0721335c01fd13e2db27d03ee2e600faff2eee0e66e975"
+    "hash": "d31bcb3f5385811b0c0dd8b55dfb04455abdb409854c078da3faedbc21442193"
   },
   "0143-snorlax-sleeptalker-asleep": {
     "number": 143,
@@ -8860,7 +8860,7 @@
     ],
     "file": "0143-snorlax-sleeptalker-asleep.png",
     "portrait": "snorlax",
-    "hash": "780600c51d3531e5c7b2da27a54f63083097536be78626bdc41d02d15cd4380c"
+    "hash": "f7ca4da3c913c067af008708935365cb02ea8fd23afb5c6adbcd7a9db4beebdc"
   },
   "0144-articuno-r": {
     "number": 144,
@@ -8901,7 +8901,7 @@
     ],
     "file": "0144-articuno-r.png",
     "portrait": "articuno-galar",
-    "hash": "b42aea77586881f9be2b7024a039f44fb2d742b52efdfb8942096deb23eec31a"
+    "hash": "5923ca541207f64f0126ef679c86f4a4f83844d61677315528e31e4a91e3105b"
   },
   "0144-articuno": {
     "number": 144,
@@ -8944,7 +8944,7 @@
     ],
     "file": "0144-articuno.png",
     "portrait": "articuno",
-    "hash": "62f3a68ee8d5f285c11f21b637769b9bf554783ba1847985e46628fdbd1b789b"
+    "hash": "028546341378b7dcde0bfe175aa6a2c12bc782702ae98638a90fc1845047bc6d"
   },
   "0145-zapdos-r": {
     "number": 145,
@@ -8987,7 +8987,7 @@
     ],
     "file": "0145-zapdos-r.png",
     "portrait": "zapdos-galar",
-    "hash": "76553c68344fc487d174422ae50d32c56dcc81cf20aa7ffa46fc245ce55a4842"
+    "hash": "0b526fa2aee168faec9766032e3d5f005d794f9e9d8df06e47b6b0aefcf77a43"
   },
   "0145-zapdos": {
     "number": 145,
@@ -9030,7 +9030,7 @@
     ],
     "file": "0145-zapdos.png",
     "portrait": "zapdos",
-    "hash": "217416c840dda46e0610086b2b00f26c699808958548e7e255a668aad23ddabb"
+    "hash": "5f80ae12dc25d3e5f98fccc6f3597f94514af21f86348e541fc9bda88e3e8046"
   },
   "0146-moltres-r": {
     "number": 146,
@@ -9076,7 +9076,7 @@
     ],
     "file": "0146-moltres-r.png",
     "portrait": "moltres-galar",
-    "hash": "6237c8f547e4398bd06d9fed3c3ea6f51eb6637593604504af2015e5d33be48f"
+    "hash": "6a7d7f81b4243bb83cf5318c5f8581b84fc014d892fbca4e7fb7928d028fd46d"
   },
   "0146-moltres": {
     "number": 146,
@@ -9122,7 +9122,7 @@
     ],
     "file": "0146-moltres.png",
     "portrait": "moltres",
-    "hash": "b81f9ea6cd820c03a25799e550231c5e93b2952fce9ce5bb37b372d1a5c0715c"
+    "hash": "c69013538a7cc3e19f80b0ee0b1b637c4a801151b5f832f065829d7980e9cb9d"
   },
   "0147-dratini": {
     "number": 147,
@@ -9166,7 +9166,7 @@
     ],
     "file": "0147-dratini.png",
     "portrait": "dratini",
-    "hash": "022c5badc2a366657f2c3b87105c263d77ad505179d94c04e35677045b2ed9e3"
+    "hash": "ddfd586a7df8d4be06111ac5d8a799fed7aaec4c7cb74be696ce4556ce7c4764"
   },
   "0148-dragonair": {
     "number": 148,
@@ -9211,7 +9211,7 @@
     ],
     "file": "0148-dragonair.png",
     "portrait": "dragonair",
-    "hash": "1bfbe1e853918f605addbeb4ea87384e7a29dde961da74d06b049de50f4c215d"
+    "hash": "7424d7ba24e9200a7f49f72cd80d1d6a1ae87a3da35aa393fe97f65455fe643c"
   },
   "0149-dragonite-m": {
     "number": 149,
@@ -9269,7 +9269,7 @@
     ],
     "file": "0149-dragonite-m.png",
     "portrait": "dragonite-mega",
-    "hash": "08e55d2bfc43c0e31d0c6cbdb132caed971dd3a8a8ba732f5f11da6166b1cc0e"
+    "hash": "aa7c590e8d8b75bb121a9a520bec173b2db570dfaedf817fec2cb3e762331e82"
   },
   "0149-dragonite": {
     "number": 149,
@@ -9314,7 +9314,7 @@
     ],
     "file": "0149-dragonite.png",
     "portrait": "dragonite",
-    "hash": "9e6d8794a72e794f6baa9850fbc85b69e7a0adc76c63c9f00d33e264705d5e8c"
+    "hash": "24b98a57aa2b4c4030ba6b181083daa49b2f9a713fa7024b8b23b1215a29f5b5"
   },
   "0150-mewtwo-x": {
     "number": 150,
@@ -9369,7 +9369,7 @@
     ],
     "file": "0150-mewtwo-x.png",
     "portrait": "mewtwo",
-    "hash": "f60e3b537f02f1ac41bfcb121ee51f77d531b72c2e0b845d9ab91097520fa078"
+    "hash": "53594ec01827ca6477313f8fc9915a180c5585874ccd4475baca370e11249d57"
   },
   "0150-mewtwo-y": {
     "number": 150,
@@ -9424,7 +9424,7 @@
     ],
     "file": "0150-mewtwo-y.png",
     "portrait": "mewtwo",
-    "hash": "10b3adb54f1c97a478216821043b193dbfd8a94d52f65a1a49108cbe781f8d01"
+    "hash": "ff92cdd207c7d03ceb9e6a6c3779ff7f1139cb69c85b9e847b7677cdc0e4337b"
   },
   "0150-mewtwo": {
     "number": 150,
@@ -9469,7 +9469,7 @@
     ],
     "file": "0150-mewtwo.png",
     "portrait": "mewtwo",
-    "hash": "0a076aab153222e035b48832ddd9bfbd4effd30ce1b51e250a47978277b1f702"
+    "hash": "89f00f0d1c3cffb5056c0c0b8ab75ef1e1ebc860a3e044d1cdc061796c53f3aa"
   },
   "0151-mew": {
     "number": 151,
@@ -9512,7 +9512,7 @@
     ],
     "file": "0151-mew.png",
     "portrait": "mew",
-    "hash": "146c3e2e3b1c38f29d30d493df44a93234a955c0e4462e703b6fc7f5082a3b17"
+    "hash": "9be5ee411b27d083b374f88b5b4a5da08e29ba22d47721560e9e677112869ce9"
   },
   "0152-chikorita": {
     "number": 152,
@@ -9556,7 +9556,7 @@
     ],
     "file": "0152-chikorita.png",
     "portrait": "chikorita",
-    "hash": "8a3ac8530a0e284275048cdd9c20194d007bd890548ef149a9be43a5d6266e78"
+    "hash": "30acf159505660eb32804679a5da4dca533c4884b88ee4aabdcb5c23b7131097"
   },
   "0153-bayleef": {
     "number": 153,
@@ -9599,7 +9599,7 @@
     ],
     "file": "0153-bayleef.png",
     "portrait": "bayleef",
-    "hash": "0bd2a9a97cb2d16caffd81d262262e25ac9b6590c163775cdae70ef89e4aa6fd"
+    "hash": "51cc34265e418021f8582d8657b29fb76a7801dd3b740dd7159c9b580a4b3b24"
   },
   "0154-meganium": {
     "number": 154,
@@ -9644,7 +9644,7 @@
     ],
     "file": "0154-meganium.png",
     "portrait": "meganium",
-    "hash": "a38e83f0707633f5e8a838270d51e94597a8857ef0fec680b56e49153438ab11"
+    "hash": "d9a04168aef1166e8aa4bbf294f37de9683797adeceb75ebbd8572f348d98722"
   },
   "0154-meganium-m": {
     "number": 154,
@@ -9691,7 +9691,7 @@
     ],
     "file": "0154-meganium-m.png",
     "portrait": "meganium-mega",
-    "hash": "9c66e4edf8306a48b973a1c0b7e8fa7388e4a2f4895e23cef47e1c041ca69054"
+    "hash": "4ddd254cb98f953a8eeb7e10165529f5b897f240a1092d6e634657da697cf5f3"
   },
   "0158-totodile": {
     "number": 158,
@@ -9732,7 +9732,7 @@
     ],
     "file": "0158-totodile.png",
     "portrait": "totodile",
-    "hash": "5abeda118db7829c7be199e6b2f0684613dec858be4de242654f320859167668"
+    "hash": "d514d928c7ced38036b8321f9ffbed0fcd18d1edb03da48b6def8c43ef433531"
   },
   "0159-croconaw": {
     "number": 159,
@@ -9775,7 +9775,7 @@
     ],
     "file": "0159-croconaw.png",
     "portrait": "croconaw",
-    "hash": "3de29a155a5516196bb0af0a300eb885a91020daababba132fe41d8d9308dd82"
+    "hash": "267064253b2f5788da8d17047fc72fe0aa82d69bf9cde0922a8e06e85d6babb8"
   },
   "0160-feraligatr": {
     "number": 160,
@@ -9820,7 +9820,7 @@
     ],
     "file": "0160-feraligatr.png",
     "portrait": "feraligatr",
-    "hash": "adbfff547fcd1ed43f6ff9b68b2c568fad24c8742c095a15729eae04fe3a8c81"
+    "hash": "f1c867a088a5190178bbbe1dafd84b36a0897cc87c5692dc591de8e91025f99f"
   },
   "0160-feraligatr-m": {
     "number": 160,
@@ -9875,7 +9875,7 @@
     ],
     "file": "0160-feraligatr-m.png",
     "portrait": "feraligatr-mega",
-    "hash": "c6fe927d02fa075cab94132aed73cbeb7d6fbc4ce5f9a1f2a209dcb348aafe59"
+    "hash": "7c778f56fb3063aadef102befdd5bc638efc7bdb535442cf57c7d839bd9c6a18"
   },
   "0161-sentret": {
     "number": 161,
@@ -9917,7 +9917,7 @@
     ],
     "file": "0161-sentret.png",
     "portrait": "sentret",
-    "hash": "6e459387d1ac42740965863044c3e009c5d3044a6edd3303391627a6780012a2"
+    "hash": "7b43d015cd507d3ed7d23fae035700cc383d6a84ad65a9f71da284a428b7f07a"
   },
   "0162-furret": {
     "number": 162,
@@ -9962,7 +9962,7 @@
     ],
     "file": "0162-furret.png",
     "portrait": "furret",
-    "hash": "06f1117c88657bf316fac7634fe987bdad3c1acce1724e1b15b5fc351db32f72"
+    "hash": "de849342ccd0b1634d7d915e923b7f719e858048917aeb221fc85c91827303bc"
   },
   "0163-hoothoot": {
     "number": 163,
@@ -10006,7 +10006,7 @@
     ],
     "file": "0163-hoothoot.png",
     "portrait": "hoothoot",
-    "hash": "cf813853f5144e4bf0f66872378079064437ede8747778dd42dea76ee44d3fa6"
+    "hash": "7181f332320481c2dd2f981af45a3ad3a1dca3ff99808d98e6cbff8969cb50b0"
   },
   "0164-noctowl": {
     "number": 164,
@@ -10050,7 +10050,7 @@
     ],
     "file": "0164-noctowl.png",
     "portrait": "noctowl",
-    "hash": "ad17b2a9a48affb6c41e1b6c4b66e8304816cdf41fd3bcf5d052af9bf7b123d3"
+    "hash": "bcfce4aa0a76a46da6c069687a7c5f5c63418f775f753700cc0c6f05275f1652"
   },
   "0165-ledyba": {
     "number": 165,
@@ -10092,7 +10092,7 @@
     ],
     "file": "0165-ledyba.png",
     "portrait": "ledyba",
-    "hash": "c27a2db40def72868662cee875bcf8751e4b95d1605fba22993ee981456aabe2"
+    "hash": "3a4a6f919fbba3b31e9acba6b4dbd3456178b0fbdd3a5a8051090d85b1e5a258"
   },
   "0166-ledian": {
     "number": 166,
@@ -10137,7 +10137,7 @@
     ],
     "file": "0166-ledian.png",
     "portrait": "ledian",
-    "hash": "2ac51227f4977d0c5fd7d15a6faa7e9afbb7af9f41bf2d05f4630398ba1ab8ee"
+    "hash": "b3ea6411d84bf0cb780826de7a3950427ff95b5d34d281f1ec50c995254b4bc1"
   },
   "0167-spinarak": {
     "number": 167,
@@ -10182,7 +10182,7 @@
     ],
     "file": "0167-spinarak.png",
     "portrait": "spinarak",
-    "hash": "90dbc30fa42eb741f5777ab5faeb5a20a7641138c879e512e611edafbe3cfecb"
+    "hash": "dbde8e7fba9442ee6ae110fb9cc9307706251af99ef418098d77548c18171fae"
   },
   "0168-ariados": {
     "number": 168,
@@ -10227,7 +10227,7 @@
     ],
     "file": "0168-ariados.png",
     "portrait": "ariados",
-    "hash": "0bbfa79e5563e409d10de772d36b0ec9b99abf5d1391a8238776f361405f3f6d"
+    "hash": "ac3ced4a7800af075e8063b55f6abd72418001cf73b754b0c44bdcc090121505"
   },
   "0169-crobat": {
     "number": 169,
@@ -10270,7 +10270,7 @@
     ],
     "file": "0169-crobat.png",
     "portrait": "crobat",
-    "hash": "ac1b64fc3bcddb086f082d29b3e077ef83829bc7094e130a37976a758d1ac449"
+    "hash": "e13f3ded82d31eb65eb9d8312f21090edfd74fc7713085cb89038b17514e1ff0"
   },
   "0170-chinchou": {
     "number": 170,
@@ -10312,7 +10312,7 @@
     ],
     "file": "0170-chinchou.png",
     "portrait": "chinchou",
-    "hash": "52e0963028937f5c502f5b463def57b52a018c83fd2e322c7078076fd70a1256"
+    "hash": "9533f640ddc34b05445ae7f27f9d5dae7c71ef253c2b225630f95d2f06555770"
   },
   "0171-lanturn": {
     "number": 171,
@@ -10357,7 +10357,7 @@
     ],
     "file": "0171-lanturn.png",
     "portrait": "lanturn",
-    "hash": "aba469103dc41e27d14ce528c7649de5150914c30c79abe773d8ac58b1b42e54"
+    "hash": "48b3f7b3894f0df1e9dfaa1f0ba29bf60e7d7dc3ff0a02f3f16a194dde64009c"
   },
   "0172-pichu": {
     "number": 172,
@@ -10400,7 +10400,7 @@
     ],
     "file": "0172-pichu.png",
     "portrait": "pichu",
-    "hash": "f38936582b20dc75409b959084efee3070b128b31b0bc6e158657725a67af020"
+    "hash": "830cafa7140c8720e8543408828c7c1b10b167570a9b9e1a4b87631093c42ac9"
   },
   "0173-cleffa": {
     "number": 173,
@@ -10443,7 +10443,7 @@
     ],
     "file": "0173-cleffa.png",
     "portrait": "cleffa",
-    "hash": "a679ad9ba4a31c469a89bdb74d80c71c476c67a4bd2c97e56678dcfe197b47df"
+    "hash": "d6f66c4bcdded1db8925cbc90602ff5cab67d35961d35970e7d9effb30d8ad0c"
   },
   "0174-igglybuff": {
     "number": 174,
@@ -10486,7 +10486,7 @@
     ],
     "file": "0174-igglybuff.png",
     "portrait": "igglybuff",
-    "hash": "4405aceadf2fabd8c9dfefe899b8d32864b7b44395b0b2d150b78d4443ee46a3"
+    "hash": "9c4688ea8eaf3d8931d4e4bbda8c96f6a516402b6a4351aa0a8a3488781736ef"
   },
   "0175-togepi": {
     "number": 175,
@@ -10518,7 +10518,7 @@
     ],
     "file": "0175-togepi.png",
     "portrait": "togepi",
-    "hash": "0ed1efa528288404b221161148b65814e2b2b517a31e93e715dd5033754e3c40"
+    "hash": "83f66489664a70ca2e730bec173d972380ccfdda46e50bed15add88575725790"
   },
   "0176-togetic": {
     "number": 176,
@@ -10561,7 +10561,7 @@
     ],
     "file": "0176-togetic.png",
     "portrait": "togetic",
-    "hash": "d94deef23b3574059bbdc96421f6ea9099ee502649fc15edb3ee32dd8d7b6503"
+    "hash": "8ee22ec2b0451f5d7a3d30df447e474241a6f61c23645306b3b0213e6a3408e8"
   },
   "0177-natu": {
     "number": 177,
@@ -10605,7 +10605,7 @@
     ],
     "file": "0177-natu.png",
     "portrait": "natu",
-    "hash": "55fdc16562756362d0dbe032d743bb86c51cd125d866a17d44ea2227adbd4b8a"
+    "hash": "5545c6f1a7b39b1b8da00d4661a2d22e100dcd7beccbf50e28b8a1f1e91f5b14"
   },
   "0178-xatu": {
     "number": 178,
@@ -10649,7 +10649,7 @@
     ],
     "file": "0178-xatu.png",
     "portrait": "xatu",
-    "hash": "ef514ff2e97aa43aec12380f9ad96321877169fdded14ebde5a1317ed46445f8"
+    "hash": "d29f705f9e8b494d6c75b0f72a687988490679afa7c9fb0f63e5851ce5574da2"
   },
   "0179-mareep": {
     "number": 179,
@@ -10693,7 +10693,7 @@
     ],
     "file": "0179-mareep.png",
     "portrait": "mareep",
-    "hash": "d9b5d305215f9775eeaf7e263987a4a53d304b51cf2192b67d5b05b444574785"
+    "hash": "60d8231fc47ba5d789bcfde2c60de879be628aad975ef2e387365091c6553b33"
   },
   "0180-flaaffy": {
     "number": 180,
@@ -10736,7 +10736,7 @@
     ],
     "file": "0180-flaaffy.png",
     "portrait": "flaaffy",
-    "hash": "59e58c5f9260a55420b2926c54ee362ac3310e0e93afab28d01171bb10ecdf93"
+    "hash": "2a07dc53a4a7e5cc296cf206a330c6e420558802f635d3cbcec71864938ec0dd"
   },
   "0181-ampharos-m": {
     "number": 181,
@@ -10792,7 +10792,7 @@
     ],
     "file": "0181-ampharos-m.png",
     "portrait": "ampharos-mega",
-    "hash": "5093d74eee5f0af020196749383e46e4702f59271dc25367c8fe82ab31d7d1dd"
+    "hash": "cc5f1b2ce2c4da649bc6b0383a2688cf7ecaaf71e5955fa01155c6ac75e93bcd"
   },
   "0181-ampharos": {
     "number": 181,
@@ -10835,7 +10835,7 @@
     ],
     "file": "0181-ampharos.png",
     "portrait": "ampharos",
-    "hash": "66b3f880711d9ed3b881741d35fba5c658f78b5db911cac629251b10a0834dfd"
+    "hash": "24fecb48b629c95d7aa867c0b988e8314f39f430841490b413fa702a9c40ace5"
   },
   "0182-bellossom": {
     "number": 182,
@@ -10880,7 +10880,7 @@
     ],
     "file": "0182-bellossom.png",
     "portrait": "bellossom",
-    "hash": "403f71ab203627aa326eb39cec3eadc5ff0af2a8c16613caaf30120107ab8f61"
+    "hash": "8a0d01b512e5500a805fcb37365e3f99cff9dc52311b61f1efb1470eecf179d9"
   },
   "0183-marill": {
     "number": 183,
@@ -10924,7 +10924,7 @@
     ],
     "file": "0183-marill.png",
     "portrait": "marill",
-    "hash": "d84f7bef8dc6764bd69334c95fce54cad9a116a4ac1c554aa4344abffceb62e3"
+    "hash": "651ff5086fae4d9b857c1d57c99f6baf9c377830439e12f1c77e9544fd4feea0"
   },
   "0183-azumarill": {
     "number": 183,
@@ -10968,7 +10968,7 @@
     ],
     "file": "0183-azumarill.png",
     "portrait": "marill",
-    "hash": "4a0cf9136d0ecd8a10259dd453ab79bb09dd7b84e429b6de1a7b700afb1a236e"
+    "hash": "e3ba4f82b8598a9d7dfc7c58ff535d1ac2610aa48aedb47462b33db554b7d5a0"
   },
   "0185-sudowoodo": {
     "number": 185,
@@ -11009,7 +11009,7 @@
     ],
     "file": "0185-sudowoodo.png",
     "portrait": "sudowoodo",
-    "hash": "b2d94f8547207d2e6407bc7213db8fb009d4a2567103ca10d9314dfd1d7bb59e"
+    "hash": "faf3d661e917a0b9fb4616d7ad489a3901715e65600f241ee311ff00b0d83965"
   },
   "0185-shiny-sudowoodo": {
     "number": 185,
@@ -11050,7 +11050,7 @@
     ],
     "file": "0185-shiny-sudowoodo.png",
     "portrait": "sudowoodo",
-    "hash": "9e61e53c45a238ab4d16853157c9abba11da034c2021eee9b7b5126c1bf1f3a6"
+    "hash": "05ca9d0fbf3e7c5034c91aaf645c14020d79713a375dd5eac9e367db3877c30b"
   },
   "0186-politoad": {
     "number": 186,
@@ -11095,7 +11095,7 @@
     ],
     "file": "0186-politoad.png",
     "portrait": "politoed",
-    "hash": "0044ef709f9d4a8c9e7c8a2f288bb64f6373ac18a5992e51fe1ab585e0c3e6c0"
+    "hash": "219bf8cff1f860cfc150a78c697a1d18517979dfded4dcbfa5e45bf41e936d39"
   },
   "0195-espeon": {
     "number": 195,
@@ -11138,7 +11138,7 @@
     ],
     "file": "0195-espeon.png",
     "portrait": "quagsire",
-    "hash": "669a44b3d3d30bf2b2c67544243834239f07928d676271d8abfef0221847922a"
+    "hash": "777ce28320e6b64138c07634f41d709c77e27bda4854ee151f547744cb266ab3"
   },
   "0196-umbreon": {
     "number": 196,
@@ -11182,7 +11182,7 @@
     ],
     "file": "0196-umbreon.png",
     "portrait": "espeon",
-    "hash": "e5cf34e9c5fbb9837d03665a22cba2ec74bdabf9943181bd743699a37e9b2ae9"
+    "hash": "a325a2f212e8f0831567ddae50ebc02f0c5923009aea502e8b7141b2d2632715"
   },
   "0198-murkrow": {
     "number": 198,
@@ -11227,7 +11227,7 @@
     ],
     "file": "0198-murkrow.png",
     "portrait": "murkrow",
-    "hash": "aa291517c6f1cb13b85299fe266aeb14cf926dda11e0db456ead29eceaa60c7e"
+    "hash": "7fa5d0b4b63fd851e02671b4749856e8d86370ce0965320348f652234642431b"
   },
   "0199-slowking": {
     "number": 199,
@@ -11272,7 +11272,7 @@
     ],
     "file": "0199-slowking.png",
     "portrait": "slowking",
-    "hash": "ecb72043a8e3e1972e461b48d9c75946419e6d6514d6ec4171fa15878c32c0c7"
+    "hash": "6d7ca546aa3c4b9b0cd9269a188b7a3f316e57861e93cea9160d4850b9636cd5"
   },
   "0199-slowking-r": {
     "number": 199,
@@ -11316,7 +11316,7 @@
     ],
     "file": "0199-slowking-r.png",
     "portrait": "slowking-galar",
-    "hash": "612c1e9e5da53fa9c8344a0a916d19110be29ec9116c38db8465fa9c8169a499"
+    "hash": "1646a12269e820d582c1300632a7399e5191eef5c5dd6242b5657b464817ec37"
   },
   "0199-slowking-m": {
     "number": 199,
@@ -11360,7 +11360,7 @@
     ],
     "file": "0199-slowking-m.png",
     "portrait": null,
-    "hash": "43df543a2a98824256bb6480dab0514f5727b7a6e1ecd0c32220fe6763c998e5"
+    "hash": "068e35c24f5a04c56dd02cff4c71d2760ae205402d039aba59fd8e664c37ffaa"
   },
   "0200-misdreavus": {
     "number": 200,
@@ -11405,7 +11405,7 @@
     ],
     "file": "0200-misdreavus.png",
     "portrait": "misdreavus",
-    "hash": "46e65df861eff18db7022dc542e1511734a628bf4fae364f76664ba56387887e"
+    "hash": "b4b4dd772a8b15b17f510dc2310dba8c785774514b10f92b8faefc79940187b9"
   },
   "0202-wobbuffet": {
     "number": 202,
@@ -11444,7 +11444,7 @@
     ],
     "file": "0202-wobbuffet.png",
     "portrait": "wobbuffet",
-    "hash": "bc62e947c854b3faa8076121de778b1009b630b7f906cf0a6856cd2f08f5fb83"
+    "hash": "552ee75e938ffa848edb10d4e19ccd8fa4fbbda9f4182c8388571f792e276a76"
   },
   "0204-pineco": {
     "number": 204,
@@ -11485,7 +11485,7 @@
     ],
     "file": "0204-pineco.png",
     "portrait": "pineco",
-    "hash": "e465b7a5d88910e224c6a33e3a91dfbe6e2cf1c50e162582d5dae79085c38f41"
+    "hash": "3b6eea6e70f9decc1d28e84a6d87a41f228c290673e5b5dc5edaeb06365ac624"
   },
   "0205-forretress": {
     "number": 205,
@@ -11529,7 +11529,7 @@
     ],
     "file": "0205-forretress.png",
     "portrait": "forretress",
-    "hash": "4ef5304aaa657612f07413e289ae18c37f6323e38c2034643b19958c50c56985"
+    "hash": "dfd06c9e1426976bd43b5546e167b768e21e6fd1d28ec9892ae3bfbcaa6eccc5"
   },
   "0207-gligar": {
     "number": 207,
@@ -11573,7 +11573,7 @@
     ],
     "file": "0207-gligar.png",
     "portrait": "gligar",
-    "hash": "de0032b6834b8d03c8327dd3fea085bee8dce94b343e4b5c299b7e3790a00f95"
+    "hash": "11b6cd17d6712e30877cabdde2a7a2058a9476cd5e65e1b0f941642edc35aaed"
   },
   "0208-steelix-m": {
     "number": 208,
@@ -11625,7 +11625,7 @@
     ],
     "file": "0208-steelix-m.png",
     "portrait": "steelix-mega",
-    "hash": "dfa907b4f58830e466ae5b6da98ef6d73bb5e1f06537052e841ff3a0ae47d2ca"
+    "hash": "d310d41750c8a80d0e2ba4467480bdde654f64e62c7e0af535e85e5345ec46f3"
   },
   "0208-steelix": {
     "number": 208,
@@ -11668,7 +11668,7 @@
     ],
     "file": "0208-steelix.png",
     "portrait": "steelix",
-    "hash": "384768182eea731dc5d90bfc4b13e92156b2c945cb1fb4dbade3e0381d886fcc"
+    "hash": "8d016b886a78e18daa85b5cdb924e5a4ad9748ba0ff8613a4256243d35509475"
   },
   "0209-snubbull": {
     "number": 209,
@@ -11709,7 +11709,7 @@
     ],
     "file": "0209-snubbull.png",
     "portrait": "snubbull",
-    "hash": "68826d82b9b36d2df96bc36e859145ec8a428dea098c13bf22c553845b0c340c"
+    "hash": "fa9d55d21d0b4b9f7faef1d42d58a0920175d9ba17ef3b1f872d36bfa037dde3"
   },
   "0210-granbull": {
     "number": 210,
@@ -11751,7 +11751,7 @@
     ],
     "file": "0210-granbull.png",
     "portrait": "granbull",
-    "hash": "b65989930ba9e3fc53682177db014ca3af43a4e8287581bea228b98ebc35add6"
+    "hash": "34489a11394484dc2fef00d0718394cee2a0b8d1e7b2df7875573b354e7430c7"
   },
   "0212-scizor-m": {
     "number": 212,
@@ -11806,7 +11806,7 @@
     ],
     "file": "0212-scizor-m.png",
     "portrait": "scizor-mega",
-    "hash": "a8fd0829ceeac77c6b50552b2b8adaa0c467a705c7ee6be65da3a5e3cbcef8bc"
+    "hash": "435098eb3a926dca271a860d8d4a3e8d668d9ab032313977c8fc5eee4fa4b98a"
   },
   "0212-scizor": {
     "number": 212,
@@ -11852,7 +11852,7 @@
     ],
     "file": "0212-scizor.png",
     "portrait": "scizor",
-    "hash": "6fb71cb82a76ad2d5399d37716b01d3ad310fb212c0242059f276c77d880b8df"
+    "hash": "779bc8379508f74c899f191530888f370888528cf6a6480ae07d6fb3c50721ac"
   },
   "0214-heracross-m": {
     "number": 214,
@@ -11892,7 +11892,7 @@
     ],
     "file": "0214-heracross-m.png",
     "portrait": "heracross-mega",
-    "hash": "22ebd84eb5406fc358f61686ca98c8d55eb522b5e0177480d02e183d48153cfd"
+    "hash": "19f9144c88de13453d2ebce1f4ed8ad76028013a94b6a482b18cff4894e11e8a"
   },
   "0214-heracross": {
     "number": 214,
@@ -11937,7 +11937,7 @@
     ],
     "file": "0214-heracross.png",
     "portrait": "heracross",
-    "hash": "657befe3ebd35c6e1b9e572dacd5cf1fa0addafea057683e59ed031fa6790e05"
+    "hash": "f5838c4748c69c086ed67d5d9104ff9c3bcb0508054b38152601e2d0829f1edd"
   },
   "0215-sneasel": {
     "number": 215,
@@ -11981,7 +11981,7 @@
     ],
     "file": "0215-sneasel.png",
     "portrait": "sneasel",
-    "hash": "e3e459d9ed03b6848cc786598abcdf64ebede0fe839f0e6dbec7c7bcabd16cc2"
+    "hash": "25275085f03f633cc413f9a2083686abd4f361cf5e8170e56e6ad55b605a41a7"
   },
   "0215-sneasel-r": {
     "number": 215,
@@ -12025,7 +12025,7 @@
     ],
     "file": "0215-sneasel-r.png",
     "portrait": "sneasel-hisui",
-    "hash": "ca3cc291f8e28e6a3cca7d70a8bc3178306934a5b9e2b13f6b753257675b7c42"
+    "hash": "fb61cc2f4f57939243205758792967f759acd36e545f590904820a6e2af28777"
   },
   "0216-teddiursa": {
     "number": 216,
@@ -12064,7 +12064,7 @@
     ],
     "file": "0216-teddiursa.png",
     "portrait": "teddiursa",
-    "hash": "3c3b4aa9c471ba3cd8478e3985313757bdc78ec37a4dda1288432f766edcb4f7"
+    "hash": "275d39f68af77ef9260ff8e7ede299fe31a25e53036b5bf79c53da1f97e0da3f"
   },
   "0217-ursaring": {
     "number": 217,
@@ -12107,7 +12107,7 @@
     ],
     "file": "0217-ursaring.png",
     "portrait": "ursaring",
-    "hash": "98a14978196d147693517e99b85c4da62ce7ea1c3bde28633159a6df3658604b"
+    "hash": "22c9584c8fa643fd4d217f196a486ef4f196b1053ea9a4b475648831082c47b7"
   },
   "0218-slugma": {
     "number": 218,
@@ -12150,7 +12150,7 @@
     ],
     "file": "0218-slugma.png",
     "portrait": "slugma",
-    "hash": "ee6da272d8da85a767d04bb52545f0b102713764f17e14831f90c725e2d68f87"
+    "hash": "cde509f230ff2aa79f342719baac2fec4dca35b381a45210c5ebbc25ab52b038"
   },
   "0219-magcargo": {
     "number": 219,
@@ -12195,7 +12195,7 @@
     ],
     "file": "0219-magcargo.png",
     "portrait": "magcargo",
-    "hash": "209dddd8e39913c4269c9a6a300890ab31daaa065c4ea0c93a4e598e3f9965cd"
+    "hash": "ebdae2d3b38b9a3fcfb12add98cf7f1f1f5b97dd3163d349a43d012beca2eee7"
   },
   "0220-swinub": {
     "number": 220,
@@ -12235,7 +12235,7 @@
     ],
     "file": "0220-swinub.png",
     "portrait": "swinub",
-    "hash": "73fe654ec536e1e949852a71cfd900f4f572417f1a505e259c5719fa7c04f55f"
+    "hash": "a482052c585401d75d2012b31ad553060afee902da9709e0a6e5ddd6415e3220"
   },
   "0221-piloswine": {
     "number": 221,
@@ -12281,7 +12281,7 @@
     ],
     "file": "0221-piloswine.png",
     "portrait": "piloswine",
-    "hash": "14da48fa2ba8770b38215156c08f9b497c512eb68b4e8193e2fa8d4a4015c93e"
+    "hash": "cb9e7c518e128f91361d5dc9f3cf6947d1cc04cd1720abe743349649753243e3"
   },
   "0222-corsola": {
     "number": 222,
@@ -12323,7 +12323,7 @@
     ],
     "file": "0222-corsola.png",
     "portrait": "corsola",
-    "hash": "280f81902ed6a8cc6d28000a0e31763880fcdce5500aa2ab3d01f2a62e33ace6"
+    "hash": "5776b5294665e4aab3ca009797fe43b9c02ffb4565800448c62d7bd014d498fd"
   },
   "0222-corsola-r": {
     "number": 222,
@@ -12365,7 +12365,7 @@
     ],
     "file": "0222-corsola-r.png",
     "portrait": null,
-    "hash": "1357d08ebb80dc9bf94ba0045d55e451780aa84e2c46114b5bc5e35dee2d7813"
+    "hash": "2980a832354f60c5936b62bd7825769ecf73cb9f72fd07c2a33d9a0492a6ffa1"
   },
   "0225-delibird": {
     "number": 225,
@@ -12410,7 +12410,7 @@
     ],
     "file": "0225-delibird.png",
     "portrait": "delibird",
-    "hash": "5895c5d226aec814427755028ee0207354b178f6f98c8e2fd4cdd304fe0bd197"
+    "hash": "2f2faa1671d678cabb00009f0814dbe30e98ac7570836770c1bb5da3bdc6e3b3"
   },
   "0227-skarmory-m": {
     "number": 227,
@@ -12461,7 +12461,7 @@
     ],
     "file": "0227-skarmory-m.png",
     "portrait": "skarmory-mega",
-    "hash": "a4ea254c2ed55101a5bbffb5c2891899492194ad4f479c79ed479a235828ddc9"
+    "hash": "c9fb8e1e484da3cde9e620557d373363b9da6eaef621ac699fe0d690085e7a67"
   },
   "0227-skarmory": {
     "number": 227,
@@ -12507,7 +12507,7 @@
     ],
     "file": "0227-skarmory.png",
     "portrait": "skarmory",
-    "hash": "bd28d2ad0ba84d6335e35ed266cb44b1b503b367875c33213128b0aeff649574"
+    "hash": "82c06a5cc6518dcf6e6cdb10df1f4125f314e5244a9a41344b5a3eb2d2238c7c"
   },
   "0228-houndour": {
     "number": 228,
@@ -12552,7 +12552,7 @@
     ],
     "file": "0228-houndour.png",
     "portrait": "houndour",
-    "hash": "00153aa8a4fb3b307f94de3a5f022524f01c4177161bf82b8f8bb8d60a6e7459"
+    "hash": "78b933e7cf071ecd278a9ab0a2d02bd9d8ad8fe9459391f1bab625658828751e"
   },
   "0229-houndoom-m": {
     "number": 229,
@@ -12608,7 +12608,7 @@
     ],
     "file": "0229-houndoom-m.png",
     "portrait": "houndoom-mega",
-    "hash": "cb65ad4c2225583027dcbb8adb1126437109e6b94971fb994480706f080d24f9"
+    "hash": "e1f74662057b34d60b3f48ee77f4fba0d1de6d7ec1b10a0f7c32f6c8f75a3b28"
   },
   "0229-houndoom": {
     "number": 229,
@@ -12654,7 +12654,7 @@
     ],
     "file": "0229-houndoom.png",
     "portrait": "houndoom",
-    "hash": "701037d3a4ecfd3d16930e49a7f4559aadb4eed58acd1b4950ddf100926d4273"
+    "hash": "a44c2b04dbec23f170691de90da02652840f104bf43d4a8b419f265c5e6f96de"
   },
   "0230-kingdra": {
     "number": 230,
@@ -12698,7 +12698,7 @@
     ],
     "file": "0230-kingdra.png",
     "portrait": "kingdra",
-    "hash": "347d4586dee8c1e2a1a7fd39450db473f5d14f53a54f40025cd994cf819573d5"
+    "hash": "2f408272eb30da5a02703d9d16ca3b80eeca71322ae1fb7d56ebb6c69bca47e8"
   },
   "0231-phanpy": {
     "number": 231,
@@ -12739,7 +12739,7 @@
     ],
     "file": "0231-phanpy.png",
     "portrait": "phanpy",
-    "hash": "435cc44199127c93fb9e86864dc192f2f4da063adc5a85728e31031cc1bddcf7"
+    "hash": "1982de50414c0d2cd35c4adab56c22868dd946c5455cf88e6907f3bf97f1c9dc"
   },
   "0232-donphan-m": {
     "number": 232,
@@ -12790,7 +12790,7 @@
     ],
     "file": "0232-donphan-m.png",
     "portrait": null,
-    "hash": "2d2b2a392127eb006a659d74bdc3537b400d5676eb7b37763c28dbae66ceb8e8"
+    "hash": "93550390fa2482ec120b455aed77a88ffb54b74d6520ecc8ea415f4a67a86f6e"
   },
   "0232-donphan": {
     "number": 232,
@@ -12833,7 +12833,7 @@
     ],
     "file": "0232-donphan.png",
     "portrait": "donphan",
-    "hash": "0947117102b811b1df9410bf9c581a1155d3e7ed65baa1bc810b61a2dc33be6a"
+    "hash": "adc066ea252d41d1b1d9c450f2e704c705a8a62a4a3c99ab064b0f44e00cfe04"
   },
   "0233-porygon2": {
     "number": 233,
@@ -12875,7 +12875,7 @@
     ],
     "file": "0233-porygon2.png",
     "portrait": "porygon2",
-    "hash": "8284cf67a68ebd5546b8d15e52035b1d71110caf1a3c05c4f96102786b47c9bb"
+    "hash": "3c5be2b73804104324732c63bece6a0499fb5cccc1c640d1dc8ad2aaefed6acd"
   },
   "0235-smeargle": {
     "number": 235,
@@ -12916,7 +12916,7 @@
     ],
     "file": "0235-smeargle.png",
     "portrait": "smeargle",
-    "hash": "ec0e0f493cba2bf857368c62b0c31bf71373aab335372a7b7961b332ab57f9c9"
+    "hash": "b5c849d140fb5b549770c97d1b9b99e8b7a62de3bc366152255f41d7a88a6f11"
   },
   "0236-tyrogue": {
     "number": 236,
@@ -12957,7 +12957,7 @@
     ],
     "file": "0236-tyrogue.png",
     "portrait": "tyrogue",
-    "hash": "989beb536f34b178554208845fdbef7128c9db175d85be9bc91f359316d6c870"
+    "hash": "25b2d4b54a2db0d8d06ef09a83e2bf9116aa8a66bf3bcdd7b0a7a26bf3428517"
   },
   "0237-hitmontop": {
     "number": 237,
@@ -12996,7 +12996,7 @@
     ],
     "file": "0237-hitmontop.png",
     "portrait": "hitmontop",
-    "hash": "b96fc76407899fa8ffd96c5d1da035314ade786fdc4aa239f7ce486f2e021fdb"
+    "hash": "cd9dc406e540ae5d16e419405e2b9bdfa03252b3efdbc065bfd8eb4168441e98"
   },
   "0238-smoochum": {
     "number": 238,
@@ -13041,7 +13041,7 @@
     ],
     "file": "0238-smoochum.png",
     "portrait": "smoochum",
-    "hash": "e983456477441968929ee7f9de6a417098e889251213818ec6cc6fcae260e969"
+    "hash": "bde755e5ed45a9830389a86b1c4fc967f165a626bdaef6ea5731aaf116c56138"
   },
   "0239-elekid": {
     "number": 239,
@@ -13084,7 +13084,7 @@
     ],
     "file": "0239-elekid.png",
     "portrait": "elekid",
-    "hash": "b9994c6ac8a5bb610dff781fcb16b9852bcd2bf3e4976f5f47272a16f68910db"
+    "hash": "669b405bbe9eace50378ceb10ace1ca078632f20de6036be45a41cca2f4c18ba"
   },
   "0240-magby": {
     "number": 240,
@@ -13128,7 +13128,7 @@
     ],
     "file": "0240-magby.png",
     "portrait": "magby",
-    "hash": "4d632b127bc25874edf26b9326c9d13707f8572940cad3a977a3384d93a50aad"
+    "hash": "87357faa304f901b3f82fb5242ec422007c2dcd5e43b9367fd3ebdbc9eaae3f5"
   },
   "0241-miltank": {
     "number": 241,
@@ -13174,7 +13174,7 @@
     ],
     "file": "0241-miltank.png",
     "portrait": "miltank",
-    "hash": "552ac152f150c4687a11dccc81252f56ae57dbecf719e884322fb3f513a2607a"
+    "hash": "2b33493960d58d3a1a7dd1879d0d4c8d2aa8ccdffca3d5791d92ad830bd40fe2"
   },
   "0242-blissey": {
     "number": 242,
@@ -13217,7 +13217,7 @@
     ],
     "file": "0242-blissey.png",
     "portrait": "blissey",
-    "hash": "7e6f1f0f5ff5c200afb89e0ec623011793834cc20a61dcb10bfc21b42ad7b1cb"
+    "hash": "afdd3378d09ecb5fde6a37cc67da491eb22ba087ba04c4bc8303a5b207522ec6"
   },
   "0243-raikou-1": {
     "number": 243,
@@ -13261,7 +13261,7 @@
     ],
     "file": "0243-raikou-1.png",
     "portrait": "raikou",
-    "hash": "93e748503695f615a7dd0d7919556aa813ddf994589b45893c562e0347ddec53"
+    "hash": "1ed8f4a46a480e378a665d723092adf1c58f1ba8024b33af9ccdcebd2406c86c"
   },
   "0243-raikou-2": {
     "number": 243,
@@ -13308,7 +13308,7 @@
     ],
     "file": "0243-raikou-2.png",
     "portrait": null,
-    "hash": "dd400583ff3cb09806237c3523cd40de0c4973444a84376b90166c33ac8fdc65"
+    "hash": "c1516a65d5831445a2f17039af04d46e74948bfe0a9e7a364a8aa64737932206"
   },
   "0244-entei-1": {
     "number": 244,
@@ -13353,7 +13353,7 @@
     ],
     "file": "0244-entei-1.png",
     "portrait": "entei",
-    "hash": "1ba2f60a3632b951f9d36dd290000c4fdbacd118a4438db3b5766d5b011afca8"
+    "hash": "e89f1548357168f990312013764a614bc8e84c3fee5bd7fdd53eb1ac4c26437b"
   },
   "0244-entei-2": {
     "number": 244,
@@ -13399,7 +13399,7 @@
     ],
     "file": "0244-entei-2.png",
     "portrait": null,
-    "hash": "8fc2975aecc731fd1d72e7b5ebc41aac95de5af8b75c6e8a176463656a95c5d6"
+    "hash": "e92fad98aaf139c12e9750851f8fe94083298170ca3389345f9e6001325a2b60"
   },
   "0245-suicune-1": {
     "number": 245,
@@ -13445,7 +13445,7 @@
     ],
     "file": "0245-suicune-1.png",
     "portrait": "suicune",
-    "hash": "d897ca39e179c9c705bad568a4425f9e31014e805b1018771d0722a0f8d0bce6"
+    "hash": "7d8d1e5cd589669903bc50332c25a5fc6df36c43da254432e2beeb4642c253d9"
   },
   "0245-suicune-2": {
     "number": 245,
@@ -13490,7 +13490,7 @@
     ],
     "file": "0245-suicune-2.png",
     "portrait": null,
-    "hash": "a966629b827b1ade5f1020d52a9bcc2f9b8361b816c11c5afc69d9ccca4f7f64"
+    "hash": "3f04eff0f85ecfcdf5908991bb06f6e789c2b8ce8bd345096b7fcea83769f19e"
   },
   "0246-larvitar": {
     "number": 246,
@@ -13532,7 +13532,7 @@
     ],
     "file": "0246-larvitar.png",
     "portrait": "larvitar",
-    "hash": "ee05710a7c6369d7fc8323d59b78247d0da8b65610e82cca2fc7747d536842d3"
+    "hash": "f7e81f1aeba510d8c3dbb2efbec38f76029d6f77248479c864dcd271eabc4b8e"
   },
   "0247-pupitar": {
     "number": 247,
@@ -13577,7 +13577,7 @@
     ],
     "file": "0247-pupitar.png",
     "portrait": "pupitar",
-    "hash": "3429f4406dec41cd12f205ae0c71e7567852740cc656a663e1879aa642d91952"
+    "hash": "e43759bf75b5091640ad3459ac16eabafb3a871f120d437079397cd8cd3eb7d5"
   },
   "0248-tyranitar-m": {
     "number": 248,
@@ -13631,7 +13631,7 @@
     ],
     "file": "0248-tyranitar-m.png",
     "portrait": "tyranitar-mega",
-    "hash": "a53578009c37d680a3cc3978bd4265f21050c8d2ed97047a49059563c2a6b20a"
+    "hash": "7c4a632415a4ff0724b63370260b012d3d83dd676c2c4962005a9531fd5e4878"
   },
   "0248-tyranitar": {
     "number": 248,
@@ -13677,7 +13677,7 @@
     ],
     "file": "0248-tyranitar.png",
     "portrait": "tyranitar",
-    "hash": "28d0c64e52c7d377a07b517cb3bfe65ace7a67050a9a7057e29e2336b8a3b998"
+    "hash": "98b42445b2382d8ee81e689200e628551490b6b8ca2e1de0b677ef8c51dd24f4"
   },
   "0251-celebi": {
     "number": 251,
@@ -13721,7 +13721,7 @@
     ],
     "file": "0251-celebi.png",
     "portrait": "celebi",
-    "hash": "db5747e5f556b5c50ee71753647a880d2ffd4a5e64794d7bfa6f4628843cf50f"
+    "hash": "ad1b7f07720331e2da97f896dcacbd8bd14a226064ad34448dffb7bee1cc395e"
   },
   "0252-treecko": {
     "number": 252,
@@ -13762,7 +13762,7 @@
     ],
     "file": "0252-treecko.png",
     "portrait": "treecko",
-    "hash": "510952365d0e49229c05180b826a3d12985c107037faabfc900d7c8eb4deb871"
+    "hash": "70ff326c6858050bcca163f24553d9f123d5d57198627bb9093798f509008d39"
   },
   "0253-grovyle": {
     "number": 253,
@@ -13801,7 +13801,7 @@
     ],
     "file": "0253-grovyle.png",
     "portrait": "grovyle",
-    "hash": "f2ea14b1f20fa7f51cde48c7290dc54e8aad458c83e341fefc2f863844ea63d3"
+    "hash": "74c9499e3074f7e872b487dcaa23dba0f34b4925773ccb0c1180c027aa378dcb"
   },
   "0254-sceptile-m": {
     "number": 254,
@@ -13857,7 +13857,7 @@
     ],
     "file": "0254-sceptile-m.png",
     "portrait": "sceptile-mega",
-    "hash": "3ad68133cc15ff13a4669bffd09ddf13ce2cfeadbfd865e9c4689b3f2866172a"
+    "hash": "6eb8770446aeda6b53ccfa31113de47dc3f981822d3e42881304f81890f0fa0a"
   },
   "0254-sceptile": {
     "number": 254,
@@ -13902,7 +13902,7 @@
     ],
     "file": "0254-sceptile.png",
     "portrait": "sceptile",
-    "hash": "5d57a8bd8872ed2b243c6a2e2fbdd51865a6e3abe572b3a7e4f437961a793f8a"
+    "hash": "a29be33332cbcb48b2032551a120b41dee8a59b6e47376b6bfdbe7692c11764d"
   },
   "0255-torchic": {
     "number": 255,
@@ -13946,7 +13946,7 @@
     ],
     "file": "0255-torchic.png",
     "portrait": "torchic",
-    "hash": "f2c48bb7aff4db97048788911b24e14031e7a6352e2bcbce30f72971ac299410"
+    "hash": "037bd5aebb329e74609e0a80a3a512c2e1ab5100c78e656a49d370f39fab34bb"
   },
   "0256-combusken": {
     "number": 256,
@@ -13991,7 +13991,7 @@
     ],
     "file": "0256-combusken.png",
     "portrait": "combusken",
-    "hash": "d324189ec9077247107d92c89f7cad55efb71ce7713e3e8f68feb013d113fd9c"
+    "hash": "aa333ba56f604c82ca6a278acc437465f41f1229829d2a6273523c248af9b38e"
   },
   "0257-blaziken-m": {
     "number": 257,
@@ -14048,7 +14048,7 @@
     ],
     "file": "0257-blaziken-m.png",
     "portrait": "blaziken-mega",
-    "hash": "2cdc1f4dff5db2da625dd6412fac810d57c87157634c480d0c9dcc2eb74ed75d"
+    "hash": "3388f422d6d3fa772ee2b0b16c48b5d1119fe49eaba8faaee7461e641f337787"
   },
   "0257-blaziken": {
     "number": 257,
@@ -14093,7 +14093,7 @@
     ],
     "file": "0257-blaziken.png",
     "portrait": "blaziken",
-    "hash": "7271c4868d4c37331f7d11688423fa81d08ed223becdb71ba5e3c4637ef0d3cd"
+    "hash": "973508741258fe89f3a0ba73d5cb1711b9c0988be26cd5340ac89d2986bbae93"
   },
   "0258-mudkip": {
     "number": 258,
@@ -14136,7 +14136,7 @@
     ],
     "file": "0258-mudkip.png",
     "portrait": "mudkip",
-    "hash": "b385281fa06ec6d6894552f3e13a7808d6ff7baf2b7789553d017cc04988a4c6"
+    "hash": "51312a0e30e7de5850599f8cd96f224795d15a0749318225d5f16ce29729757b"
   },
   "0259-marshtomp": {
     "number": 259,
@@ -14182,7 +14182,7 @@
     ],
     "file": "0259-marshtomp.png",
     "portrait": "marshtomp",
-    "hash": "d096968ee7cadcc2dc57d7ca3993c1bf3f3b6d2a6a443e913935bbee52c2e8b7"
+    "hash": "3ef4902b4bf8b54629c8339981614e775756e43871b880dfd34f0a86b866e175"
   },
   "0260-swampert-m": {
     "number": 260,
@@ -14238,7 +14238,7 @@
     ],
     "file": "0260-swampert-m.png",
     "portrait": "swampert-mega",
-    "hash": "c4c7361bf19dbc5e715ac5a9a182437fea405f0876474a1f71e5f50800cb41c1"
+    "hash": "4e69b165ab77460b92eda3923d91387467b9b32244d0710ce2caa527681f1981"
   },
   "0260-swampert": {
     "number": 260,
@@ -14281,7 +14281,7 @@
     ],
     "file": "0260-swampert.png",
     "portrait": "swampert",
-    "hash": "0643a7ded830a3bc72d58d40856bb00d66ed466a883ef39213a68116ee4fcdc0"
+    "hash": "65ce9b70f4cd95ffb056c0586dc116560e4dfab20dd6e3f87f167cc8e82dd2bb"
   },
   "0261-poochyena": {
     "number": 261,
@@ -14322,7 +14322,7 @@
     ],
     "file": "0261-poochyena.png",
     "portrait": "poochyena",
-    "hash": "0c9e598c03f936493ce00d9d15ffc1836a52f056e55f0d76b69fd66ec1a936b0"
+    "hash": "b568781254b9dd3b2ce9a9c1a33d3bb07381cdcac95722a1e2b2158e04dacf5f"
   },
   "0262-mightyena": {
     "number": 262,
@@ -14364,7 +14364,7 @@
     ],
     "file": "0262-mightyena.png",
     "portrait": "mightyena",
-    "hash": "540fa2b89ad8a6c4826f1d37240eff9cfa5661a51a6144531f0bb290b72db89c"
+    "hash": "20791d1e3a758208d008f7427d8c252458bf0180f93e76071eaac7ec66f77abe"
   },
   "0265-wurmple": {
     "number": 265,
@@ -14403,7 +14403,7 @@
     ],
     "file": "0265-wurmple.png",
     "portrait": "wurmple",
-    "hash": "4a4112bdc9300e5f4b4644d7644145ec3016e016e65d44cc95d59f6a854aaf03"
+    "hash": "dc35c7dcfa79679d9b34e5319f638cf9df5142b4b29e320dcfefe8602948dee3"
   },
   "0266-silcoon": {
     "number": 266,
@@ -14442,7 +14442,7 @@
     ],
     "file": "0266-silcoon.png",
     "portrait": "silcoon",
-    "hash": "b4f23aebc261d1c80b97f3685524b2c9de0570bbd849daf0f0941e7ffb7209e5"
+    "hash": "354a15ccec46f029924e8bfa76d30a7f4b70b0fc11b9604e3abdd0ed85ce727c"
   },
   "0267-beautifly": {
     "number": 267,
@@ -14484,7 +14484,7 @@
     ],
     "file": "0267-beautifly.png",
     "portrait": "beautifly",
-    "hash": "6ff8b1abe89ae6e590dc716cd3a8bd3585a0222cfd5f86de95989b55b519fe75"
+    "hash": "faac433b44bff8447abe476746f9b8a0b71330d3f13c8d1add63266746f9104f"
   },
   "0268-cascoon": {
     "number": 268,
@@ -14526,7 +14526,7 @@
     ],
     "file": "0268-cascoon.png",
     "portrait": "cascoon",
-    "hash": "671166c9e46b98f3741c1d4aa76207d29606eb3d76ce50aec39933e21e5bee45"
+    "hash": "ec807e4867ddd4f7ff6675d3b71220abd67ea7203afd5f998d850e75a8840add"
   },
   "0269-dustox": {
     "number": 269,
@@ -14569,7 +14569,7 @@
     ],
     "file": "0269-dustox.png",
     "portrait": "dustox",
-    "hash": "3447d8e16d0070c2116bb55ffd30075d37baaf9eb66fcc364cb4643045d21a73"
+    "hash": "e1125775d9d4fe57dfd051ae8f1df5be6a47cef2b7e77013a09a63011aeed43a"
   },
   "0278-wingull": {
     "number": 278,
@@ -14611,7 +14611,7 @@
     ],
     "file": "0278-wingull.png",
     "portrait": "wingull",
-    "hash": "acfb17f044cd4f5e9f1c2e3674bea61afeead410da01a9823c01556a9f3869f6"
+    "hash": "9e3601ddd5b2557c321f99f7f12032e7e8244812833e92e39eacc6a777544b3f"
   },
   "0279-pelipper": {
     "number": 279,
@@ -14654,7 +14654,7 @@
     ],
     "file": "0279-pelipper.png",
     "portrait": "pelipper",
-    "hash": "0cb4c26735405427b6d3c18d83f10f1c8a543876836570b6f33d70a7181d6a2c"
+    "hash": "d2a16dbfdf93262ed667789fb58d2a9bdaff8cdeab29e5e810806041e52e471b"
   },
   "0280-ralts": {
     "number": 280,
@@ -14696,7 +14696,7 @@
     ],
     "file": "0280-ralts.png",
     "portrait": "ralts",
-    "hash": "bc836e3173e75e14263017865fbbd67b98c8c0e6be3442f6d947aeb3da661b13"
+    "hash": "e08d82ee141514e7c3aa549f5944ed89af9d8c6d01c9ab2717daffb3e939e3c6"
   },
   "0281-kirlia": {
     "number": 281,
@@ -14740,7 +14740,7 @@
     ],
     "file": "0281-kirlia.png",
     "portrait": "kirlia",
-    "hash": "fa1a740fc2754e47723f45f069093898f1e304d056a69c6f3d853a22655618f6"
+    "hash": "6a004d017682784e15576d4fe027624e6727eccd72be8580edbe90f635901e4c"
   },
   "0282-gardevoir-m": {
     "number": 282,
@@ -14795,7 +14795,7 @@
     ],
     "file": "0282-gardevoir-m.png",
     "portrait": "gardevoir-mega",
-    "hash": "9b68bcb949ea788ed0ff36f3f22b3f13f9107a5fd7fdc73a44aaae7db56e4e42"
+    "hash": "a29307f4f118216c64d667b8d0d3b203b8926365bb83b831e3670584268bea7d"
   },
   "0282-gardevoir": {
     "number": 282,
@@ -14840,7 +14840,7 @@
     ],
     "file": "0282-gardevoir.png",
     "portrait": "gardevoir",
-    "hash": "05f8623c60832817996c7a9d1cbab8bbb344602838f11dbd688789f2bfe4df4b"
+    "hash": "e53dc16d3eeb6598ad80205d6ce13fe2a9911c549e20a4db716aaf6186bc780e"
   },
   "0285-shroomish": {
     "number": 285,
@@ -14883,7 +14883,7 @@
     ],
     "file": "0285-shroomish.png",
     "portrait": "shroomish",
-    "hash": "020cb3be65b2e773f285aa427bc9bc558c925594cefc07fc18102faa4daaa132"
+    "hash": "f15c157301135d15e48c13bd0116fd5eefc33762f124af810516e78f8e180e68"
   },
   "0286-breloom": {
     "number": 286,
@@ -14928,7 +14928,7 @@
     ],
     "file": "0286-breloom.png",
     "portrait": "breloom",
-    "hash": "29eae35df287ce6fc9bcdd76b6267a57c87f076c91a1d73579421726a0a5d43c"
+    "hash": "d942071095106e84c285534d4684786e244a8e3f07dd3fab482e676cafca247e"
   },
   "0293-whismur": {
     "number": 293,
@@ -14971,7 +14971,7 @@
     ],
     "file": "0293-whismur.png",
     "portrait": "whismur",
-    "hash": "8c5418f63ed638a34f68030749d9005d6d413d5fb02527c28cdb764a8a20ca39"
+    "hash": "32976a7012327dcd38a80a568b93a61c85372f3a578e67754bd6423efe08a019"
   },
   "0294-loudred": {
     "number": 294,
@@ -15015,7 +15015,7 @@
     ],
     "file": "0294-loudred.png",
     "portrait": "loudred",
-    "hash": "6beb6eb24103b4f0279ea79a700cc07d91f9d6d8127110303a0c4245202c10d9"
+    "hash": "dc5e0283ef4e1a0500d714da6e17ae00de20d6e82c0ee23fad419625111d3a4d"
   },
   "0295-exploud": {
     "number": 295,
@@ -15059,7 +15059,7 @@
     ],
     "file": "0295-exploud.png",
     "portrait": "exploud",
-    "hash": "0d53afca0bfbedbc15c99411dddc89738939220979a189ee87dece56a134f05a"
+    "hash": "cde2d7f1465a678e350b40752895a8e6ae47a99590f0c91cf3b6d724599b84dd"
   },
   "0298-azurill": {
     "number": 298,
@@ -15101,7 +15101,7 @@
     ],
     "file": "0298-azurill.png",
     "portrait": "azurill",
-    "hash": "39e14565f38ae526407b4f8ab30deca0d183e0ac73ebcb295be8647db571d18e"
+    "hash": "f7bf81e5c0095f11c4542ba47524c3a8be117476e3ecea0933e37617030a92fd"
   },
   "0302-sableye-m": {
     "number": 302,
@@ -15156,7 +15156,7 @@
     ],
     "file": "0302-sableye-m.png",
     "portrait": "sableye-mega",
-    "hash": "61e12a44245393d75bad0063bb212cee07c0c4da4320aa3692a07529d67e772b"
+    "hash": "a5feb0087cff94493aacaed7382cb6d3f06c784324d2a20b15e7dd40e0fc39a8"
   },
   "0302-sableye": {
     "number": 302,
@@ -15202,7 +15202,7 @@
     ],
     "file": "0302-sableye.png",
     "portrait": "sableye",
-    "hash": "b1a8e6685de647578a0473d6c16905311a908e1e8b25bd9f00e96336654a5adc"
+    "hash": "89754e6e206dd819d8457e06bcdc6e2f4ff6ac38917a7b5fb5790fcec2bf04bb"
   },
   "0303-mawile": {
     "number": 303,
@@ -15244,7 +15244,7 @@
     ],
     "file": "0303-mawile.png",
     "portrait": "mawile",
-    "hash": "267a1aafa8c1a355945d44ba3fd5f77a084aa86e3a406b178ac113bf26e022fb"
+    "hash": "cf6a02854bfe283d37bfbe4cc6f6d31ac8f2fcb8eddb8af9ef84f93701f1b723"
   },
   "0303-mawile-m": {
     "number": 303,
@@ -15296,7 +15296,7 @@
     ],
     "file": "0303-mawile-m.png",
     "portrait": "mawile-mega",
-    "hash": "7943ebfe46c8e2b021e56bd0481e75551d2ed8a0b16bb6a455733ffe4fa0051b"
+    "hash": "29a6b7ac23754a256a7a07e5ee92ad8659bc2fb3c0c88468e5d97d1ec38e8d8b"
   },
   "0304-aron": {
     "number": 304,
@@ -15336,7 +15336,7 @@
     ],
     "file": "0304-aron.png",
     "portrait": "aron",
-    "hash": "e231e6f8e98e3418e95ed9886e8991b5030771888cfceac66a23b65ddda0166e"
+    "hash": "ae666abfca6137499957287b4528beef3fa083e266fb410641f615a0f9e98f79"
   },
   "0305-lairon": {
     "number": 305,
@@ -15378,7 +15378,7 @@
     ],
     "file": "0305-lairon.png",
     "portrait": "lairon",
-    "hash": "89b751b95aad5a2cf53383667673dd247358522153858aa0ae4160b754bac5db"
+    "hash": "194910d7a32969d765188fe1dab25af54d242b9789b7c65f20a9089b6fa26073"
   },
   "0306-aggron-m": {
     "number": 306,
@@ -15432,7 +15432,7 @@
     ],
     "file": "0306-aggron-m.png",
     "portrait": "aggron-mega",
-    "hash": "e014efef15b7740299bb9ce8a386f0ad42826a2bc6d04312b6651aa62d18c364"
+    "hash": "f5e52479877cf7460807b664fc590c02376547ceb409dbbe0952336704d0a15f"
   },
   "0306-aggron": {
     "number": 306,
@@ -15477,7 +15477,7 @@
     ],
     "file": "0306-aggron.png",
     "portrait": "aggron",
-    "hash": "06671359c64fb8f5253b4f9f6eb6345dadc9d7615d3a749bd55f5f80375c9e6e"
+    "hash": "ba58527917054b876bcd4f237c10fdea64132e0dc8ae532d2987fb8738bd338a"
   },
   "0309-electrike": {
     "number": 309,
@@ -15521,7 +15521,7 @@
     ],
     "file": "0309-electrike.png",
     "portrait": "electrike",
-    "hash": "0db9aa463b3e2975d4c46d3e0b2a2cde8e869a63e8a951a4d8a8bbaa1a31e829"
+    "hash": "cbb80e4229d0405337d53fe81bbdee8f40b21bdf15482f6a7386fa407dc08396"
   },
   "0310-manectric-m": {
     "number": 310,
@@ -15578,7 +15578,7 @@
     ],
     "file": "0310-manectric-m.png",
     "portrait": "manectric-mega",
-    "hash": "b0d558a25c2ccccfc6439735b3171bd61f62171d45e977864ea71091f70c0d60"
+    "hash": "72985a175c0b3006b8bbc86346ef93b94446d520370a73d9117b222b93b125ec"
   },
   "0310-manectric": {
     "number": 310,
@@ -15624,7 +15624,7 @@
     ],
     "file": "0310-manectric.png",
     "portrait": "manectric",
-    "hash": "696170ae9b6fddeaa1200b39882b6c137df145709021d8a7c5c0715f42d46ceb"
+    "hash": "8b2b5f8a6cb712dd7a72c69fab1081ff361c039cdf0e0d8274e796f5af61565c"
   },
   "0324-torkoal": {
     "number": 324,
@@ -15668,7 +15668,7 @@
     ],
     "file": "0324-torkoal.png",
     "portrait": "torkoal",
-    "hash": "41ed323282deb2085a8dcba8e3ebe193e85bb7720b53f6009a0c2ee3fd13c7cd"
+    "hash": "2f863612e67b4efba0f816d3db050518039f00473925e13f62c143d9a403dc5e"
   },
   "0328-tarpinch": {
     "number": 328,
@@ -15707,7 +15707,7 @@
     ],
     "file": "0328-tarpinch.png",
     "portrait": "trapinch",
-    "hash": "e2d48d3ece5fe4272713d63112bc1f2fb31afa93f1d20a62a33a73fee3305b2b"
+    "hash": "b062130e5350ede6b25683426fff72f02a62e14aa07b1c0cab8d587bf3ae2f94"
   },
   "0329-vibrava": {
     "number": 329,
@@ -15751,7 +15751,7 @@
     ],
     "file": "0329-vibrava.png",
     "portrait": "vibrava",
-    "hash": "301411b56f332709e42adf51a8d67b9b00af22358765c0b91ef44d9b70861154"
+    "hash": "ec637702ccd59a58d81d8e86fb3a7e5e400aefba04ba178df6f4120045cc980f"
   },
   "0330-flygon-m": {
     "number": 330,
@@ -15795,7 +15795,7 @@
     ],
     "file": "0330-flygon-m.png",
     "portrait": null,
-    "hash": "8fac7395a465c23f364924761ed9cbc3c0bece01fda3ac5dc14bde2d25bc771a"
+    "hash": "c59b40cd84a26e303b8fef65f54055a550a60945e9fe235e164c044b2f9d8f75"
   },
   "0330-flygon": {
     "number": 330,
@@ -15837,7 +15837,7 @@
     ],
     "file": "0330-flygon.png",
     "portrait": "flygon",
-    "hash": "b6d901f8c12029a53ad6136df0020aeb9c2d4f6649cb52d6e1bfc1d7ab05b869"
+    "hash": "4189e4a34761a4bedf3f0311d2a6681ec27a43fd5fdb421e802ba1771edd1899"
   },
   "0331-cacnea": {
     "number": 331,
@@ -15878,7 +15878,7 @@
     ],
     "file": "0331-cacnea.png",
     "portrait": "cacnea",
-    "hash": "8b15bfba0b4e2335cb2b055f93241d2d1e38e23b39dcaf991d7724cd5cb2edf0"
+    "hash": "97e3fcbb2dcada66754b3386487d0f02ee70ff168768ced9643e96cd26e1f8ed"
   },
   "0332-cacturne": {
     "number": 332,
@@ -15921,7 +15921,7 @@
     ],
     "file": "0332-cacturne.png",
     "portrait": "cacturne",
-    "hash": "38ccd4235c5e472db287520dc51d734426d2ba897cf3bb5211fe10090a88fee8"
+    "hash": "c11932c7449ac5b20716d8ef75bbf5c35700b2f0261c244fcca22677e0130f2c"
   },
   "0333-swablu": {
     "number": 333,
@@ -15966,7 +15966,7 @@
     ],
     "file": "0333-swablu.png",
     "portrait": "swablu",
-    "hash": "eccf3368e989eca37502db0db9959337cd8b00cba5e0ff0cba7b27403802520d"
+    "hash": "9f213c035d22671cdef83c845eee06c000956b1428880f06c5d285bc3bed64ef"
   },
   "0334-altaria-m": {
     "number": 334,
@@ -16010,7 +16010,7 @@
     ],
     "file": "0334-altaria-m.png",
     "portrait": "altaria-mega",
-    "hash": "bd34995fdc04027b83d7705f75314422da4a1a13f1528e7cff4f38a90109e415"
+    "hash": "318ee9d9acd815b655ea7c6a9d96c3fc3fff0bdf45de04d51036fb6d91746204"
   },
   "0334-altaria": {
     "number": 334,
@@ -16052,7 +16052,7 @@
     ],
     "file": "0334-altaria.png",
     "portrait": "altaria",
-    "hash": "fd764ba3bdf7fd1c98115215cd4e3c7ad3de5710463d3c3d3d0e60598e70c286"
+    "hash": "31fbd74c5c630d10295da2b125eeefb643250ec2c8649c9e3bbc7c10c59cde85"
   },
   "0335-zangoose": {
     "number": 335,
@@ -16098,7 +16098,7 @@
     ],
     "file": "0335-zangoose.png",
     "portrait": "zangoose",
-    "hash": "ce49a0dceb1c5f2490d17f627fd429c0f509da2344dc9b2d706ba85f943d1d04"
+    "hash": "e8e9d743b8d98665fbab6e870a2e2d124a24bb60719ecb7d031e653290d4d30b"
   },
   "0336-seviper": {
     "number": 336,
@@ -16144,7 +16144,7 @@
     ],
     "file": "0336-seviper.png",
     "portrait": "seviper",
-    "hash": "968173e406c150b179343c0006b49616e110d90b4ddb65aead64e584fab51909"
+    "hash": "8239da6ff280d71580915d57c417cc9c36650bc09f3bf027a73c23ea905a0bed"
   },
   "0343-baltoy": {
     "number": 343,
@@ -16188,7 +16188,7 @@
     ],
     "file": "0343-baltoy.png",
     "portrait": "baltoy",
-    "hash": "550ee24a514fd18ba4e4ca96c087352a1e500aafb0410721be38344cc5832885"
+    "hash": "213187145aee9771a213f53d4c377505139b3b77ff8b32b62c5dab02f0672099"
   },
   "0344-claydol": {
     "number": 344,
@@ -16231,7 +16231,7 @@
     ],
     "file": "0344-claydol.png",
     "portrait": "claydol",
-    "hash": "7870bd6ba042d2b1f9b6fbfe0e88acba6b85ecb81fed5dbc21e8cf3a8613b533"
+    "hash": "66db83bb48fa500b5ba4e4635290f32ac1fe14ef3abbb90ac23eb82c6c7a774d"
   },
   "0345-lileep": {
     "number": 345,
@@ -16276,7 +16276,7 @@
     ],
     "file": "0345-lileep.png",
     "portrait": "lileep",
-    "hash": "92b7afb54877515dd575dc0932582e40ef91dec52f7a088393aafc083ec666e5"
+    "hash": "9dcdd780f7008ce8bdb260762fc78c2af3a0e21db66323a219c05726c4960068"
   },
   "0346-cradily": {
     "number": 346,
@@ -16321,7 +16321,7 @@
     ],
     "file": "0346-cradily.png",
     "portrait": "cradily",
-    "hash": "5257621bd3704af87eac2c2adc92318dc974a587fa398508d134d09fb8eeddb2"
+    "hash": "602d2b577503e060e2cbed20538c8fe228aacea27c30cb2fc4f77bf0c8694ebf"
   },
   "0349-feebas": {
     "number": 349,
@@ -16360,7 +16360,7 @@
     ],
     "file": "0349-feebas.png",
     "portrait": "feebas",
-    "hash": "e9dcaf0124d8d91d1fd004348b7701250609b6a2d6bcca5874832398c0103c2f"
+    "hash": "b642a72d0c7fcce8a22a858a45d28fbe61ebf58305568aaf98fcb413ee279175"
   },
   "0350-milotic": {
     "number": 350,
@@ -16405,7 +16405,7 @@
     ],
     "file": "0350-milotic.png",
     "portrait": "milotic",
-    "hash": "b69fc71f96d761ade15641097ec8acb3f422776dac0945f489bc11069e1546ec"
+    "hash": "5b1b17fbb81eb0cd831f33714b80549e91c660b217889f21b08b5eba4e6fa65d"
   },
   "0350-milotic-m": {
     "number": 350,
@@ -16463,7 +16463,7 @@
     ],
     "file": "0350-milotic-m.png",
     "portrait": null,
-    "hash": "92fdcc2a0904d6b40bb879b998b82dfd4218d8e29898392ab20fb9129b30b5ae"
+    "hash": "3fd11e8b3249644f8cdc4c0d780e88cf5dab3d6f921d802fff2dbebcf66cb147"
   },
   "0353-shuppet": {
     "number": 353,
@@ -16507,7 +16507,7 @@
     ],
     "file": "0353-shuppet.png",
     "portrait": "shuppet",
-    "hash": "0560fa1a53a35e7f6a08b973b9b7547fd76bfc7ceb24b8d7e83df7c275f83a52"
+    "hash": "1fb4d1e2f3efa89218f2c39b38ef5efd5817defb6f8a78839332e17fbcc9a827"
   },
   "0354-banette-m": {
     "number": 354,
@@ -16566,7 +16566,7 @@
     ],
     "file": "0354-banette-m.png",
     "portrait": "banette-mega",
-    "hash": "79ca5039532611e844a21ba0f61a3915d0bd2d16d5799b20a0ec7648a5ecad9d"
+    "hash": "ff1f013adfa87529c591b130df0f32d574d6e93682b07c252f382aecdec8e86b"
   },
   "0354-banette": {
     "number": 354,
@@ -16611,7 +16611,7 @@
     ],
     "file": "0354-banette.png",
     "portrait": "banette",
-    "hash": "03550000206a85409dba2122cde72e096da46710f83d7ffe770ed6508aaf362c"
+    "hash": "a8db5add4589839753eb5261dad64c5be11374eb0ae2718a697ad3b8977b392b"
   },
   "0355-duskull": {
     "number": 355,
@@ -16653,7 +16653,7 @@
     ],
     "file": "0355-duskull.png",
     "portrait": "duskull",
-    "hash": "28a70f34478ea4b0b6552a8df1a4fdfde4172877033b81ba8d75c5c0f6a12d90"
+    "hash": "7dc387b9d09f9a6ab0348b80821d1a7d35456305b6c06c6333eb959d54bc6957"
   },
   "0356-dusclops": {
     "number": 356,
@@ -16697,7 +16697,7 @@
     ],
     "file": "0356-dusclops.png",
     "portrait": "dusclops",
-    "hash": "1e4e674dd9d50ea25017d5dcc82d7a06cde3ea008f25e7570598dfd8479bce47"
+    "hash": "ee418c72dbc1d539c9edef6381f99a0e2f8ef92cf229582329deddc9fbc0a894"
   },
   "0357-tropius": {
     "number": 357,
@@ -16740,7 +16740,7 @@
     ],
     "file": "0357-tropius.png",
     "portrait": "tropius",
-    "hash": "2e70baf5957eb067ef879deae184983286134cc2b1c09fa6305f358faf8cc8e3"
+    "hash": "c5b2677a46372411b1d87b32dc8718cc136ac4b345199448c4b01172015ebd37"
   },
   "0357-tropius-m": {
     "number": 357,
@@ -16795,7 +16795,7 @@
     ],
     "file": "0357-tropius-m.png",
     "portrait": null,
-    "hash": "44a256ab1552e17f9c26b47f6c7d0fa4284547f873a1547675ad4f344f1ecbb5"
+    "hash": "221ded77c806e162d13b4abc18985efeb384644ca3da63748470f198464e8163"
   },
   "0359-absol": {
     "number": 359,
@@ -16838,7 +16838,7 @@
     ],
     "file": "0359-absol.png",
     "portrait": "absol",
-    "hash": "ea1155159e9b33c673825fd33501e357a87dac594ecca9157e5dc74b284cd075"
+    "hash": "b174ca657374791dbaa0448cb40d76f6ba416f017f0b927be139e27fdd9a15d2"
   },
   "0359-absol-m": {
     "number": 359,
@@ -16891,7 +16891,7 @@
     ],
     "file": "0359-absol-m.png",
     "portrait": "absol-mega",
-    "hash": "f67d4faa7ccf50a27c5d54b98e75fb01184b4f9de443146777909cbc11420bda"
+    "hash": "0f1d264dcd6ea8f2b269568d8d0476322fb7723e731efef4e11e1c097d14a688"
   },
   "0360-wynaut": {
     "number": 360,
@@ -16932,7 +16932,7 @@
     ],
     "file": "0360-wynaut.png",
     "portrait": "wynaut",
-    "hash": "9acd031a8138f65fa5d6255b49ba70987da2369c48d89a3f13227d0cc9472a6d"
+    "hash": "1e0b0624f16dde2edc2b94fe4aaae4adaef43721bfb4d12b4eecbc987f42ad7f"
   },
   "0361-snorunt": {
     "number": 361,
@@ -16973,7 +16973,7 @@
     ],
     "file": "0361-snorunt.png",
     "portrait": "snorunt",
-    "hash": "4fac8a2c51dc7ce19ce65b7404d1f723fdcecda55f72fc8de995d2347e5800e9"
+    "hash": "cb638a5c2298ea187ddfa6385fe9cc61ec0af75fe090accfffc1048572d7f8ae"
   },
   "0362-glalie-m": {
     "number": 362,
@@ -17028,7 +17028,7 @@
     ],
     "file": "0362-glalie-m.png",
     "portrait": "glalie-mega",
-    "hash": "108d1c1c53866b632bfd26d45dc33e9daf4c831f0e17dcf50a19334437c5d6b6"
+    "hash": "07094791f8ccf57931cf463d41e5a9284a0a87dae847b0db3a221db0e70f5f20"
   },
   "0362-glalie": {
     "number": 362,
@@ -17067,7 +17067,7 @@
     ],
     "file": "0362-glalie.png",
     "portrait": "glalie",
-    "hash": "58154122abdb79ead01a9716f48b1e8a56f8d06b15e348785f705e5d34f97da8"
+    "hash": "68f859fb7f315d7eaa02e2299ae234f7bac6c0a31c581e2ed05271272cf0393c"
   },
   "0371-bagom": {
     "number": 371,
@@ -17106,7 +17106,7 @@
     ],
     "file": "0371-bagom.png",
     "portrait": "bagon",
-    "hash": "56e2bc85cbae6082b3c728ab77a07703c136f58f2ae9c5a0544315a31ace8078"
+    "hash": "3f7930f4be3e66f55d7231feba43704f41482f0d5fa7471d879af1949dd97548"
   },
   "0372-shelgon": {
     "number": 372,
@@ -17147,7 +17147,7 @@
     ],
     "file": "0372-shelgon.png",
     "portrait": "shelgon",
-    "hash": "c623d91a895efb8282bb49d3f6def5c8ef6c6aee0d0bfe107c24e9595b114c62"
+    "hash": "5a5aede432795f97a2bca8a34bf41da7e080c461aa5fedf6a852f5e23cb52b90"
   },
   "0373-salamence-m": {
     "number": 373,
@@ -17204,7 +17204,7 @@
     ],
     "file": "0373-salamence-m.png",
     "portrait": "salamence-mega",
-    "hash": "a10eb7d5fa7dd430587aaf9948eeba2245d51855ca6b17c6efc0271b17b98bdd"
+    "hash": "7d0ee0e182a7f0410a4054282a9104d463a00f6e9be21a02df88c1d372d4fc61"
   },
   "0373-salamence": {
     "number": 373,
@@ -17246,7 +17246,7 @@
     ],
     "file": "0373-salamence.png",
     "portrait": "salamence",
-    "hash": "b3020212462a8fe10fe18c78047b7c7abd42ed58badf76c95c5b69dc13b7a1bb"
+    "hash": "9be251c3b975398adf3574b7ddaa0f077a1a352d73e2aa1f2312cddd142e2d04"
   },
   "0374-beldum": {
     "number": 374,
@@ -17290,7 +17290,7 @@
     ],
     "file": "0374-beldum.png",
     "portrait": "beldum",
-    "hash": "2402958508ce560ee1417f15af04c78bd3f50acc237d897c03d66d35d38f14ba"
+    "hash": "03b69b510d37d38ce4b166312a652075ad07eaced80e2ac95f4ed974f77b9db0"
   },
   "0375-metang": {
     "number": 375,
@@ -17334,7 +17334,7 @@
     ],
     "file": "0375-metang.png",
     "portrait": "metang",
-    "hash": "d81df85fd5c35bb252d3ddaaaaee4b492d953c287b9534260fff7c382b9049b2"
+    "hash": "26501942acbc497202c7224a88263a00398f948f1d9bc37062a8c8e5f4b8a536"
   },
   "0376-metagross-m": {
     "number": 376,
@@ -17387,7 +17387,7 @@
     ],
     "file": "0376-metagross-m.png",
     "portrait": "metagross-mega",
-    "hash": "1034ebb68c7483ea24c46ac25c8857f46545368d875399c005ed19c218d9e5e7"
+    "hash": "de4f6d3587d10cd2f03831d971c80b3ce80a9c4b165860f74844abb77b113e4c"
   },
   "0376-metagross": {
     "number": 376,
@@ -17431,7 +17431,7 @@
     ],
     "file": "0376-metagross.png",
     "portrait": "metagross",
-    "hash": "ef271f8cd0df6ad22facb2cb388053bf646d3e2937de4a0eb943121f6b129262"
+    "hash": "d9e4e5e9c6b17bbbe98e3d7818d947ecc1232921e964e6a8983cd8196b1d921f"
   },
   "0377-regirock": {
     "number": 377,
@@ -17474,7 +17474,7 @@
     ],
     "file": "0377-regirock.png",
     "portrait": "regirock",
-    "hash": "1c9666717e6ae11aaa72bb951cfe05869561350bea3e01bcfedf83c0fab9f392"
+    "hash": "f33a2ac454b8239e5ab092238512ee01a60bc5c8c8a399429c3bcc92d9427b98"
   },
   "0378-regice": {
     "number": 378,
@@ -17517,7 +17517,7 @@
     ],
     "file": "0378-regice.png",
     "portrait": "regice",
-    "hash": "5fab83cc0c07472ad6a142a1e2c42b723e77d3e4d8f54bf2b3c56f3bb7e02de0"
+    "hash": "374fc1f991294f1cc15d1af7be2164a0189eb3149a2214b7adddc7bb67bc6889"
   },
   "0379-registeel": {
     "number": 379,
@@ -17560,7 +17560,7 @@
     ],
     "file": "0379-registeel.png",
     "portrait": "registeel",
-    "hash": "9ecadc316fc3a4a08aeda52ad929f0488064b5c14e08c531f1cc3c82baeb3497"
+    "hash": "e7e8d054919b9cbefe193b47fd9dd8ccdf98631b88106b3ba2c01cee7c1a42ee"
   },
   "0390-chimchar": {
     "number": 390,
@@ -17599,7 +17599,7 @@
     ],
     "file": "0390-chimchar.png",
     "portrait": "chimchar",
-    "hash": "62c2b3b0515a914c7a6b21fa8bc9587e3cebf1d6b993310eaa76062c980e38dd"
+    "hash": "e42e8a56aecc7505c01542fedc843883f8dff70a336f110ab66f1eccc3d63591"
   },
   "0391-monferno": {
     "number": 391,
@@ -17643,7 +17643,7 @@
     ],
     "file": "0391-monferno.png",
     "portrait": "monferno",
-    "hash": "de83ca098b59c9dfba459b95d8821f12ae35213ba20a40f8c569879bb64bec96"
+    "hash": "46af8339888b2c442d0a40cd8f16d8d312bcd27f3e195d24321a4a46f2b22eaa"
   },
   "0392-infernape": {
     "number": 392,
@@ -17689,7 +17689,7 @@
     ],
     "file": "0392-infernape.png",
     "portrait": "infernape",
-    "hash": "11669b6a4fefcdb4038b3fe341a810225da04ba9ffeaf156994584d13845176c"
+    "hash": "65b908f0f24aaa3d1c3f981d0fa7b29d08f57f3df74cd0cd56252ee6341e0d5a"
   },
   "0392-infernape-m": {
     "number": 392,
@@ -17741,7 +17741,7 @@
     ],
     "file": "0392-infernape-m.png",
     "portrait": null,
-    "hash": "5a3db2d2746c6112bbacb39bd7ccad73dd4cce38385cfb2231502fb1e12ad801"
+    "hash": "4fa63043af7979b4d04f5f02c0f0bab0764b1032bdac50cf529a8a6b82217b6e"
   },
   "0401-kricketot": {
     "number": 401,
@@ -17785,7 +17785,7 @@
     ],
     "file": "0401-kricketot.png",
     "portrait": "kricketot",
-    "hash": "1c23c8ea4ac27d329b9c672c4cfb06d39cb22c259ede60fc82a54881620f9a68"
+    "hash": "63028291d47241595497cbca13f8e189bd9cf59d4e29a1b7a73fb26657257cef"
   },
   "0402-kricketune": {
     "number": 402,
@@ -17828,7 +17828,7 @@
     ],
     "file": "0402-kricketune.png",
     "portrait": "kricketune",
-    "hash": "418fa126f251cf75fcd530f73a5382c8cf6af3f88dc861dfa14eb459df2591f1"
+    "hash": "67e9cbdf0a18d85f4a2cd3a5fe2c68283a5f52a9d9086eea805fb2028d22789d"
   },
   "0403-shinx": {
     "number": 403,
@@ -17872,7 +17872,7 @@
     ],
     "file": "0403-shinx.png",
     "portrait": "shinx",
-    "hash": "43c0aa07ab6f81337cdf849b11e12bf655320aa35c5869054d510182ce4aaf78"
+    "hash": "6807712e4a9b15228850d6fe1a3a613fdeec0f9710bc390ec6ee77de9a48d54e"
   },
   "0404-luxio": {
     "number": 404,
@@ -17916,7 +17916,7 @@
     ],
     "file": "0404-luxio.png",
     "portrait": "luxio",
-    "hash": "7e5e3442b554732327eac4a6db3337c2bf010e98a5e22138c58912a1c57164c9"
+    "hash": "dfdf00fac5a48d0409bcc4464e5e5df4175c4143bc8e6326f93df6b194580912"
   },
   "0405-luxray": {
     "number": 405,
@@ -17960,7 +17960,7 @@
     ],
     "file": "0405-luxray.png",
     "portrait": "luxray",
-    "hash": "045079342c9839b0aaff243f3e635689cf313f88f80d27c3a6b857a5ae6533e2"
+    "hash": "7debd620a6c0c323eb64bd2339f1e06b45ba380fd5e845f3e5c75fcc4d1cbd19"
   },
   "0425-drifloon": {
     "number": 425,
@@ -18004,7 +18004,7 @@
     ],
     "file": "0425-drifloon.png",
     "portrait": "drifloon",
-    "hash": "c1d6590669a74069bf45b1845741a107f20353ce3041a23df5a963391a4fde74"
+    "hash": "b18e96db97378365731f28d31dc6c6a0a9703bb3d6858562e008de020427fe81"
   },
   "0426-drifblim": {
     "number": 426,
@@ -18049,7 +18049,7 @@
     ],
     "file": "0426-drifblim.png",
     "portrait": "drifblim",
-    "hash": "b6cd9c7685e41af8f544d86376a701bb68590752254cc0fd73f17b5e6d42b2b0"
+    "hash": "d5a750b9456131fd179aeb56b8be15b4efc7c927f7d00f8b1f51196e595a9276"
   },
   "0427-buneary": {
     "number": 427,
@@ -18092,7 +18092,7 @@
     ],
     "file": "0427-buneary.png",
     "portrait": "buneary",
-    "hash": "1ec0c10db577cbfdf6ec0fbb5163563f1950b2df5ae65e4cd410d23562d74db3"
+    "hash": "b1e8340fea035972394ebae506149d627376a2f1d5b92d12b070b135f62db3f7"
   },
   "0428-lopunny-m": {
     "number": 428,
@@ -18144,7 +18144,7 @@
     ],
     "file": "0428-lopunny-m.png",
     "portrait": "lopunny-mega",
-    "hash": "475e2b83d2b3112337e4a68ad7f396648fc7fd3d21a2fd9ac41db8849d548f8d"
+    "hash": "0727918049ffda29fc5ecf2ff53ad3827b3ac237261358a3ae5ad42c2f78e7e9"
   },
   "0428-lopunny": {
     "number": 428,
@@ -18188,7 +18188,7 @@
     ],
     "file": "0428-lopunny.png",
     "portrait": "lopunny",
-    "hash": "4fc73b2de64d3b13ee182f598e2f1b938b7a0367ebe963830deb8503d2eafbc9"
+    "hash": "1174e2a1089f8101001cceae4f6c04c4b48434f41cd4bdf5e1be0ad7cdbdf631"
   },
   "0429-mismagius": {
     "number": 429,
@@ -18232,7 +18232,7 @@
     ],
     "file": "0429-mismagius.png",
     "portrait": "mismagius",
-    "hash": "2a2e6613e88bfd2fc17dff97c824b3f49521b0345a3f37ba54eb01dd5d00dfab"
+    "hash": "720777c1e5752ecfb6c6e4d89a6b32fd6b50c1fc7d5a8f1b9a753d1fb4b089b8"
   },
   "0430-honchkrow": {
     "number": 430,
@@ -18278,7 +18278,7 @@
     ],
     "file": "0430-honchkrow.png",
     "portrait": "honchkrow",
-    "hash": "fd59c14a84415f5ed020ac98c1accd4a6788100ec6e785667e3bfbad7efa977c"
+    "hash": "45350cfd49e92db53422c65476a1a550e4a5485bff07b7d8fd63f37f213fb13f"
   },
   "0438-bonsly": {
     "number": 438,
@@ -18317,7 +18317,7 @@
     ],
     "file": "0438-bonsly.png",
     "portrait": "bonsly",
-    "hash": "5fe27b3e1242f6fed7a23d3e71c782eefd667677f915eb6e6b1ae2830da35000"
+    "hash": "d054488298b6da46e9ea77a69809bb9f43721cf9f3450da8eac33ab3989b5dfd"
   },
   "0439-mime-jr": {
     "number": 439,
@@ -18359,7 +18359,7 @@
     ],
     "file": "0439-mime-jr.png",
     "portrait": "mime-jr",
-    "hash": "9b84ce2ff48a26ec7436ba72f60d6445923c8580f57b8760134dd1ea68be14b1"
+    "hash": "200f9f50f613842c609376237d2270dc4f9a6fb6b651d7e98725ec632a93cdf1"
   },
   "0439-mime-jr-r": {
     "number": 439,
@@ -18401,7 +18401,7 @@
     ],
     "file": "0439-mime-jr-r.png",
     "portrait": null,
-    "hash": "5944baa35035f69bf4a510c01b405b80145b9be53280a73f72737c945aadeae8"
+    "hash": "3020613bd014e1cde0fbdde948ddaa08eac749200b426a25ca5b2514f6f28280"
   },
   "0440-happiny": {
     "number": 440,
@@ -18445,7 +18445,7 @@
     ],
     "file": "0440-happiny.png",
     "portrait": "happiny",
-    "hash": "ae8b08da41e27acd7c28b282e5c34da031463bf29f38f9cc498b5169d25fa27a"
+    "hash": "368a4c8808eb8207bdee0e391f977a24eb88bcf7fcd90b783a1e85467c7d9f8b"
   },
   "0443-gible": {
     "number": 443,
@@ -18489,7 +18489,7 @@
     ],
     "file": "0443-gible.png",
     "portrait": "gible",
-    "hash": "540620e59b9954c6219a93bf04a12ccded8db1e10020d09980f0f491c2c4c613"
+    "hash": "5ed49b4ccc99b09834cb3cf0a1feca61b63dc9aac8e05551b5f681b8c003b453"
   },
   "0444-gabite": {
     "number": 444,
@@ -18531,7 +18531,7 @@
     ],
     "file": "0444-gabite.png",
     "portrait": "gabite",
-    "hash": "137cb85abb2f98885dfa5af28645fc2bc20089440742edc41bacbf06415806a5"
+    "hash": "0b9d310304d5985a15686d6219bcda2f1e85afb1f5f37bad6161943db71c25c3"
   },
   "0445-garchomp-m": {
     "number": 445,
@@ -18588,7 +18588,7 @@
     ],
     "file": "0445-garchomp-m.png",
     "portrait": "garchomp-mega",
-    "hash": "9d8c13c90d139debca30b38c8e134cc1ed306ac31987c58475a62f54dd846024"
+    "hash": "15da43df28755a8679c82982b260c1fdae09481bfd03f0b8ae0a8e9b9e5f6c6f"
   },
   "0445-garchomp": {
     "number": 445,
@@ -18631,7 +18631,7 @@
     ],
     "file": "0445-garchomp.png",
     "portrait": "garchomp",
-    "hash": "7ce9787b2542bb92b9eadde17a7b2a9500662c0a8b05c30fa6ca5c51cbc9e003"
+    "hash": "80ce793bc618c459cc9d96821808a656aad3a2fbb953acbbfe9e61a4098572b0"
   },
   "0446-munchlax": {
     "number": 446,
@@ -18675,7 +18675,7 @@
     ],
     "file": "0446-munchlax.png",
     "portrait": "munchlax",
-    "hash": "957ce9f015fb746e809ba7ba064a8c57e64a6a44ec81faef28817132ef89d421"
+    "hash": "6d6f3f3d0252ffe6b710156fb71ee40838e65f8c775373a49f6a524fc31b2b56"
   },
   "0447-riolu": {
     "number": 447,
@@ -18718,7 +18718,7 @@
     ],
     "file": "0447-riolu.png",
     "portrait": "riolu",
-    "hash": "b31cf86ed33962fd5b8ddeeed61ddc8bf2c40db90a272322af1d282a9c2e5f81"
+    "hash": "b00cb56126c0fdac678e6c42da8f7e711ccb72ebc733f0564671da4d82b84330"
   },
   "0448-lucario-m": {
     "number": 448,
@@ -18760,7 +18760,7 @@
     ],
     "file": "0448-lucario-m.png",
     "portrait": null,
-    "hash": "8a58abf738ff56e52941867624f46e65802cf6251185c37f689126161a439a16"
+    "hash": "0795619d7f32885a5b2a2723a030174880d9ca32eb3a7a0c3b86cb28360a8cf0"
   },
   "0448-lucario": {
     "number": 448,
@@ -18804,7 +18804,7 @@
     ],
     "file": "0448-lucario.png",
     "portrait": "lucario",
-    "hash": "b14da8001a55eb4b2290a81b108dae5dba67e8d397f9de1cc1ef69422af77242"
+    "hash": "4ff5971f2736bc22ee73a54def2a2633b33f73b447c838ef4f3634c5d72ae74a"
   },
   "0453-croagunk": {
     "number": 453,
@@ -18848,7 +18848,7 @@
     ],
     "file": "0453-croagunk.png",
     "portrait": "croagunk",
-    "hash": "36a5838d43b4b0f057137521ef6937de7262c481ea03cfe5e1cffec7bef50ab3"
+    "hash": "1bc2ed257d2538a4a5adb47502f4f0d3478ebb0c3d8894b69d560bd49fce1552"
   },
   "0454-toxicroak": {
     "number": 454,
@@ -18893,7 +18893,7 @@
     ],
     "file": "0454-toxicroak.png",
     "portrait": "toxicroak",
-    "hash": "1d615cb31799d36537668ba3126e1da7f48abf0b5b0e3887d92db641a8b2fa17"
+    "hash": "0e1779f7ac2c128368cdcba0a6592aceac310dd86b3f2124ec6d297ac154c347"
   },
   "0459-snover": {
     "number": 459,
@@ -18937,7 +18937,7 @@
     ],
     "file": "0459-snover.png",
     "portrait": "snover",
-    "hash": "749316e6385b3ed7f463ed9de9e6fc3841477687df29eaec0852701c1c274300"
+    "hash": "3b9a411f838349f4d80cd17aafe171761ba8e3e14c66344b1607fe9496705819"
   },
   "0460-abomasnow-m": {
     "number": 460,
@@ -18983,7 +18983,7 @@
     ],
     "file": "0460-abomasnow-m.png",
     "portrait": "abomasnow-mega",
-    "hash": "d99f9a0a677ed1617efde36c8114b391bd005289efe3a7fe566697e4619c1f07"
+    "hash": "4d0f75fbbcf667d44693a4658505ce7b18beb0734bc09c4659f8c12a204768f9"
   },
   "0460-abomasnow": {
     "number": 460,
@@ -19028,7 +19028,7 @@
     ],
     "file": "0460-abomasnow.png",
     "portrait": "abomasnow",
-    "hash": "5bb671e83d7ab41822bcf93c9dd6f9c94067a6df395e72feefadb197b736a861"
+    "hash": "ad1535c8c3fbd4cba2b55f43a4b975cdee234341f39cc74f4072d67c93417b07"
   },
   "0461-weavile": {
     "number": 461,
@@ -19072,7 +19072,7 @@
     ],
     "file": "0461-weavile.png",
     "portrait": "weavile",
-    "hash": "f8663405d875a3920d9fe1187c4e84fa9c6d36428c79ca56fecdada7ed2dd9a7"
+    "hash": "9a77fb1c088f928893cc27c8cf582cacbc3965c2ae126a1dd704e7323ec6e207"
   },
   "0462-magnezone": {
     "number": 462,
@@ -19116,7 +19116,7 @@
     ],
     "file": "0462-magnezone.png",
     "portrait": "magnezone",
-    "hash": "1b5a7781ef669a3387477e6b57be3fb7de35127ba8cfafffd6296400dc29034f"
+    "hash": "cacf5d18f20ea05ec0a61a4e01283658e29e03be0abf9ae5ea25bf5657644897"
   },
   "0463-lickilicky": {
     "number": 463,
@@ -19162,7 +19162,7 @@
     ],
     "file": "0463-lickilicky.png",
     "portrait": "lickilicky",
-    "hash": "173948a32a9d5a50b599b230b1f08cc67dd5409d649071a058e1b3f73703bd86"
+    "hash": "c55720182fb7fae9a632e9e741c88c8e4c2d2c1f72a30ffa11091bfb68a0bcec"
   },
   "0464-rhyperior": {
     "number": 464,
@@ -19207,7 +19207,7 @@
     ],
     "file": "0464-rhyperior.png",
     "portrait": "rhyperior",
-    "hash": "bf3aa92be2b209adac4df59a67cce959126fa294a3c80ac513bb8921c1dc79d0"
+    "hash": "317fb673194ad29080db81875964eecd90efa6627892923a6797707c64a02a85"
   },
   "0465-tangrowth": {
     "number": 465,
@@ -19251,7 +19251,7 @@
     ],
     "file": "0465-tangrowth.png",
     "portrait": "tangrowth",
-    "hash": "fa7e107d7724c3ee8f72e7a204bed1716ac0748ac71938ea7c9114f72e766b54"
+    "hash": "80040f29b51a64856911d02290fef122ab058f6ba96b5f3f84e2ef6c3027cf31"
   },
   "0466-electivire": {
     "number": 466,
@@ -19297,7 +19297,7 @@
     ],
     "file": "0466-electivire.png",
     "portrait": "electivire",
-    "hash": "e0d0a5fa4cd05980d01685fa3c48e45babdf35fbde180852eae002e80be26e96"
+    "hash": "82c26dc07a31712e246086a3bfab5d129b3aeb4b969faffc243c664a394e4b5b"
   },
   "0467-magmortar": {
     "number": 467,
@@ -19343,7 +19343,7 @@
     ],
     "file": "0467-magmortar.png",
     "portrait": "magmortar",
-    "hash": "79156e5f7fb64d1bb11da09ddac60971d2baf8b4928b32db84891261f6727aef"
+    "hash": "7c781c87c08cf6df24a42b01f3ef9be2a67ff16830049a7653098b9a6d531f8c"
   },
   "0468-togekiss": {
     "number": 468,
@@ -19386,7 +19386,7 @@
     ],
     "file": "0468-togekiss.png",
     "portrait": "togekiss",
-    "hash": "8120f4b4ec5010a328b2b8ddcec6787694679e2d87c9150e22e07fa12e0f30ed"
+    "hash": "9047196c0f01dc3c13f8af7bf2b9f4aa2f68c409b525fbe945019e01c654276b"
   },
   "0470-leafeon": {
     "number": 470,
@@ -19429,7 +19429,7 @@
     ],
     "file": "0470-leafeon.png",
     "portrait": "leafeon",
-    "hash": "82c78cb64d214eec817ec9c78861575e7bd51cb3ae38f03965ef92bf04ee0d1e"
+    "hash": "649d06020a1efd968a00965beb95a7486cc77641b0d5a916d86ef607b1e21c27"
   },
   "0471-glaceon": {
     "number": 471,
@@ -19473,7 +19473,7 @@
     ],
     "file": "0471-glaceon.png",
     "portrait": "glaceon",
-    "hash": "e1fc2f36a3ab213aeedc01decc44895d550993be34e917f120adc51d8147e5b7"
+    "hash": "39639941dbf8ae0197a25a9d5686c795e3ab66dc037a8a372738161da92630fe"
   },
   "0472-gliscor": {
     "number": 472,
@@ -19519,7 +19519,7 @@
     ],
     "file": "0472-gliscor.png",
     "portrait": "gliscor",
-    "hash": "0e48022bd9d9e34be7af9da662fa25129edd8e121b3ee65093492c92edc84304"
+    "hash": "45da05e57ade322fbfad13df76293d189c9355633fe396d24815c95d4b04ee0b"
   },
   "0473-mamoswine": {
     "number": 473,
@@ -19564,7 +19564,7 @@
     ],
     "file": "0473-mamoswine.png",
     "portrait": "mamoswine",
-    "hash": "b447d6efcdbd4ea8528e9c1be63d4a77e6c69d236bdd8ca2c6d6cc6d84620dd1"
+    "hash": "b01fbb5cf45777c588b70a045f920dd52e2dd1420506cfe131187ef2af1e0f46"
   },
   "0474-porygon-z": {
     "number": 474,
@@ -19605,7 +19605,7 @@
     ],
     "file": "0474-porygon-z.png",
     "portrait": "porygon-z",
-    "hash": "9cc2f1c7ecde33efec3bf5820410cf1148cb031aa19661fe4e22a26733054f99"
+    "hash": "f4879f005c7f1c8a0376e34975a549dd9f8d6368b5b6531f3fa06d145994ce63"
   },
   "0475-gallade-m": {
     "number": 475,
@@ -19659,7 +19659,7 @@
     ],
     "file": "0475-gallade-m.png",
     "portrait": "gallade-mega",
-    "hash": "fa9f4b1f259815d3ce3bcafad4f7d127841fe55eaa5178855b646376aec9d95d"
+    "hash": "bc8baf042dbb0a7dcac3d621014322156a1cb57647355244da188530161124f2"
   },
   "0475-gallade": {
     "number": 475,
@@ -19700,7 +19700,7 @@
     ],
     "file": "0475-gallade.png",
     "portrait": "gallade",
-    "hash": "14228f619606b59516f6ff6097576a25cb93387c86496e3093b7724ff9b49d53"
+    "hash": "59d190bb4feee5d42242d505a309f3d2dff3fe9d813c26e908177a2699ef039d"
   },
   "0477-dusknoir": {
     "number": 477,
@@ -19745,7 +19745,7 @@
     ],
     "file": "0477-dusknoir.png",
     "portrait": "dusknoir",
-    "hash": "dede26c1012a23bac33afb107197636e06f1df78eb35e59a8d63c08adf11a4cb"
+    "hash": "5e9e40cd87b7d062adfcf6debc026675dcf46fcbd216f4c83b87c47225d07e6b"
   },
   "0478-froslass": {
     "number": 478,
@@ -19788,7 +19788,7 @@
     ],
     "file": "0478-froslass.png",
     "portrait": "froslass",
-    "hash": "c1e5141257ae5a710e50ee95c7811589b027a27ba78c6c1bcc6a5919b43cf7ff"
+    "hash": "ca7b551b0338828bffe6c317fbfe33e38cf90458eed0b6ba10767ed0b9867ab9"
   },
   "0478-froslass-m": {
     "number": 478,
@@ -19842,7 +19842,7 @@
     ],
     "file": "0478-froslass-m.png",
     "portrait": "froslass-mega",
-    "hash": "448f3ba2929fe29d24a6684c1b465ca28dfe5624e0d4b4f889cd8ade52169016"
+    "hash": "8d57e16c89c28cba8d09c315e6cb09a9e0b8fbcc116871b1dafca400edde9ee2"
   },
   "0479-rotom": {
     "number": 479,
@@ -19884,7 +19884,7 @@
     ],
     "file": "0479-rotom.png",
     "portrait": "rotom",
-    "hash": "1fbc54afd1cc33dfc3cb67fd7ef1828dde65cd794ae33d6009c4a24b8af43ea8"
+    "hash": "6f072fb9ead6d5363f56c300571ec43ba26bb4b64b5058c2f6458cd6a38d54b0"
   },
   "0479-rotom-fan": {
     "number": 479,
@@ -19928,7 +19928,7 @@
     ],
     "file": "0479-rotom-fan.png",
     "portrait": "rotom-fan",
-    "hash": "93f849eb05238e39de7ecf4f0672c7be06b12ba2301e4809525854643cde4d80"
+    "hash": "6a160fee22caeca0608d5e1338f7950ca178090fea139cf93533e249341949a0"
   },
   "0479-rotom-frost": {
     "number": 479,
@@ -19972,7 +19972,7 @@
     ],
     "file": "0479-rotom-frost.png",
     "portrait": "rotom-frost",
-    "hash": "5db71937b182c0a2576b7310adf1ee8dc4001eb1567f035aa2f28016300ca724"
+    "hash": "12e617af2e1c78604a9ba64a068fe293725b2aa41b0421b3c98749fce01bcdb4"
   },
   "0479-rotom-heat": {
     "number": 479,
@@ -20017,7 +20017,7 @@
     ],
     "file": "0479-rotom-heat.png",
     "portrait": "rotom-heat",
-    "hash": "260452cdf2f3cb7f90a6c7c2e53c82745d7278e706a1a22a5b674c95c7453a10"
+    "hash": "96f8a23d69e5f7d112096a5bab9646c9fbd4c52c8044cd767e648df94d88c004"
   },
   "0479-rotom-mow": {
     "number": 479,
@@ -20063,7 +20063,7 @@
     ],
     "file": "0479-rotom-mow.png",
     "portrait": "rotom-mow",
-    "hash": "3a1533b04b90375ce46624afced3813dc06b9cd73608fa921afe7691259ee74e"
+    "hash": "b9be5a29b59b8e134951ad2f07a76b288cecbe9b3f36d8390bca0a11c5f0c154"
   },
   "0479-rotom-wash": {
     "number": 479,
@@ -20108,7 +20108,7 @@
     ],
     "file": "0479-rotom-wash.png",
     "portrait": "rotom-wash",
-    "hash": "1e9bc3466fb3f3757c4aa97a3f49f70dcf4bec877ff9854c6a5ac3b3b864a755"
+    "hash": "b43d0fb217732a1e957af4ce050a0ccc1e0c6eca9110cb0504ff6bbfa46ec246"
   },
   "0486-regigigas": {
     "number": 486,
@@ -20150,7 +20150,7 @@
     ],
     "file": "0486-regigigas.png",
     "portrait": "regigigas",
-    "hash": "d9098abeb0fa201c8ab64c80f146b483097956d8dcf3edb80d0d25dce44ead1e"
+    "hash": "bffe0ffd2314cbae29ff1ca552fd2ef081f6ddb4f15f25b77ba1ca8229c9dfe5"
   },
   "0494-victini": {
     "number": 494,
@@ -20194,7 +20194,7 @@
     ],
     "file": "0494-victini.png",
     "portrait": "victini",
-    "hash": "3f0b975b6203df7a2b9a5831790f75a1fabb780dc0229f96f09b754459123c38"
+    "hash": "0cd7375688c6d34b8d07c7e2da471d5c034ecbe257f6d391a1c81dc2936b7552"
   },
   "0504-patrat": {
     "number": 504,
@@ -20238,7 +20238,7 @@
     ],
     "file": "0504-patrat.png",
     "portrait": "patrat",
-    "hash": "45ca14a9f7d2a96b0d59ab89f80329f125097b7d29893b61c108643aedc181b2"
+    "hash": "ac2fd64421cc8514661eeecd2be4fffe8f110c77b54b4c3e7f8d9ea2326b5939"
   },
   "0505-watchog": {
     "number": 505,
@@ -20282,7 +20282,7 @@
     ],
     "file": "0505-watchog.png",
     "portrait": "watchog",
-    "hash": "3f6bdd6f857d3d69dbd206f27235eb851b9abb753b0a742a60b7e1b56f3b314c"
+    "hash": "fa65794f4602a10a3de8846e5bdf981b9d7d1a07090d8888209e8e10597a6b20"
   },
   "0506-lillipup": {
     "number": 506,
@@ -20325,7 +20325,7 @@
     ],
     "file": "0506-lillipup.png",
     "portrait": "lillipup",
-    "hash": "b4df7c55b199b1eb93cf079da4adc4a1abd05ee08e090db98fbd5cdb9d858155"
+    "hash": "e84426c4931a427770d6467ffe4346b6ba30454b010ae197ddfd1025d7555416"
   },
   "0507-herdier": {
     "number": 507,
@@ -20369,7 +20369,7 @@
     ],
     "file": "0507-herdier.png",
     "portrait": "herdier",
-    "hash": "f8ad88bb7b9da2d16bbceebf2f1daee06f95a9380d6da477db644dfcf0c9c9ce"
+    "hash": "37becf8aa12910f4c07ef66cbc31b037e3c1745eaeb67c5965ef9d84c050c0af"
   },
   "0508-stoutland": {
     "number": 508,
@@ -20415,7 +20415,7 @@
     ],
     "file": "0508-stoutland.png",
     "portrait": "stoutland",
-    "hash": "18bc66c30d7682de3dec209b1ad7f3a2df51731b354da698311877aa9f60fb02"
+    "hash": "570d1947d648a993bdc80f7d11564f481886189127532bf34419d616f84903a8"
   },
   "0522-blitzle": {
     "number": 522,
@@ -20458,7 +20458,7 @@
     ],
     "file": "0522-blitzle.png",
     "portrait": "blitzle",
-    "hash": "a16d8ce9a7f2a2b4527816318ed70010331af18f4254771349b82d429cc62b38"
+    "hash": "bae859dd2b4a0723492ecf6eba808300a24c97bec2b1dcde430e05e107651461"
   },
   "0523-zebstrika": {
     "number": 523,
@@ -20502,7 +20502,7 @@
     ],
     "file": "0523-zebstrika.png",
     "portrait": "zebstrika",
-    "hash": "af7bbf787e8c11451438bfeb60046e4c0e645c50b6919afb3500bd4402b6ff02"
+    "hash": "40bc4622216d6a8eaff8bc3742ddc9fb18d95eea0c4abf369f5939b8b6595316"
   },
   "0529-drilbur": {
     "number": 529,
@@ -20543,7 +20543,7 @@
     ],
     "file": "0529-drilbur.png",
     "portrait": "drilbur",
-    "hash": "1020cc261c19f955605e9e999d8cd1c40f8905edbf2ff3c22897510339262097"
+    "hash": "c2111821be36d986666c2dc02d7f45d522c3905346851103bb6fea900b9f6b69"
   },
   "0530-excadrill": {
     "number": 530,
@@ -20583,7 +20583,7 @@
     ],
     "file": "0530-excadrill.png",
     "portrait": "excadrill",
-    "hash": "809d09510d52a49d7814ddf1d53aa9383af73a508dfa3f9d23d6be77d6d3509f"
+    "hash": "12545965addf270bd3bd78d4536689a025598d731892bd585399c62bf93d6279"
   },
   "0532-timburr": {
     "number": 532,
@@ -20622,7 +20622,7 @@
     ],
     "file": "0532-timburr.png",
     "portrait": "timburr",
-    "hash": "cec6aead33b9a0281523feb2c0ff83c6581422c6fd56f1bb9b3f1f44f79c3b12"
+    "hash": "c0c746a1c69bdb8ae25da4a66120023544f2885944f8100dcebcacaf980d19a1"
   },
   "0533-gurdurr": {
     "number": 533,
@@ -20665,7 +20665,7 @@
     ],
     "file": "0533-gurdurr.png",
     "portrait": "gurdurr",
-    "hash": "e4094bf561fa5cdad07c3cd3fa9c1ce644a9aed553c72d46d06bd31968f0802f"
+    "hash": "b6dd6bccf2038c3f7d8495a2e8c9fb984dec201cbf5acaaf5edbfbe51e4535ec"
   },
   "0534-cokeldurr": {
     "number": 534,
@@ -20706,7 +20706,7 @@
     ],
     "file": "0534-cokeldurr.png",
     "portrait": "conkeldurr",
-    "hash": "63cf69b82d322bdee8cbfc7efca1f8a6eb8ba21b9485bfd1edad18eeb55013c6"
+    "hash": "cc4dc3864eb49c2ecacc89b667e8569494dd30b6d426297c6e1c025e167f32af"
   },
   "0540-sewaddle": {
     "number": 540,
@@ -20748,7 +20748,7 @@
     ],
     "file": "0540-sewaddle.png",
     "portrait": "sewaddle",
-    "hash": "64894171c7caba94f12e5a19a94033d62016d9a7d8e7cd321ab5b661319f647e"
+    "hash": "85f28423ec151598f5a9736cfc7c95c6c495e1ebfb5d50c9e7e07ced2cf18f15"
   },
   "0541-swadloon": {
     "number": 541,
@@ -20792,7 +20792,7 @@
     ],
     "file": "0541-swadloon.png",
     "portrait": "swadloon",
-    "hash": "d7abc2ba29349d77a282ccce9da2bdf8410103f6386a232ec31dda78db906184"
+    "hash": "a5c7caa1829084e1042459a2745af570f09616de3794743f0dfe9052bb2b0019"
   },
   "0542-leavanny": {
     "number": 542,
@@ -20837,7 +20837,7 @@
     ],
     "file": "0542-leavanny.png",
     "portrait": "leavanny",
-    "hash": "2e20dfb002d756d2db6191758d9469f3949db32d71722a97c0c06f6124ec2e52"
+    "hash": "3a147db05b18d05047fca2ea22ac1a18a16098db81cd0b9fc620eb635e313b89"
   },
   "0543-venipede": {
     "number": 543,
@@ -20884,7 +20884,7 @@
     ],
     "file": "0543-venipede.png",
     "portrait": "venipede",
-    "hash": "3617cb79e18e41098e67bd64943589949a685cabf01b782efe6dfac887db8b60"
+    "hash": "b8a9e18c06824443d3dc3218dbfedcc0dae2ad4eeeaf9b181c0ba02473386633"
   },
   "0544-whirlipede": {
     "number": 544,
@@ -20929,7 +20929,7 @@
     ],
     "file": "0544-whirlipede.png",
     "portrait": "whirlipede",
-    "hash": "c3a44ab7181b8ea3d1a7bb068f2c356211520651e4e39c3c236708e6d935f19d"
+    "hash": "045969af706dde498a420f688a16056be12f1e9e96863d9dff88188a1714cf2a"
   },
   "0545-scolipede": {
     "number": 545,
@@ -20976,7 +20976,7 @@
     ],
     "file": "0545-scolipede.png",
     "portrait": "scolipede",
-    "hash": "f5a649220f6b3cc2d9f7f6f40c8fb1962678a73bec9e38bbf151f04c917ff62b"
+    "hash": "62cab2e2f37f4828648a251262e9de2de9514d2549da370ef34d3c4e8f34a07c"
   },
   "0551-sandile": {
     "number": 551,
@@ -21021,7 +21021,7 @@
     ],
     "file": "0551-sandile.png",
     "portrait": "sandile",
-    "hash": "78208f4b2b19434cb1ac77481fbf8d0e3c72d3322b5d3233a087eefe92e7c215"
+    "hash": "fdb3d740e6f7f6c74b205491a8b377c548af1f3cd7f20f31acc0dd8cccc3146b"
   },
   "0552-krokorok": {
     "number": 552,
@@ -21066,7 +21066,7 @@
     ],
     "file": "0552-krokorok.png",
     "portrait": "krokorok",
-    "hash": "5c2fc6d0158969e3c3699c33f1e1eaecaceb9d4998f18ea5c6797e826f50850d"
+    "hash": "f1a93ed8154dd90366be325d7bfe7b3238e3e0394cbb91403f01cf6a0be0c2cf"
   },
   "0553-krookodile": {
     "number": 553,
@@ -21112,7 +21112,7 @@
     ],
     "file": "0553-krookodile.png",
     "portrait": "krookodile",
-    "hash": "5dfa168baf780de6c77e07655b0ec64facca7309629bc9afcd90e5b554f729c5"
+    "hash": "1353ef726d52852c1a64eff341514d1d5dade60546332112df12c1cfe5e31e52"
   },
   "0557-dwebble": {
     "number": 557,
@@ -21157,7 +21157,7 @@
     ],
     "file": "0557-dwebble.png",
     "portrait": "dwebble",
-    "hash": "5d00d811f80026863a5201afc76746ec15c565487821e0eef8fc5319d125863d"
+    "hash": "3830e5435c177e4e93fa9dff758c46a99ee72059def030c44217ab419fb8b0a3"
   },
   "0558-crustle-m": {
     "number": 558,
@@ -21202,7 +21202,7 @@
     ],
     "file": "0558-crustle-m.png",
     "portrait": null,
-    "hash": "656d85716bbf7f82d44360dd999bed5c99f5b445504c1a58da9a12481715e2cb"
+    "hash": "360fa5bde433dcccc7d671778a901f3b05a97b26d43c83febc1c166f6c0e7c31"
   },
   "0558-crustle": {
     "number": 558,
@@ -21245,7 +21245,7 @@
     ],
     "file": "0558-crustle.png",
     "portrait": "crustle",
-    "hash": "5084516e59ea2ade462fd654193b61040f491890fbdb994f5c57528611ebd940"
+    "hash": "443b9d67b69348eca030105d65885265e2ed38410550f48a0c7c2908a725a3f1"
   },
   "0559-scraggy": {
     "number": 559,
@@ -21287,7 +21287,7 @@
     ],
     "file": "0559-scraggy.png",
     "portrait": "scraggy",
-    "hash": "b0b0ae9189085e30222c8abb679133d473a0914688d1919128bc457914ae69a5"
+    "hash": "0dd236b8479b8c96f9cdeebd7207f0f5c9481e1fa6fc5c2bb14e06b8f16b14b6"
   },
   "0560-scrafty": {
     "number": 560,
@@ -21332,7 +21332,7 @@
     ],
     "file": "0560-scrafty.png",
     "portrait": "scrafty",
-    "hash": "9f9d956cf21a620635382d2a330fd7ca0918aea0080b57198636e5c77ef78b82"
+    "hash": "77bfc7663b464ee5178175cc5b769c019dd7b3eb16c0e7dd5ba52e971661c106"
   },
   "0562-yamask-r": {
     "number": 562,
@@ -21372,7 +21372,7 @@
     ],
     "file": "0562-yamask-r.png",
     "portrait": null,
-    "hash": "f73929ddba7189c9626ceb05baa7440e16a86fe674e27ca3682365844d06dfba"
+    "hash": "890823259e8a7ab76c1d1fe1a43dc042258af75e6a467fae2e3391b0a4a1c3b7"
   },
   "0562-yamask": {
     "number": 562,
@@ -21414,7 +21414,7 @@
     ],
     "file": "0562-yamask.png",
     "portrait": "yamask",
-    "hash": "5213756dcc821172d826969ee691fc7436240be1707ce29b3590cacbacf68561"
+    "hash": "91eeb2f09250daf7ce9088847042d049f3fd6602997b7fb64062bfd169b62fb8"
   },
   "0563-cofagrigus": {
     "number": 563,
@@ -21460,7 +21460,7 @@
     ],
     "file": "0563-cofagrigus.png",
     "portrait": "cofagrigus",
-    "hash": "0e776af85a634fe5adaabe7fe623d073c6c11a6025a24aec7ebf323f24ffdf25"
+    "hash": "51057fde9d60a916829dc83631a46592cad1833053bc7912c42663594448640e"
   },
   "0570-zorua": {
     "number": 570,
@@ -21501,7 +21501,7 @@
     ],
     "file": "0570-zorua.png",
     "portrait": "zorua",
-    "hash": "1ef2fdad44af7da64d07c8de84f8c656da399cb94200b65771a7aefc3af94313"
+    "hash": "17c2dd4f6174f9ed7644e32bd8f3dba818fdbaad23557c3a7e7fc0f0db9846e9"
   },
   "0570-zorua-r": {
     "number": 570,
@@ -21544,7 +21544,7 @@
     ],
     "file": "0570-zorua-r.png",
     "portrait": "zorua-hisui",
-    "hash": "741dc51c1679da50fadcf1bdba31ad5c365b820fe1e11cb0ab998c13c86e58e1"
+    "hash": "de7860be9cf7df251b773f120ca1d9a28fe69ae2a04c1101977fc0bf87e34e1c"
   },
   "0571-zoroark": {
     "number": 571,
@@ -21589,7 +21589,7 @@
     ],
     "file": "0571-zoroark.png",
     "portrait": "zoroark",
-    "hash": "7edf17ab6d4877bf8d3c8183c7d94742e4f27651bebceeb96d6ef36f14aa9cf2"
+    "hash": "930ad1f6b6b0ff7cd2962850de9561f78046ea79598f97f4ddb0188638a9635b"
   },
   "0571-zoroark-r": {
     "number": 571,
@@ -21635,7 +21635,7 @@
     ],
     "file": "0571-zoroark-r.png",
     "portrait": "zoroark-hisui",
-    "hash": "1af0c23c787507e63625d17a6b5c3d817836f86bd2fafdc76330288ac0726ddd"
+    "hash": "c7388e4c9af71ad52ddb677b4a29f23e85db007ece92cb3e3334bc2fa8fe51a7"
   },
   "0577-solosis": {
     "number": 577,
@@ -21679,7 +21679,7 @@
     ],
     "file": "0577-solosis.png",
     "portrait": "solosis",
-    "hash": "240828b7df04ad79550cd3459f9ee5bf07bf570fe5ba0bd8f78b28eaba5c059e"
+    "hash": "922c5a1bbfa2200cb38c3476f2a7c207546432c962d683404199bbbb0acf52c8"
   },
   "0578-duosion": {
     "number": 578,
@@ -21723,7 +21723,7 @@
     ],
     "file": "0578-duosion.png",
     "portrait": "duosion",
-    "hash": "e7ff4241f91a74a75497ef88a3840b3f99bc2c0d2da9056a451769a057b88792"
+    "hash": "4e915a6df97d8ab44740386bc1a7d47d614fa4c925084efe1eeaea56ebaa7ef9"
   },
   "0579-reuniclus": {
     "number": 579,
@@ -21768,7 +21768,7 @@
     ],
     "file": "0579-reuniclus.png",
     "portrait": "reuniclus",
-    "hash": "69194ea40589fd6ddff38647ef7c64a1dda4ef873660a0f5d50e688f76608a0f"
+    "hash": "029bcbff248a5f5cee30ac999b5e097c6d85af0e86dd7af5c84fc11860034ad3"
   },
   "0592-frillish-male": {
     "number": 592,
@@ -21813,7 +21813,7 @@
     ],
     "file": "0592-frillish-male.png",
     "portrait": null,
-    "hash": "e81b8527f70a145adf00c72beedb9c60aa6561417e7436de4f7724c58ed46054"
+    "hash": "acdcbcc261620a42a484bd12151b6a0e3143c54eeedd7e8f75deaefc4eb36285"
   },
   "0592-frillish-female": {
     "number": 592,
@@ -21858,7 +21858,7 @@
     ],
     "file": "0592-frillish-female.png",
     "portrait": null,
-    "hash": "d3263e7d058e7fffbb40740b2307dbb33a172c79ade5210c81d2a8ceb9f67e4e"
+    "hash": "0d0d0ed25953938f6a6b93a58a300f768da6b73a8d39c5119595b2d298634d72"
   },
   "0593-jellicent-male": {
     "number": 593,
@@ -21901,7 +21901,7 @@
     ],
     "file": "0593-jellicent-male.png",
     "portrait": null,
-    "hash": "6111c576e731635a1aafb51d463e09baca377cb134f6b98d13f44322890467ff"
+    "hash": "179172d32250a8aa450e3958f50be5a8920dbb6eef39b1d5a87d0765162aeed4"
   },
   "0593-jellicent-female": {
     "number": 593,
@@ -21945,7 +21945,7 @@
     ],
     "file": "0593-jellicent-female.png",
     "portrait": null,
-    "hash": "552f97afef35b90d7c7955e59c651491175e0fd5c1e7ab18cf4985c2c1fcddec"
+    "hash": "2847875b1533be30ed6cca210516c9c2948291df515cfe1f1d2497d3087eb5d6"
   },
   "0595-joltik": {
     "number": 595,
@@ -21988,7 +21988,7 @@
     ],
     "file": "0595-joltik.png",
     "portrait": "joltik",
-    "hash": "8e5c75f5e50e06ffb229c199da6ccd8aca5d1565718ca54d9da1a464916674fd"
+    "hash": "93e7e946b2756720b6727bcfdcf81c81341a425d7122a380823e03a8c354260e"
   },
   "0596-galvantula": {
     "number": 596,
@@ -22031,7 +22031,7 @@
     ],
     "file": "0596-galvantula.png",
     "portrait": "galvantula",
-    "hash": "b602d000969c1a727816cf0ed905155d1eb7b07110ede9a7dcb6b8161bf65e88"
+    "hash": "091e0f16c63d8fc348fc9a9bb0b42aa92d40e274943a338756d50580945958b0"
   },
   "0597-ferroseed": {
     "number": 597,
@@ -22074,7 +22074,7 @@
     ],
     "file": "0597-ferroseed.png",
     "portrait": "ferroseed",
-    "hash": "31ea5bd6a1935614a5bb23f9a8349b2ed519b5c4cea4f63594cd5f0555557405"
+    "hash": "e019f7cee5b3c6bfacee7f4965377d466d140292695ade6741d7494370c8f991"
   },
   "0598-ferrothorn": {
     "number": 598,
@@ -22119,7 +22119,7 @@
     ],
     "file": "0598-ferrothorn.png",
     "portrait": "ferrothorn",
-    "hash": "a51c5cd1294f5498746c326b865858ba178933d35ae792b6bdb6c29820493af4"
+    "hash": "9da3582bc9b1746cacbb22cf1cf50555333b57d872d468a27fd2c6f1142cc123"
   },
   "0607-litwick": {
     "number": 607,
@@ -22163,7 +22163,7 @@
     ],
     "file": "0607-litwick.png",
     "portrait": "litwick",
-    "hash": "20cd48a91bfb3f5b41f3e91a4d6044ffb72688f5be1e4cd2037ab8fd41a1e961"
+    "hash": "9c3441d9c1e54746b0472d2699a4955a902ad5414685df55882f2d52c9a04ca7"
   },
   "0608-lampent": {
     "number": 608,
@@ -22208,7 +22208,7 @@
     ],
     "file": "0608-lampent.png",
     "portrait": "lampent",
-    "hash": "125343726c1b68925eeeb50e472c0c5fc279d96ed443543f3686de1873d3578d"
+    "hash": "60addccfb8d3116082716e9119c9b2745a5800b074b40c39f636898c05228696"
   },
   "0609-chandelure": {
     "number": 609,
@@ -22252,7 +22252,7 @@
     ],
     "file": "0609-chandelure.png",
     "portrait": "chandelure",
-    "hash": "459fa36f468ef8201bac271b5dc9fa656f374ec69b9ba17f8f9b97470dd02cb8"
+    "hash": "9ce6d30b7a36cd7c4feb56fd4ccbca20a183f10544a30b8c2d98581596fc2f37"
   },
   "0610-axew": {
     "number": 610,
@@ -22291,7 +22291,7 @@
     ],
     "file": "0610-axew.png",
     "portrait": "axew",
-    "hash": "511919980dc2d0b080fa800ab968cf9dc297c2cf22680285e78610af474b35c3"
+    "hash": "35840b013fcd06ba2f5872edf3b44ce3f6458aac26f2c3890e331768540d5740"
   },
   "0611-fraxure": {
     "number": 611,
@@ -22334,7 +22334,7 @@
     ],
     "file": "0611-fraxure.png",
     "portrait": "fraxure",
-    "hash": "a439a146629f7b759f92b6bb611a7eea14b8a91598f839a5c91536ee44efd482"
+    "hash": "547ef51b50503323492113c5ef7eb74c43987754c4521eedf78b874b85fea563"
   },
   "0612-haxorus": {
     "number": 612,
@@ -22377,7 +22377,7 @@
     ],
     "file": "0612-haxorus.png",
     "portrait": "haxorus",
-    "hash": "304657b3db8e7a71eaf159d33b88e059a3823abf4b62e41d348625882dacc31c"
+    "hash": "964e4c808f53c25fbc1d15b11105cc6dadd809f8113c55793ece5c094640de6d"
   },
   "0613-cubchoo": {
     "number": 613,
@@ -22418,7 +22418,7 @@
     ],
     "file": "0613-cubchoo.png",
     "portrait": "cubchoo",
-    "hash": "cf252308dc9bbe058ac1426b98cfbe5b19c1fa48f3831656fef0c3aaa6b14703"
+    "hash": "a2eca94b1add9fdef5359c5e812595fd3d1e66982665ce498b10bc67f9ecfbe9"
   },
   "0614-beartic": {
     "number": 614,
@@ -22464,7 +22464,7 @@
     ],
     "file": "0614-beartic.png",
     "portrait": "beartic",
-    "hash": "e42d68e8395866b558d00c253f3b36a98718f32ee6f20161e8eb090d2358622e"
+    "hash": "68d9026ded1a8235ecd96fdc4880301e4694d99fc85bd693b662c1c5c9a4c6ed"
   },
   "0615-cryogonal": {
     "number": 615,
@@ -22507,7 +22507,7 @@
     ],
     "file": "0615-cryogonal.png",
     "portrait": "cryogonal",
-    "hash": "4c36b048b8c8387f818d69b91df887c1c1f6a548481f75fadb00aa891d5c2471"
+    "hash": "3b8d583aab6dc2d6d7bada8df351413d0de5c63f95fa2d6b12df2c4973ace775"
   },
   "0621-druddigon": {
     "number": 621,
@@ -22551,7 +22551,7 @@
     ],
     "file": "0621-druddigon.png",
     "portrait": "druddigon",
-    "hash": "77f38132046589749ed0661b008ea78393acd680b0fff0f2e31dd17eeef57f1e"
+    "hash": "d9f9e4e3b7db634e13b681c6285683ebf9f8e98cbdfe640b6deb75467163be30"
   },
   "0622-golett": {
     "number": 622,
@@ -22593,7 +22593,7 @@
     ],
     "file": "0622-golett.png",
     "portrait": "golett",
-    "hash": "275f4e0bab70f814e0a4fc69a750dc4616125cf3672a6bf2b26b4b826ed2fd63"
+    "hash": "8042da6fd58a93048a5d808ed6ac676665d6b203ecd5b0a496ec715962585d42"
   },
   "0623-golurk": {
     "number": 623,
@@ -22639,7 +22639,7 @@
     ],
     "file": "0623-golurk.png",
     "portrait": "golurk",
-    "hash": "673bee934beb5f21f5d4e7735169b281089282632486e6d6128bd2e8b81fd977"
+    "hash": "528dad2c694380298621825ed791e9f22f07d0dd69f5c8d1a574ab91fee19f07"
   },
   "0624-pawniard": {
     "number": 624,
@@ -22684,7 +22684,7 @@
     ],
     "file": "0624-pawniard.png",
     "portrait": "pawniard",
-    "hash": "5bb7960feae44858db3f358356d16fdb146df3c7c8baccf29b8fdd361f1f6159"
+    "hash": "adac3b71cd5ec2d0ea5b276eb01588a9866b801b81712cc076de481f3323e410"
   },
   "0624-bisharp": {
     "number": 624,
@@ -22729,7 +22729,7 @@
     ],
     "file": "0624-bisharp.png",
     "portrait": "pawniard",
-    "hash": "7f00b6d42934b6b21d212d80d98b0c1f9d80876641d35e4eae931c8bc64440dc"
+    "hash": "0288c0ef4705a200b333e102e8a031cdb881e4ace1e2f52c495985c70794e85f"
   },
   "0629-vullaby": {
     "number": 629,
@@ -22775,7 +22775,7 @@
     ],
     "file": "0629-vullaby.png",
     "portrait": "vullaby",
-    "hash": "a3ae034468d13673b64f3a32ffef5a7086ff1358b5d349b23875c92cd5144a39"
+    "hash": "a64cad215d7e6ddfe597d1d349e688ad119aa417e7080eb633483f22357add6f"
   },
   "0630-mandibuzz": {
     "number": 630,
@@ -22818,7 +22818,7 @@
     ],
     "file": "0630-mandibuzz.png",
     "portrait": "mandibuzz",
-    "hash": "7cfa48c5e7172623d8adc1afcc452192b65acb5a8ec4ba74b050ff675d8b183c"
+    "hash": "2d9ad2c7de8ae5cc70e8c6cfb995d753011e0cd8706d2ecad55db23e0d61208f"
   },
   "0633-deino": {
     "number": 633,
@@ -22860,7 +22860,7 @@
     ],
     "file": "0633-deino.png",
     "portrait": "deino",
-    "hash": "329526e5752babf08e6641e8d9c2760f4bf0ebf482561d4246e6e2c144d76e9a"
+    "hash": "cd531303c398e9f560293ee23a25fb717ff78bb6cb5eebe46df7c031c7b5f441"
   },
   "0634-zweilous": {
     "number": 634,
@@ -22900,7 +22900,7 @@
     ],
     "file": "0634-zweilous.png",
     "portrait": "zweilous",
-    "hash": "bcdba7d208a917190c6f0afaf6d75a6761679cac5276721cec5e9841d6996e71"
+    "hash": "a8735544c73e583419196c8cdfbe0a7c06a3f634f14dd69d6e95e198d9f10bb3"
   },
   "0635-hydreigon": {
     "number": 635,
@@ -22944,7 +22944,7 @@
     ],
     "file": "0635-hydreigon.png",
     "portrait": "hydreigon",
-    "hash": "bcafd72f29d939529743ec94e42e3b92f74915b21abbb5ff8ab82943cb8b8a37"
+    "hash": "33d91631b77e76f127c1f0066e2f45dd0b5a909b701b4244f442cba9607af5e3"
   },
   "0635-hydreigon-r": {
     "number": 635,
@@ -22987,7 +22987,7 @@
     ],
     "file": "0635-hydreigon-r.png",
     "portrait": null,
-    "hash": "6fceb92df2673f2b876081d82530c0bcaff6d4b4bd6b585e74a3e61bb80669d3"
+    "hash": "ec914cfbb80dc666ae3311d8c589dcc880635b7ff96d9c5892697a0ed2bd28d1"
   },
   "0636-larvesta": {
     "number": 636,
@@ -23031,7 +23031,7 @@
     ],
     "file": "0636-larvesta.png",
     "portrait": "larvesta",
-    "hash": "04a6f83160a6862e3f00c0507606f39b2abf9944787d7c088b3f648e7b47e6e1"
+    "hash": "32922ab642813e6667c6fedd44b5c5ba13865a79612b792765391d250d1fe485"
   },
   "0637-volcarona": {
     "number": 637,
@@ -23076,7 +23076,7 @@
     ],
     "file": "0637-volcarona.png",
     "portrait": "volcarona",
-    "hash": "854bfbcf28606a7b9a3f5abbc392b08edbedf1c97cc2ab904f51063fcbc2ca7d"
+    "hash": "d0814fc06fee58390b7093089440326d036847cb233aa55f857226f231ccc1ea"
   },
   "0638-cobalion": {
     "number": 638,
@@ -23122,7 +23122,7 @@
     ],
     "file": "0638-cobalion.png",
     "portrait": "cobalion",
-    "hash": "b1cd5e7659cce974a3da695b85b7c8d7eaed88fb1d02bc5b8ab6896c0d80e18f"
+    "hash": "2e16f3227b731e65082d87e54f9aa8cee44409208f7f71e2c5d243ec5b8f4f59"
   },
   "0638-cobalion-r": {
     "number": 638,
@@ -23168,7 +23168,7 @@
     ],
     "file": "0638-cobalion-r.png",
     "portrait": null,
-    "hash": "545294a6696ac49322f349a50fd49e98b07d2e7ab8478e828cb22eeec4d5a05d"
+    "hash": "aac63013446a309f999f3fdf7cdc7f80974e371b18838c039ce5b8f346c5afc0"
   },
   "0639-terrakion": {
     "number": 639,
@@ -23211,7 +23211,7 @@
     ],
     "file": "0639-terrakion.png",
     "portrait": "terrakion",
-    "hash": "6efb0d7d7ef1755b1c2afadf3c3809fb9fa9b0b62801d87585dfae43772b2a46"
+    "hash": "f00bfbbc82786e8bc9cfeb18f70b9045f299b3c66c9ad398f77cb9754315df87"
   },
   "0639-terrakion-r": {
     "number": 639,
@@ -23254,7 +23254,7 @@
     ],
     "file": "0639-terrakion-r.png",
     "portrait": null,
-    "hash": "1abc0a7c43fa64e5ceeaf117ea8f19f2350d7b4cf2f8f6a825e5588c01f81b5b"
+    "hash": "13939c6305f14e87d5b539d6182854bdc55843c3dded4317b30e12022369ec8d"
   },
   "0640-virizion": {
     "number": 640,
@@ -23297,7 +23297,7 @@
     ],
     "file": "0640-virizion.png",
     "portrait": "virizion",
-    "hash": "88a701665194360f7d41daa7b278a01f8c7b8f76f10ae09fc95b038d675e83b6"
+    "hash": "2ec395b36b7af3059bd3bbb10d6bf8fc85b23dea2bcaa307e14a360cc234e10e"
   },
   "0640-virizion-r": {
     "number": 640,
@@ -23340,7 +23340,7 @@
     ],
     "file": "0640-virizion-r.png",
     "portrait": null,
-    "hash": "bdf3cb3610cf904dfecfce8d7b57cde32831255981f258c358f1150dc32034f0"
+    "hash": "ff55a9f0754ffa78fced346c3451528a3977e66d5e6f6fb46243d8676852e78b"
   },
   "0647-keldeo": {
     "number": 647,
@@ -23385,7 +23385,7 @@
     ],
     "file": "0647-keldeo.png",
     "portrait": "keldeo-ordinary",
-    "hash": "44fcda9971d5767a299ca86ca579733f0ca3fddcae37c0ee5f9ed44eef343bbe"
+    "hash": "a5a694c7246c3cd66621453fceda5dbb6205a1b22f6dfb8e326bf1776f608f99"
   },
   "0647-keldeo-r": {
     "number": 647,
@@ -23431,7 +23431,7 @@
     ],
     "file": "0647-keldeo-r.png",
     "portrait": null,
-    "hash": "014dc13dbdeef1adfe78028c6513b878c4ef6c964981cecf05f18133c185b453"
+    "hash": "f2b4b89fb9cf11553eada1748cbbf593e00aab81919b37509aab7b4cd45e890a"
   },
   "0648-meloetta-b": {
     "number": 648,
@@ -23473,7 +23473,7 @@
     ],
     "file": "0648-meloetta-b.png",
     "portrait": "meloetta-aria",
-    "hash": "fa2ee12246316580c1770c3ce8a74f37a623f0e5f7964b0188b516f97cd3ffd5"
+    "hash": "e16f51cde63d09ad0a2baa97ee75c0c7c77e46a3ebc914b3562cb75c17c8a77b"
   },
   "0648-meloetta-a": {
     "number": 648,
@@ -23513,7 +23513,7 @@
     ],
     "file": "0648-meloetta-a.png",
     "portrait": "meloetta-aria",
-    "hash": "55840cf4031d5e5869b2992b12cf8cd143b512791d7df53ac473bcaac385bc28"
+    "hash": "31aa209a012c342bd53b8513bf22f78dd994cf1fa6dee9f9d63f595088e69675"
   },
   "0649-genesect-1": {
     "number": 649,
@@ -23555,7 +23555,7 @@
     ],
     "file": "0649-genesect-1.png",
     "portrait": "genesect",
-    "hash": "73d7c0b6568c84a5af34d13c74d3e62855cefc9a7c9601e64661f34a2637342c"
+    "hash": "c8cfd8879e19726fa5bd3b9024e20c1c8b13d5f1adce75a522b54d03fe1c7874"
   },
   "0649-genesect-2": {
     "number": 649,
@@ -23597,7 +23597,7 @@
     ],
     "file": "0649-genesect-2.png",
     "portrait": "genesect",
-    "hash": "8a44d0a95e98116a5dc96497d9aefce6353d004396f0aade0944a47612e46ad0"
+    "hash": "65a08f7bafea68d3aab63118381392520e49eb6e706453e153888e0f09608489"
   },
   "0649-genesect-3": {
     "number": 649,
@@ -23642,7 +23642,7 @@
     ],
     "file": "0649-genesect-3.png",
     "portrait": "genesect",
-    "hash": "a8855872dce387b03f403603fab78db441ea60ad0f7438d14b23bc8a7a33acaf"
+    "hash": "1463f2911605033c9c87cc2581e55e0f1ac6edc0661072129cdcf39710242a5c"
   },
   "0649-genesect-4": {
     "number": 649,
@@ -23686,7 +23686,7 @@
     ],
     "file": "0649-genesect-4.png",
     "portrait": "genesect",
-    "hash": "e854a29c91b2e17ce6d83fec4cfa9f8f8a05815d992b17d9611f90747f269ab5"
+    "hash": "2d7ca3f73b0ebeebebd089b0023f31e53835e88c3cc93d9425ab4815e401d6bc"
   },
   "0674-pancham": {
     "number": 674,
@@ -23727,7 +23727,7 @@
     ],
     "file": "0674-pancham.png",
     "portrait": "pancham",
-    "hash": "ec7b4c614d8f432587d8c40f0497cefbc00e1b5d66b39880e29da5a7eba5b314"
+    "hash": "f6b72a7cf5f4b9858bf9837c5466c9f862d145198eb66c12e64c30716b1a1605"
   },
   "0675-pangoro": {
     "number": 675,
@@ -23772,7 +23772,7 @@
     ],
     "file": "0675-pangoro.png",
     "portrait": "pangoro",
-    "hash": "7c6b0aa6a9c06f6ca275201388fc8f8e913b5b7ea45e7f3cc3f9151b0e7f20ec"
+    "hash": "3631db077f401a81752d1007d0c87f96b9d42f1e46283941a9ab49c4b5ad652b"
   },
   "0679-honedge": {
     "number": 679,
@@ -23814,7 +23814,7 @@
     ],
     "file": "0679-honedge.png",
     "portrait": "honedge",
-    "hash": "db57aff86f1ae3d814abc14e1966ed4b2cf10f0db540b7b2abcb3c4ca985d25e"
+    "hash": "822853354b2f22ffc05faa0db032ce436269ff4176a312e2ef8ab3a3209abd53"
   },
   "0680-duoblade": {
     "number": 680,
@@ -23856,7 +23856,7 @@
     ],
     "file": "0680-duoblade.png",
     "portrait": "doublade",
-    "hash": "ee189cd0b10cff613f937da154da036c381ee00ffc0818fa0f373642764c2bbb"
+    "hash": "dd88cda358b67abfea9b2f045352501002f61dd2d00dccfa3f21f8cfce812d24"
   },
   "0681-aegislash-attack": {
     "number": 681,
@@ -23899,7 +23899,7 @@
     ],
     "file": "0681-aegislash-attack.png",
     "portrait": "aegislash-shield",
-    "hash": "1a8853d45e248f9199e6fc53abdb9f5591f77cf5296c5f85284c340c380611bf"
+    "hash": "5edd08a1624e7f8e7121168e861dd62dd209a1d72aad4c62bbe9c300ec597b9b"
   },
   "0681-aegislash-defense": {
     "number": 681,
@@ -23942,7 +23942,7 @@
     ],
     "file": "0681-aegislash-defense.png",
     "portrait": "aegislash-shield",
-    "hash": "da4aa1517656a01c68344c1cbb6fb46ddff37d7d21d175a5862652b12aa069ca"
+    "hash": "dc554ece68c326c43961bb2e46718438f59082ea70789f6597f348b34a1c7ad5"
   },
   "0688-binacle": {
     "number": 688,
@@ -23987,7 +23987,7 @@
     ],
     "file": "0688-binacle.png",
     "portrait": "binacle",
-    "hash": "21a73e8325b83351723a58ce4b7c42d259ec8782ba5fe72690dad50c6f3b0104"
+    "hash": "2ad209deff3d152e3208d327cd17b6ef1f04db742df4ea758d98571882b5a032"
   },
   "0689-barbaracle": {
     "number": 689,
@@ -24033,7 +24033,7 @@
     ],
     "file": "0689-barbaracle.png",
     "portrait": "barbaracle",
-    "hash": "cce6e26dcd5d3606f6780b3945b00c0ce9df2ccde9b24595ea06041f81f0e3af"
+    "hash": "6df252a677cd417d5d01f3b52893f381a9e2a9f777721f9cfb1ce467cd55f3ca"
   },
   "0694-helioptile": {
     "number": 694,
@@ -24075,7 +24075,7 @@
     ],
     "file": "0694-helioptile.png",
     "portrait": "helioptile",
-    "hash": "ab73d7228e67a580fe11ff86fb872649893eb7a351fd25f88ed6a6783b398592"
+    "hash": "72e91388440cee79d888540505e86f1cc29465a5f6c123f665dfe43032edd85f"
   },
   "0695-heliolisk": {
     "number": 695,
@@ -24119,7 +24119,7 @@
     ],
     "file": "0695-heliolisk.png",
     "portrait": "heliolisk",
-    "hash": "256afd038f149a1d2a3dafe89feefad70f55446b9616d0add0a5d19575651af4"
+    "hash": "fab01ba94d8da7d1061ec05bce65047fcffd4d5d59ddf36c3837f3de0145ae74"
   },
   "0696-tyrunt": {
     "number": 696,
@@ -24164,7 +24164,7 @@
     ],
     "file": "0696-tyrunt.png",
     "portrait": "tyrunt",
-    "hash": "7970237a29b41f7dd45e0756d4047fcbcf3acb3a4a29dc174e7a1b1af0bafc6c"
+    "hash": "829d9c909c3ab0d3f221cf9078466054cdc74f94ff19f8152299526964d2321f"
   },
   "0697-tyrantrum": {
     "number": 697,
@@ -24208,7 +24208,7 @@
     ],
     "file": "0697-tyrantrum.png",
     "portrait": "tyrantrum",
-    "hash": "74563ca8560536981bebeca4ff2d092911efa908692291bced24acb92ed6fc71"
+    "hash": "6c14e43c97f0fb5c07db1d0c166b1c9ea86a9c8431c017901eaa893e6f518505"
   },
   "0698-amaura": {
     "number": 698,
@@ -24253,7 +24253,7 @@
     ],
     "file": "0698-amaura.png",
     "portrait": "amaura",
-    "hash": "3fb37151d55913e5568117c8158bf3870840b17bf83b1b10785c3581c410d814"
+    "hash": "96114743ddd786520b977726002c8e3b0316d80a9a212cceabc4c28ed0717aa6"
   },
   "0699-aurorus": {
     "number": 699,
@@ -24297,7 +24297,7 @@
     ],
     "file": "0699-aurorus.png",
     "portrait": "aurorus",
-    "hash": "593ecc4a517f1103d762f07ca217438c61f040ecd7c660b9b7affe50b0eeff76"
+    "hash": "1932cee55347f97806a03dd4274ffe376ad0c30064c15f3b691d8a5a35088061"
   },
   "0700-sylveon": {
     "number": 700,
@@ -24340,7 +24340,7 @@
     ],
     "file": "0700-sylveon.png",
     "portrait": "sylveon",
-    "hash": "3ba8e71cde409563417270c696d4f43b460248a787c28034bb4676aec3cf73f7"
+    "hash": "9d377194109e352ff6d5730e9a3e99f99f5d4acfdd98f2c9de30b74c31ba0caf"
   },
   "0701-hawlucha": {
     "number": 701,
@@ -24386,7 +24386,7 @@
     ],
     "file": "0701-hawlucha.png",
     "portrait": "hawlucha",
-    "hash": "bf5c213994d0825b3ec065dc6190fd5b8242596351f7ce7b3d861d98c883c622"
+    "hash": "47f407bec0a707628cc91b4e0251f2a4dfcae7d596c559166437034a7639107e"
   },
   "0704-goomy": {
     "number": 704,
@@ -24427,7 +24427,7 @@
     ],
     "file": "0704-goomy.png",
     "portrait": "goomy",
-    "hash": "d06d68b726f17c54aac648b9c07939d20ffe00519d350f3769f5aa165a106f99"
+    "hash": "bb7db170bbbb2102347b7978160f7f24d99a80cc4cfdad9496869aa5f365d6c6"
   },
   "0705-sliggoo": {
     "number": 705,
@@ -24470,7 +24470,7 @@
     ],
     "file": "0705-sliggoo.png",
     "portrait": "sliggoo",
-    "hash": "70cf58055a0115570a2deb58bdc8327ffadf0c28afcd6e91884522010f75bfc2"
+    "hash": "ebe80934d15fa9c236e8921ff92777a79716771bd707a545b58df0822eb1125b"
   },
   "0705-sliggoo-r": {
     "number": 705,
@@ -24515,7 +24515,7 @@
     ],
     "file": "0705-sliggoo-r.png",
     "portrait": "sliggoo-hisui",
-    "hash": "07219ff3f5fa512c4595613366b3d4a4738c15cc5eda30466e5fd71d58719c35"
+    "hash": "bc5f172aa1aacee3badb840a9f9c181e405fe5249f4071f363dd63605d07fcce"
   },
   "0706-goodra": {
     "number": 706,
@@ -24560,7 +24560,7 @@
     ],
     "file": "0706-goodra.png",
     "portrait": "goodra",
-    "hash": "240774647351eead58f37c95c839ccda7d5b4c6d1dea240fff958d74862e92ac"
+    "hash": "01ec72017e1eafe4004d88accfd70852afc2c11d7886694bf510e3e2b37c6756"
   },
   "0706-goodra-r": {
     "number": 706,
@@ -24606,7 +24606,7 @@
     ],
     "file": "0706-goodra-r.png",
     "portrait": "goodra-hisui",
-    "hash": "f79f676f5970e8790aa761444aeb7ba84d087f6babfd0f54e8c3fc4fe688380d"
+    "hash": "574fd8c5404fe386988a3d42d7a3eca0ec08cf50044161c0de6b24d612368eeb"
   },
   "0707-klefki": {
     "number": 707,
@@ -24648,7 +24648,7 @@
     ],
     "file": "0707-klefki.png",
     "portrait": "klefki",
-    "hash": "d82b5a96862f34b38ea22ee5b90a7d877e2d549e52dfc181fd9973a4fd0eda7e"
+    "hash": "84a47b1d222672f74d62df1ea0faa25d9e022efe8bc267b4f3a3231a66e447ab"
   },
   "0708-phantump": {
     "number": 708,
@@ -24690,7 +24690,7 @@
     ],
     "file": "0708-phantump.png",
     "portrait": "phantump",
-    "hash": "361fed2353af829f7be153ff8ff1e6dfb78242f1122cbf4d6e5df91dc73538d5"
+    "hash": "610cc5ffc0b3918a2b9d58e77712bc2b969b7b166583335488bc97fad41e0b1e"
   },
   "0709-trevenant": {
     "number": 709,
@@ -24738,7 +24738,7 @@
     ],
     "file": "0709-trevenant.png",
     "portrait": "trevenant",
-    "hash": "760b0bf8a694ec306e1008c778fa2abdcf5d7215f7d49c7cf2812731313d13e1"
+    "hash": "740aa758fbabf29153be93bca664928f2d75e603ed784f43ca895af512a4f8d6"
   },
   "0709-trevenant-m": {
     "number": 709,
@@ -24796,7 +24796,7 @@
     ],
     "file": "0709-trevenant-m.png",
     "portrait": null,
-    "hash": "1579421e85aa7ec887c861a33affcff67607b50dc0aa0f823a9ea465e327b7ba"
+    "hash": "949609499ab4c04b5189ed60733be4ca07bb3be01eb120fbdd34d15a6e740297"
   },
   "0712-bergmite": {
     "number": 712,
@@ -24838,7 +24838,7 @@
     ],
     "file": "0712-bergmite.png",
     "portrait": "bergmite",
-    "hash": "e3a0671b7be69e24479500946e0ca76fadf6db3888a4cb6e8b4f287900eb84bf"
+    "hash": "e222a7657aefdf35086e22f68eb4ec44b2e287fa5b6a63b2cb023b2d34c9e37a"
   },
   "0713-avalugg": {
     "number": 713,
@@ -24873,7 +24873,7 @@
     ],
     "file": "0713-avalugg.png",
     "portrait": "avalugg",
-    "hash": "d38b8525e732cda48737c28ca81e4c8647b6467583db9e5c0a98071a0f3ff0e4"
+    "hash": "2f328aa559e5f82a621388ee366014060fe504464ccb12a1429c78196784e9ff"
   },
   "0713-avalugg-r": {
     "number": 713,
@@ -24919,7 +24919,7 @@
     ],
     "file": "0713-avalugg-r.png",
     "portrait": "avalugg-hisui",
-    "hash": "dfa1484deed4f2aa03b1db04044e04401eb0c05fe7e82488537ec5b1d1fab1c7"
+    "hash": "52340363eb0209ceb64d870ea23289d637c1feb79f416e00179b11b310ad2b63"
   },
   "0714-noibat": {
     "number": 714,
@@ -24961,7 +24961,7 @@
     ],
     "file": "0714-noibat.png",
     "portrait": "noibat",
-    "hash": "3841d586ce24fd06ddac63c70c66200abebb65f51a5058e1f5eb8d33a2214a4a"
+    "hash": "d4862d4fcca934cffc727e6410824cf520c0c112831d67c978f1da2a4f1a288d"
   },
   "0715-noivern": {
     "number": 715,
@@ -25003,7 +25003,7 @@
     ],
     "file": "0715-noivern.png",
     "portrait": "noivern",
-    "hash": "35efa37315a2a0b9fb80617f94ab992195000f433dba230ca55531c8c4d80e7f"
+    "hash": "124c17ede8a79b6226b04c36e4e578fff570314bfd5c604202544c5be237288b"
   },
   "0719-diancie": {
     "number": 719,
@@ -25048,7 +25048,7 @@
     ],
     "file": "0719-diancie.png",
     "portrait": "diancie",
-    "hash": "fdf8f0411dafe853f88d4d7fb7d0eb48d3a80f916517058c187625c987a4d983"
+    "hash": "3249a4191e9674adb5917f725ae978d79afb242f5689772a83b473cc37032289"
   },
   "0719-diancie-m": {
     "number": 719,
@@ -25105,7 +25105,7 @@
     ],
     "file": "0719-diancie-m.png",
     "portrait": "diancie-mega",
-    "hash": "524b8ec3f6053f4eb3a07fbc8a3d76d59028904053e0294c208d609d49678a29"
+    "hash": "4c88a0ac40e4cdf8869792b6391a46f3b016834029b13ce36e94c921f3ccd7ba"
   },
   "0720-hoopa": {
     "number": 720,
@@ -25151,7 +25151,7 @@
     ],
     "file": "0720-hoopa.png",
     "portrait": "hoopa",
-    "hash": "7094fbefc96c98f3013a2c5213982331be36c543e84f0dcc0056bf20deecd268"
+    "hash": "9efd7ac4dc31cfaa5efc4f1fc8c15099ef54f137c64cda55ba1013b6782b33a9"
   },
   "0720-hoopa-m": {
     "number": 720,
@@ -25207,7 +25207,7 @@
     ],
     "file": "0720-hoopa-m.png",
     "portrait": null,
-    "hash": "1d88e8ef8e3809bf76afae82fcf09355111cb608c2b42aaa1220aa0c7cd31ebd"
+    "hash": "124982405feedc0ec7967f3999e1f686d2705b8cba77b2cf41b96075c788a1b4"
   },
   "0721-volcanion": {
     "number": 721,
@@ -25253,7 +25253,7 @@
     ],
     "file": "0721-volcanion.png",
     "portrait": "volcanion",
-    "hash": "98fe90b8c6b603bbc49b2cee5fe8d8b89fab5f87dd5a3312035334405fb8713b"
+    "hash": "ab378ec0904798b93b882d8c8b2f6ee3b378dbf333963efc6e3d065cbdd96551"
   },
   "0725-litten": {
     "number": 725,
@@ -25296,7 +25296,7 @@
     ],
     "file": "0725-litten.png",
     "portrait": "litten",
-    "hash": "942a67639a07aa28f890795c102450c5eab1a50adae42128310c79c0a38534b6"
+    "hash": "1bcbde9bedb6bb2b029af37ffb3bce375d00df6c2fd245143e55060ad658abd3"
   },
   "0726-torracat": {
     "number": 726,
@@ -25340,7 +25340,7 @@
     ],
     "file": "0726-torracat.png",
     "portrait": "torracat",
-    "hash": "c367a2043f95ab977b9e316855496652570ac86289fa22373a063cc12540b2ee"
+    "hash": "b094de231f86d977337da6980f557cb7a360cebf9d553e550ecbf1983c75211a"
   },
   "0727-incineroar": {
     "number": 727,
@@ -25385,7 +25385,7 @@
     ],
     "file": "0727-incineroar.png",
     "portrait": "incineroar",
-    "hash": "44f8efa78572c9b1999373b04ac9da793ee7efe12d34502956b3807833fe443c"
+    "hash": "34c623dd962fa453c11d40e379ed1dbe71b2b360f0ed5a2569602685a9d104b5"
   },
   "0734-yungoos": {
     "number": 734,
@@ -25429,7 +25429,7 @@
     ],
     "file": "0734-yungoos.png",
     "portrait": "yungoos",
-    "hash": "4e48704d9ac0e43b738ee4c7d179c8ccc3cdcb3fc7ba72e6e695e70f20ad9114"
+    "hash": "a35dd2eb35c18b5f18275502e33e7894052c48e7c72aeef59d4a48d6dca4d1ef"
   },
   "0735-gumshoos": {
     "number": 735,
@@ -25469,7 +25469,7 @@
     ],
     "file": "0735-gumshoos.png",
     "portrait": "gumshoos",
-    "hash": "facf6113bf94dd083b25426ae78dfcee63b34fa3b7ebc45256b047c8757198ea"
+    "hash": "40a0446667a826153c6d6b768fb27947deb7006ea2eb4df0c6b74536799476fd"
   },
   "0736-grubbin": {
     "number": 736,
@@ -25512,7 +25512,7 @@
     ],
     "file": "0736-grubbin.png",
     "portrait": "grubbin",
-    "hash": "b860744df97de8e9c718886f71c4ffd82e8ed40e24df82f63b6068a196099bc1"
+    "hash": "0fe020a682a8c33915df5c9889479af16e645fc2f1d76b891ca7b641db317322"
   },
   "0737-charjabug": {
     "number": 737,
@@ -25557,7 +25557,7 @@
     ],
     "file": "0737-charjabug.png",
     "portrait": "charjabug",
-    "hash": "ef2b64807c21c978078d92cf5b967ef7c73bd95f4e10317f4c523d4f2ae26346"
+    "hash": "8ce91f909cf824d294e3bb4c3724098f902ee29f2a5c451ce9f5d6e1c2992dc7"
   },
   "0738-vikavolt": {
     "number": 738,
@@ -25603,7 +25603,7 @@
     ],
     "file": "0738-vikavolt.png",
     "portrait": "vikavolt",
-    "hash": "9731cce5368807195ef65324e651118aa3d8ae766f8430ece903a0e514a9f6fe"
+    "hash": "3f334d320d05e9a1c77b877771db8403b7f606a9169df9cc5406b51b97ea569e"
   },
   "0749-mudbray": {
     "number": 749,
@@ -25644,7 +25644,7 @@
     ],
     "file": "0749-mudbray.png",
     "portrait": "mudbray",
-    "hash": "ffe8d89ca0b71a258f8b1e5d715f89cf08fad0423d8fc217e8a0ed3932777645"
+    "hash": "f111b45387d9cf173ad7ec2eb610fad22c4cf9c98f70b167c787755eb66236be"
   },
   "0750-mudsdale": {
     "number": 750,
@@ -25687,7 +25687,7 @@
     ],
     "file": "0750-mudsdale.png",
     "portrait": "mudsdale",
-    "hash": "5fa5d57a2cbee77b629427b6fb4363aba14cfec4a799b6033d9b917a22ee82f7"
+    "hash": "41dca4a0d7399afdec956e5bc6116dbc0d1288bd991595fa4010ddb24bf85bf3"
   },
   "0757-salandit": {
     "number": 757,
@@ -25732,7 +25732,7 @@
     ],
     "file": "0757-salandit.png",
     "portrait": "salandit",
-    "hash": "011fba14e820788883b51ec455b550f26c9d679727e2e9d7524c0d976c857aba"
+    "hash": "c0c84f2bfcc3420fcf89164aebb462ca821acdd2e223b7012bf7122febe8a5a1"
   },
   "0758-salazzle": {
     "number": 758,
@@ -25779,7 +25779,7 @@
     ],
     "file": "0758-salazzle.png",
     "portrait": "salazzle",
-    "hash": "6a5612b6bf0cd57fe9637c36067fdd430e93932124897c50514d814eaf6b7969"
+    "hash": "e8ed0f59e738c37fb3f566a814d640f467e2d451499b0439103fe711b5957e4c"
   },
   "0778-mimikyu": {
     "number": 778,
@@ -25823,7 +25823,7 @@
     ],
     "file": "0778-mimikyu.png",
     "portrait": "mimikyu-disguised",
-    "hash": "423ea39bfbbb65633a404a72f46ec10541374e4fca11b4fcc406a5329ff5a48e"
+    "hash": "3981ba4f0075a04f08773735b5f34787e43e2c7521d42af751b6ede0ceeaba44"
   },
   "0780-drampa": {
     "number": 780,
@@ -25869,7 +25869,7 @@
     ],
     "file": "0780-drampa.png",
     "portrait": "drampa",
-    "hash": "4dbd2de2287c53ed84ec03fb98aa1043ac7473017de071a9a07d2106b91aa08d"
+    "hash": "62a7c642d20b1afc54f3fe5b2237c5fad1bd71cbdff8cc42d7353b223bad7481"
   },
   "0793-nihilego": {
     "number": 793,
@@ -25915,7 +25915,7 @@
     ],
     "file": "0793-nihilego.png",
     "portrait": "nihilego",
-    "hash": "8da7ad5a5979ef9e12c1f02151448ad05ed4a2d00eed48f2a0037a4ed0c3e9a1"
+    "hash": "b1eb4ea6e9e9d4feee52886e29b197fcd94ec1f8bf62d43069983631899d6377"
   },
   "0808-meltan": {
     "number": 808,
@@ -25958,7 +25958,7 @@
     ],
     "file": "0808-meltan.png",
     "portrait": "meltan",
-    "hash": "378be2d0f13f0f91df000c99b7fe0933be5b290d7d83d1a9b62f12f4ecc24d2e"
+    "hash": "0c82ffb0bd993ab76a6103dbaaa9e7ac2c2ef07d02e2764215938a90e6c9d2aa"
   },
   "0809-melmetal": {
     "number": 809,
@@ -26002,7 +26002,7 @@
     ],
     "file": "0809-melmetal.png",
     "portrait": "melmetal",
-    "hash": "32e70919f963ece7ebf4d52f12555fe97229b53d43a0a06c3c29c982088130bf"
+    "hash": "8357305ef5c9e144a6634988b36915cf1a4f6834911f71465196746ffae168da"
   },
   "0821-rookidee": {
     "number": 821,
@@ -26046,7 +26046,7 @@
     ],
     "file": "0821-rookidee.png",
     "portrait": "rookidee",
-    "hash": "dbda843f1c4f6b6773c11d424c1320a82febcb292c86c4eb57026144df73b89a"
+    "hash": "c1d25ac7b492460d979a44ee1db015a6e32f1c02d56f9356b7e9f565cff57228"
   },
   "0822-corvisquire": {
     "number": 822,
@@ -26090,7 +26090,7 @@
     ],
     "file": "0822-corvisquire.png",
     "portrait": "corvisquire",
-    "hash": "5edd5531068bf6a35596e4ce7db7fdf6ebcf98822ed1744fdf67666788299ece"
+    "hash": "9e8707e7dc0c749348fe019830e3821064037288d800921c5e6c38f6bf7e92ae"
   },
   "0823-corviknight": {
     "number": 823,
@@ -26135,7 +26135,7 @@
     ],
     "file": "0823-corviknight.png",
     "portrait": "corviknight",
-    "hash": "7eb31ae2ab820e6463dc5ac2af38929ec59e6d08581230ff4b78047937afe308"
+    "hash": "f142f17d38db48dc05bcaa47f17599ba95085e37d913533259a54582656816b9"
   },
   "0831-wooloo": {
     "number": 831,
@@ -26178,7 +26178,7 @@
     ],
     "file": "0831-wooloo.png",
     "portrait": "wooloo",
-    "hash": "a186ea342d1b9daf0dbfa73cbcbc810347cec12411895323bf07c117518f8e1b"
+    "hash": "31af6055410ee4e18bf3ab2b337d67b63862aa2885c2067419daefe6980f15dd"
   },
   "0832-dubwool": {
     "number": 832,
@@ -26222,7 +26222,7 @@
     ],
     "file": "0832-dubwool.png",
     "portrait": "dubwool",
-    "hash": "db36f663e6c658627f591746694a0f84c1bff72d2e6491ba008a001fddfbb11f"
+    "hash": "4d986e1f1cc8b4fc67368baed48524c65158d08ea46a4d064f7403e40e250a40"
   },
   "0835-yamper": {
     "number": 835,
@@ -26266,7 +26266,7 @@
     ],
     "file": "0835-yamper.png",
     "portrait": "yamper",
-    "hash": "b5c42c089626b009495ae9de8d5f32e99f6ce72a7341516afc71261ba0c709f5"
+    "hash": "f5043aa8550d9766564100eb4d6164958ff3ba2995f7d9dc29e355618ed38578"
   },
   "0836-boltund": {
     "number": 836,
@@ -26311,7 +26311,7 @@
     ],
     "file": "0836-boltund.png",
     "portrait": "boltund",
-    "hash": "59de929a32cd74b3e847e6cfdb2b7222f3dad6b95c2396a61d38fdde2c7f5d55"
+    "hash": "bb63d2571c7d61835ea2f51825f5ef72b9c8d6fb35296b33ab4d12ee84569a1a"
   },
   "0850-sizzlipede": {
     "number": 850,
@@ -26353,7 +26353,7 @@
     ],
     "file": "0850-sizzlipede.png",
     "portrait": "sizzlipede",
-    "hash": "2bc179027c033e2bda00d97350e35854a28969e0b28435b48e1cca1a8774f9a7"
+    "hash": "9f2aab8b171ec8816a46b5546d71fae5191d1facf5cdabf1918b02f08329f0d8"
   },
   "0851-centiskorch": {
     "number": 851,
@@ -26398,7 +26398,7 @@
     ],
     "file": "0851-centiskorch.png",
     "portrait": "centiskorch",
-    "hash": "3b18d8a06495ceaeb5f4fb70abee7a0bbc95d9a55cdcf8d5560c5a1fe7d807b6"
+    "hash": "a747d6e55b9b9ed3303f07b8c87120b41c3d252c8dd6efea816bf0c0a4acc6ec"
   },
   "0854-sinistea": {
     "number": 854,
@@ -26441,7 +26441,7 @@
     ],
     "file": "0854-sinistea.png",
     "portrait": "sinistea",
-    "hash": "917de69b680c490058538c08e6c5f83605b35b735d6c19d333f35a12236bc85c"
+    "hash": "129861a58c72854070f7b80df4d5ff6a091bb4d352c3082e92625aef491f538f"
   },
   "0855-polteageist": {
     "number": 855,
@@ -26485,7 +26485,7 @@
     ],
     "file": "0855-polteageist.png",
     "portrait": "polteageist",
-    "hash": "febf347e0415f45fd0b06ed572b7591600254dfc3fcecb61d42d1ad95a785665"
+    "hash": "4921cc195c75207bc021a6f369a057fe88dd84ecdebcdbe507c1436042cf5d84"
   },
   "0859-impidimp": {
     "number": 859,
@@ -26527,7 +26527,7 @@
     ],
     "file": "0859-impidimp.png",
     "portrait": "impidimp",
-    "hash": "fa7b08a94c69e624b57ac3afda8b02d60a27f6ed65255428c5963511c719ebcb"
+    "hash": "040a3a31b7d2f665e8f79a3e476bfc050ad22269ba19c4aa18f4cb963e08a87e"
   },
   "0860-morgrem": {
     "number": 860,
@@ -26569,7 +26569,7 @@
     ],
     "file": "0860-morgrem.png",
     "portrait": "morgrem",
-    "hash": "12a2e47860704636e3361f1d7b3662a2cddea29c6d3911ce590d80c7391c814d"
+    "hash": "575645efbb7a9dcff1c683acc9480beaa16ccf64b2b2c7d1958d3c837511c311"
   },
   "0861-grimmsnarl": {
     "number": 861,
@@ -26614,7 +26614,7 @@
     ],
     "file": "0861-grimmsnarl.png",
     "portrait": "grimmsnarl",
-    "hash": "cd4134c26d860accf344a34d229bd3c3e1f20528beb06df07daa641a2ed09aec"
+    "hash": "c06a3c2347c991b21ce7cf181fdd5e3b0b3cac5cb8513fd8d1d7fc5f216fdcd6"
   },
   "0863-perrserker": {
     "number": 863,
@@ -26657,7 +26657,7 @@
     ],
     "file": "0863-perrserker.png",
     "portrait": "perrserker",
-    "hash": "9236e19e45148542c27541c3424a4128582cc70ea80a106dbf0477ed1a5d406c"
+    "hash": "2fc3ef7c9f69e4ee7ec918139855d8a67e538197e87497aa294cc18e358b9426"
   },
   "0864-cursola": {
     "number": 864,
@@ -26702,7 +26702,7 @@
     ],
     "file": "0864-cursola.png",
     "portrait": "cursola",
-    "hash": "4306cdbb062e417bc21edaee3604a55544c73a42e045247853ad22bbdd8de37b"
+    "hash": "443e4cf49bb49faa62e4e40195377394125c31332a89097be5ced32d8f94b5e2"
   },
   "0865-sirfetch-d": {
     "number": 865,
@@ -26747,7 +26747,7 @@
     ],
     "file": "0865-sirfetch-d.png",
     "portrait": "sirfetchd",
-    "hash": "7595246bd96ee3bf073075477082d8280c9f28aa88353c0490819d794a0458c8"
+    "hash": "bcc01704877999ac1f7479ea2c05dd61577e3b53504e0a0c436254d30d2205e8"
   },
   "0866-mr-rime": {
     "number": 866,
@@ -26789,7 +26789,7 @@
     ],
     "file": "0866-mr-rime.png",
     "portrait": "mr-rime",
-    "hash": "e891c04afc257e2bc3b58af4e74246c88394f915f19ac0192415345469783dd9"
+    "hash": "4a59b0e6fbaedbdc8b7022237a65c600f7de9062f19ba8e8286e139938f64cbc"
   },
   "0866-mr-rime-r": {
     "number": 866,
@@ -26831,7 +26831,7 @@
     ],
     "file": "0866-mr-rime-r.png",
     "portrait": null,
-    "hash": "bb31395a1c9032112ef1c6b138eb36d1a539a0318ac62a9b80c258ad332585b1"
+    "hash": "fe43d676e20b86f379990816b7249bfe56662cd3a41eed8c91ccf2b2fcae91a2"
   },
   "0867-runerigus": {
     "number": 867,
@@ -26876,7 +26876,7 @@
     ],
     "file": "0867-runerigus.png",
     "portrait": "runerigus",
-    "hash": "1c3abbccb38c6b5cf8ba1b6553e4302c7e6ad82c3d88d3510914d6bb3a05815f"
+    "hash": "298fec05c400ec625924b39ff935d99e63c640046e664143ad8214bc5deba93e"
   },
   "0872-snom": {
     "number": 872,
@@ -26920,7 +26920,7 @@
     ],
     "file": "0872-snom.png",
     "portrait": "snom",
-    "hash": "c190650c26a25f7c13e08f3338302ed11df22ed4298f88499756f879c2589a36"
+    "hash": "1dc538df8b28b1b2a6c46e5743354d38dd78d4322a512bd34918dec39d92086e"
   },
   "0873-frosmoth": {
     "number": 873,
@@ -26965,7 +26965,7 @@
     ],
     "file": "0873-frosmoth.png",
     "portrait": "frosmoth",
-    "hash": "fb392393dcf7108b522ab806175bff85864bf5b3ef1375e9deaea2f411f2db5c"
+    "hash": "f66559340a1f38f51f1ed5dede2e1fd43e646eef9fb4b40fbe047e624cf64d37"
   },
   "0884-duraludon": {
     "number": 884,
@@ -27010,7 +27010,7 @@
     ],
     "file": "0884-duraludon.png",
     "portrait": "duraludon",
-    "hash": "1076691a8810c4c47a1be44520a703eac347b5aea0493673ba8dec51174a0482"
+    "hash": "d65945c5907ea3f0f39428e4271fb7c061005ce5021d00fc73c00edbff62d7a8"
   },
   "0885-dreepy": {
     "number": 885,
@@ -27054,7 +27054,7 @@
     ],
     "file": "0885-dreepy.png",
     "portrait": "dreepy",
-    "hash": "8a75d22048c488f40bbd3cc04873a6dfb59146837427244ed88932f536579292"
+    "hash": "fe6951d6bcd8626e2452672d8caa9ebf3c01c0dcc186e5ba091da82e1456d254"
   },
   "0886-drakloak": {
     "number": 886,
@@ -27098,7 +27098,7 @@
     ],
     "file": "0886-drakloak.png",
     "portrait": "drakloak",
-    "hash": "e132c6052982f4fda796e2d6fe05f021843fdcc750cc2fc17f41e83bbf1604d8"
+    "hash": "077e4ffadd7bf390ef22c237f2fab23ed2a40d84cef6d7f6450e9868a350cd63"
   },
   "0887-dragapult": {
     "number": 887,
@@ -27143,7 +27143,7 @@
     ],
     "file": "0887-dragapult.png",
     "portrait": "dragapult",
-    "hash": "3976c3b3560a24003e1fa8ff70721e45caf7191fae43261769d3a7b5c7668032"
+    "hash": "324542f257baa9eaf692a2c1e9632da8c8e249194b9c3196dcb350b6277f6957"
   },
   "0894-regieleki": {
     "number": 894,
@@ -27187,7 +27187,7 @@
     ],
     "file": "0894-regieleki.png",
     "portrait": "regieleki",
-    "hash": "1a356490061561830675dbd982a5a38dfc0f7b7f2f070a2c5fc05377d089704a"
+    "hash": "76aa9312658bfdf9e85d86b1eb186e7a72c1bb7ded94045e1f7812cc6e9b20b2"
   },
   "0895-regidrago": {
     "number": 895,
@@ -27231,7 +27231,7 @@
     ],
     "file": "0895-regidrago.png",
     "portrait": "regidrago",
-    "hash": "5e7a465808029e5854aa99599f467d39f0aa4d3f6021625f87dfc5762b3f85e6"
+    "hash": "712475bd4b3e4d6519c8674e288b101548357c0d1e1983d4df56ea045b404d79"
   },
   "0900-kleavor": {
     "number": 900,
@@ -27276,7 +27276,7 @@
     ],
     "file": "0900-kleavor.png",
     "portrait": "kleavor",
-    "hash": "dca4a0316f137e077e956721cce623473472cf11209512cdd78f2f1e19298c3c"
+    "hash": "500f7ea772d3025930a906a20a56a27f779197ddee0cf30e33f96549480bf2f2"
   },
   "0901-ursaluna": {
     "number": 901,
@@ -27320,7 +27320,7 @@
     ],
     "file": "0901-ursaluna.png",
     "portrait": "ursaluna",
-    "hash": "e392a9af8d95ec56718ad43c723fc4538af7fd11f2b2918c9af847bd680a7e1c"
+    "hash": "c50cf033ad107b96fe9107c828376fdbaedaf9122deff191de24403346519fb0"
   },
   "0903-sneasler": {
     "number": 903,
@@ -27365,7 +27365,7 @@
     ],
     "file": "0903-sneasler.png",
     "portrait": "sneasler",
-    "hash": "e7e21e486352a361dc366f2b610451e67eb7d2d3eee661234e4f5b7fb8e6b900"
+    "hash": "322c61ca4b8ddeaf1cebd06c80ec2171b14e6a67699d214617ff13208296e316"
   },
   "0917-tarountula": {
     "number": 917,
@@ -27407,7 +27407,7 @@
     ],
     "file": "0917-tarountula.png",
     "portrait": "tarountula",
-    "hash": "d03774638b7bcc58325b50c891a71ccbfe8a34d975fe2870b9fc654b8ddacccc"
+    "hash": "628b34b4090a8528e313a543fe93abb02a967f53bfaeae78dab96428753286b8"
   },
   "0918-spidops": {
     "number": 918,
@@ -27452,7 +27452,7 @@
     ],
     "file": "0918-spidops.png",
     "portrait": "spidops",
-    "hash": "3a5db142bb8f6b7e476c5315316e13d4f8308f6f81bf491965703956fb09b9c4"
+    "hash": "fbfe11695f70e254b5a9f9faa6350e9a3d02199c89264794330831259922aff5"
   },
   "0921-pawmi": {
     "number": 921,
@@ -27495,7 +27495,7 @@
     ],
     "file": "0921-pawmi.png",
     "portrait": "pawmi",
-    "hash": "cbfffafffd8a13c63ab14ade9e85960f9591e39ba8235057642185a8e2434b82"
+    "hash": "8b7379e2074a94abebdd72bea9d7372f35ded0cfd7d20d58353815f90d895512"
   },
   "0922-pawmo": {
     "number": 922,
@@ -27540,7 +27540,7 @@
     ],
     "file": "0922-pawmo.png",
     "portrait": "pawmo",
-    "hash": "42e9ab06d744450427421170434e4e3a8aaa56322a1ef3065dcc977283453d05"
+    "hash": "0d92c12dee34aed416a645b29199d56b10f7515e0f561a7e295770e4d735ba32"
   },
   "0923-pawmot": {
     "number": 923,
@@ -27586,7 +27586,7 @@
     ],
     "file": "0923-pawmot.png",
     "portrait": "pawmot",
-    "hash": "01e2bef3b5df1fa570b65d395ea75c3302b8a24cf66cd2eb7452d23d96593491"
+    "hash": "45c70f21da5402ea3fa747ecba22a4e61b2f646b4491b77823bda77dba1014c7"
   },
   "0940-wattrel": {
     "number": 940,
@@ -27632,7 +27632,7 @@
     ],
     "file": "0940-wattrel.png",
     "portrait": "wattrel",
-    "hash": "fc5c5dff2268df3031885d2fcd90cce1442706035e550f1d64fa768c4e62b31c"
+    "hash": "fcbed324c16901542a94282e4da331b1f2814d45221cc9a05c92121ccc5e3d75"
   },
   "0941-kilowattrel": {
     "number": 941,
@@ -27678,7 +27678,7 @@
     ],
     "file": "0941-kilowattrel.png",
     "portrait": "kilowattrel",
-    "hash": "17809b6bfdb6dd6456c8382da4a6a87e8eab14291f4710563d0f28588f28a8ff"
+    "hash": "f4fb5e0154c0b9728d92e39d0be93b8767dad582258356448d2db10109689e31"
   },
   "0942-maschiff": {
     "number": 942,
@@ -27722,7 +27722,7 @@
     ],
     "file": "0942-maschiff.png",
     "portrait": "maschiff",
-    "hash": "4e63a25726c01139b81db0cc1e7ad031e416931fa925472522ec95562f0b3316"
+    "hash": "58b7ab437aef3996fa3520b89db80e9e45e415d1ad33c6f5600eef0b1b1e4bc8"
   },
   "0943-mabosstiff": {
     "number": 943,
@@ -27767,7 +27767,7 @@
     ],
     "file": "0943-mabosstiff.png",
     "portrait": "mabosstiff",
-    "hash": "cff55ea73fd16bf2e3efbca527cd36b7f0f21fdfdfb838855f72706c313b20ce"
+    "hash": "e1da3c7d1f101df7f47fa32da627d324b3a30580e718a3e14a04af5f928b6cf2"
   },
   "0957-tinkatink": {
     "number": 957,
@@ -27807,7 +27807,7 @@
     ],
     "file": "0957-tinkatink.png",
     "portrait": "tinkatink",
-    "hash": "f5169ca9047b3ddb952ddae3c09f96bdbb467497561c1318dc0fe65bd7404424"
+    "hash": "02129baf1ee4232103ee8c5e32622d6bc91961df3fb84618305092b9db1c29b7"
   },
   "0958-tinkatuff": {
     "number": 958,
@@ -27849,7 +27849,7 @@
     ],
     "file": "0958-tinkatuff.png",
     "portrait": "tinkatuff",
-    "hash": "381499241556878a7867b53d22c322a71b761fef11ac12785eb9199da63d6086"
+    "hash": "46540ebd221c65fdbcfbc546aee7e2d0bcca24ee03c07478f2fdf94a31f55508"
   },
   "0959-tinkaton": {
     "number": 959,
@@ -27892,7 +27892,7 @@
     ],
     "file": "0959-tinkaton.png",
     "portrait": "tinkaton",
-    "hash": "e20f1a5241dfe7ba706532754f2ba6dc14939421e1c847dd1586fdc901c4817d"
+    "hash": "f45d0e94060f6b6378c00449d413c37f8d987dcef77b3e7c3ba28aa33fa49082"
   },
   "0974-cetoddle": {
     "number": 974,
@@ -27935,7 +27935,7 @@
     ],
     "file": "0974-cetoddle.png",
     "portrait": "cetoddle",
-    "hash": "78f10fed593c912b81755d8cc2c1e1374dfd38946015df6e7ef1e4efca1b304b"
+    "hash": "d2b6046a2f903f3269fa44a4cd7ff0525768012a800cc845c4a0dd95a22be71d"
   },
   "0975-cetitan": {
     "number": 975,
@@ -27980,7 +27980,7 @@
     ],
     "file": "0975-cetitan.png",
     "portrait": "cetitan",
-    "hash": "45215ef2c59449f01fae21e700856747c2f04d3b002f3a81dfa26465a257cab6"
+    "hash": "19d5086e438b48dfb26c74a904300ddc132111c0ce007176f262ab7eef731d91"
   },
   "0979-annihilape": {
     "number": 979,
@@ -28025,7 +28025,7 @@
     ],
     "file": "0979-annihilape.png",
     "portrait": "annihilape",
-    "hash": "7463796dd6356b5ee1433cf3f1a6f08bce8060c852ef3155b2cac25fcd324066"
+    "hash": "fc9ed2cfa0b01fe0796b138431a9b9f454a6f6b6716971587ffc69f954cd44d5"
   },
   "0983-kingambit": {
     "number": 983,
@@ -28070,7 +28070,7 @@
     ],
     "file": "0983-kingambit.png",
     "portrait": "kingambit",
-    "hash": "588f3ab14169193791c7e9525a2d2c3d70ff8bd6836fa73fbc85b070b77425f9"
+    "hash": "8f6b2bbcea15236bd502b8a329bdb1f19f8451feb35e07fa39ad50e69b701938"
   },
   "0985-gigglybuff": {
     "number": 985,
@@ -28114,7 +28114,7 @@
     ],
     "file": "0985-gigglybuff.png",
     "portrait": "scream-tail",
-    "hash": "16f8cec2f1bc718a6419cb8ba6d02805e67952f9ebdf08a13e0f897152096a37"
+    "hash": "359e7d9085ddc4b1c2fbae066942b1eb5e827333b4b831e81a4fc1c22a103e9e"
   },
   "0987-misagikus": {
     "number": 987,
@@ -28160,7 +28160,7 @@
     ],
     "file": "0987-misagikus.png",
     "portrait": "flutter-mane",
-    "hash": "55e253d3696b2cf5bb823095624a1e9099a3404c3b000a224d232a275c771687"
+    "hash": "5c46a270ec3f4f527df6263862ffc45478307da59740b20dc7892af06c0bb4b3"
   },
   "0989-magnefera": {
     "number": 989,
@@ -28202,7 +28202,7 @@
     ],
     "file": "0989-magnefera.png",
     "portrait": "sandy-shocks",
-    "hash": "8690cc7b96b14afce5045a55321fbe5267160d7abb156b324a0006f27fe16d04"
+    "hash": "4df96ad5f66cdde517d3629e82f52227cfb18936014189a62d14cfe468e48d69"
   },
   "0996-frigibax": {
     "number": 996,
@@ -28242,7 +28242,7 @@
     ],
     "file": "0996-frigibax.png",
     "portrait": "frigibax",
-    "hash": "49843aca73070b8063750032998dc24ceadb106fa82ec6dd994c481d995fd239"
+    "hash": "7c890b0695788ef06413ea256d929acd070d2ca5562e6a61d8fdda73d5c21f3c"
   },
   "0997-arctibax": {
     "number": 997,
@@ -28286,7 +28286,7 @@
     ],
     "file": "0997-arctibax.png",
     "portrait": "arctibax",
-    "hash": "d2c917c3235a5ef16a1185a2993da0665a0694d1a2bb81da0a808511efe46701"
+    "hash": "0105ac498182d52923b331c94cb33cec956ae5ddc1ced8e60c7d1e6a697900a9"
   },
   "0998-baxcalibur": {
     "number": 998,
@@ -28332,7 +28332,7 @@
     ],
     "file": "0998-baxcalibur.png",
     "portrait": "baxcalibur",
-    "hash": "7f6bd69072408285acebc120f2e52a95623e3fc14dd950d277e41510349c1e2f"
+    "hash": "fd643e346ad0d035e595a18d66cf336d23a3fb0d2b513926571eb73bec6707db"
   },
   "0999-gimmighoul-roaming": {
     "number": 999,
@@ -28375,7 +28375,7 @@
     ],
     "file": "0999-gimmighoul-roaming.png",
     "portrait": null,
-    "hash": "27075b684108ef3bfacfe59ab174f07229c894558dab153f7918942d727f5680"
+    "hash": "bec91e9bd90a2d400becd39eb9436f13228e97f210e87b660621fad75b127c3e"
   },
   "0999-gimmighoul-chest": {
     "number": 999,
@@ -28418,7 +28418,7 @@
     ],
     "file": "0999-gimmighoul-chest.png",
     "portrait": null,
-    "hash": "d7cdbcb114b09ed9625fa1f4512f85ed3d8f1f30c98df610c64945c81cd10fa9"
+    "hash": "b27143383bbb8314b4c2b22fc6e6839c854c309ebcaf6ce32419f846d2bb6d98"
   },
   "1000-gholdengo": {
     "number": 1000,
@@ -28465,7 +28465,7 @@
     ],
     "file": "1000-gholdengo.png",
     "portrait": "gholdengo",
-    "hash": "4bc444bc83838375c24592e1e636a79ca676ff41eada22acf229f4c7e9a94269"
+    "hash": "cbde7dd27f56cd7c557d1e1c08166d872f05b20a3efd78a4b8fbb6bb37fab4b8"
   },
   "1006-iron-valiant": {
     "number": 1006,
@@ -28510,7 +28510,7 @@
     ],
     "file": "1006-iron-valiant.png",
     "portrait": "iron-valiant",
-    "hash": "1c6c6868e9e36ef6523c59aebad3226de73a6ad288efa86a87e4d5d8deda9296"
+    "hash": "1c942b445097897b90116421f281a10acba82eb6b04784fef01b611853232e7b"
   },
   "1018-archaludon": {
     "number": 1018,
@@ -28555,6 +28555,6 @@
     ],
     "file": "1018-archaludon.png",
     "portrait": "archaludon",
-    "hash": "0775f3092f1d79c8fbf0a9a9f1be658bb80df1bb52279aa1fbf9e3f17e032d07"
+    "hash": "fa24e28e4e49d4f1b9fe198d13d2dd757e4d9d2ee3d3c9657dc30dbab7fd051f"
   }
 }

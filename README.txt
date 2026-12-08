@@ -42,9 +42,36 @@ To update the map, replace map-layout.json before starting a room.
 
 The LAN game reads the compiled Pokémon and trainer catalogs from
 assets/chips/chips.json and assets/trainers/trainers.json at startup.
+The Team tab reads assets/moves/moves.json for move reference data.
+Chip and trainer compilation refresh it. To regenerate it on its own:
+
+    py download_pokemon_art.py --compile "Pokemon & Move Database.xlsx" --moves-only
+
+The Team tab displays the expected attack roll and roll range against
+a neutral target, including the Pokémon's level and any current Burn.
+
 The map's existing team values 0 and 1 select Bugcatcher and Falkner.
 A custom map can also use a team string in the form
 sheet / category / trainer, using the fields from the trainer catalog.
+
+Each trainer is assigned one rival when choosing a starter. A Rival
+encounter node uses its tier color to choose that rival's compiled lineup.
+Connect it to a town or camp with an unrestricted two-way road to put
+the challenge in the town menu. You can also set an assigned rival tier
+directly in the map editor's Towns tab.
+
+Regenerate trainer cards from the workbooks with:
+
+    py download_pokemon_art.py --compile "Pokemon & Move Database.xlsx" --trainers "Special Trainer.xlsx"
+
+Use menu option 6 for Gym Leaders or option 7 for Rivals. From the command
+line, add --trainer-sheet "Gym Leaders" or --trainer-sheet "Rivals".
+Both options update that worksheet and retain the other cards in the catalog.
+
+The compiler groups the PNGs and catalog by Normal, VIP, Gym, Rival, and Evil Team.
+Gym cards use the roster's Gym # for their rank. Rival cards use the
+roster's color tier and the order in Team Progression. Evil Team cards
+use the evil-team status and folder. Elite Four and Champion cards use VIP status.
 
 Each browser controls its own trainer and rolls locally. Other players'
 map positions and battle indicators sync. Trainers take independent

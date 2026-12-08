@@ -63,6 +63,11 @@ aside [role="tabpanel"]{padding:10px}
 <label>Town or camp<select id="town-node"></select></label>
 <form id="town-form" hidden>
 <label>Town name<input id="town-name" maxlength="80"></label>
+<label>Gym encounter<input id="town-gym" list="town-gym-teams" placeholder="Choose a compiled gym team"></label>
+<datalist id="town-gym-teams"><option value="Gym Leaders / Gym Leaders / Brock"></option><option value="Gym Leaders / Gym Leaders / Bugsy"></option><option value="Gym Leaders / Gym Leaders / Candice"></option><option value="Gym Leaders / Gym Leaders / Cheren"></option><option value="Gym Leaders / Gym Leaders / Erika"></option><option value="Gym Leaders / Gym Leaders / Falkner"></option><option value="Gym Leaders / Gym Leaders / Flannery"></option><option value="Gym Leaders / Gym Leaders / Lt. Surge"></option><option value="Gym Leaders / Gym Leaders / Misty"></option><option value="Gym Leaders / Gym Leaders / Morty"></option><option value="Gym Leaders / Gym Leaders / Roxie"></option><option value="Gym Leaders / Gym Leaders / Whitney"></option></datalist>
+<label>Assigned rival tier<select id="town-rival-color"></select></label>
+<label>Fixed rival team <input id="town-rival" list="town-rival-teams" placeholder="Optional fixed opponent"></label>
+<datalist id="town-rival-teams"><option value="Rivals / Blue / Barry"></option><option value="Rivals / Blue / Leaf"></option><option value="Rivals / Blue / Silver"></option><option value="Rivals / Green / Barry"></option><option value="Rivals / Green / Leaf"></option><option value="Rivals / Green / Silver"></option><option value="Rivals / Pink / Barry"></option><option value="Rivals / Pink / Leaf"></option><option value="Rivals / Pink / Marnie"></option><option value="Rivals / Pink / Silver"></option><option value="Rivals / Pink / Wally"></option><option value="Rivals / Purple / Barry"></option><option value="Rivals / Purple / Leaf"></option><option value="Rivals / Purple / Silver"></option><option value="Rivals / Red / Barry"></option><option value="Rivals / Red / Leaf"></option><option value="Rivals / Red / Silver"></option><option value="Rivals / Yellow / Barry"></option><option value="Rivals / Yellow / Leaf"></option><option value="Rivals / Yellow / Silver"></option></datalist>
 <fieldset><legend>Facilities</legend>
 <label><input type="checkbox" name="facility" value="heal"> Heal party</label>
 <label><input type="checkbox" name="facility" value="box"> Pok?mon Box</label>
@@ -85,11 +90,13 @@ const mapURL='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQIBAQI
 const [width,height]=baseLayout.size;
 const $=id=>document.getElementById(id);
 const viewport=$('viewport'),stage=$('stage'),canvas=$('canvas'),ctx=canvas.getContext('2d');
-const kinds={portal:'#c2aaff',camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d',trainer:'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86'};
+const kinds={portal:'#c2aaff',camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d',trainer:'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
 const poolColors={"Pink": "#ea829b", "Green": "#73b78a", "Blue": "#6486ed", "Yellow": "#ebc558", "Red": "#e55d65", "Mega": "#b799ed", "Legendary": "#e1bd6b"};
 const poolRoster={"Pink": ["Bulbasaur", "Charmander", "Squirtle", "Caterpie", "Weedle", "Pidgey"], "Green": [], "Blue": ["Pidgeotto"], "Yellow": [], "Red": [], "Mega": [], "Legendary": []};
 const required={camp:'camp',gym:'gym',pewter:'town',route3:'wild',moon:'goal'};
-const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw',trainer:'Trainer encounter',town:'Pokémon Center',gym:'Gym battle',goal:'Destination'};
+const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw',trainer:'Trainer encounter',town:'Pokémon Center',gym:'Gym battle',goal:'Destination',rival:'Rival encounter'};
+const rivalColors=['Pink','Green','Blue','Yellow','Red','Purple'];
+poolColors.Purple='#a477cd';
 const tips={select:'Drag nodes and bend handles to move them. Click a road to select it.',node:'Click the map to add a node. Set its encounter in the inspector.',road:'Click two nodes to connect them. Start from a portal to link to another layer.', 'select-road':'Click a road to edit its direction, badge requirement, or bends.',bend:'Click a road segment to insert a bend, then drag the handle into place.',pan:'Drag to pan. Ctrl + wheel zooms around the pointer.'};
 const storageKey='pokemon-masters-map-editor-v1';
 const clone=value=>structuredClone(value);
@@ -137,6 +144,8 @@ function validate(value){
   if(node.layer!==undefined&&(typeof node.layer!=='string'||!node.layer.trim()))throw Error('Invalid map layer on '+id+'.');
   if(node.kind==='portal'&&node.target!==undefined&&(!Object.hasOwn(value.locations,node.target)||node.target===id))throw Error('Invalid portal destination on '+id+'.');
   if(node.facilities!==undefined&&(!['camp','town'].includes(node.kind)||!Array.isArray(node.facilities)||node.facilities.some(facility=>!['heal','box','shop'].includes(facility))))throw Error('Invalid town facilities on '+id+'.');
+  if((node.rivalColor!==undefined&&(!['camp','town'].includes(node.kind)||!rivalColors.includes(node.rivalColor)))||
+   (node.kind==='rival'&&!rivalColors.includes(node.poolColor)))throw Error('Choose a rival tier on '+id+'.');
   if(node.poolColor!==undefined&&!Object.hasOwn(poolColors,node.poolColor))throw Error('Unknown color pool on '+id+'.');
   if(node.kind==='wild'&&node.poolColor===undefined&&(!Array.isArray(node.pool)||!node.pool.length||node.pool.some(name=>!catalog.pokemon.includes(name))))throw Error('Choose a color pool or enter valid wild Pokémon on '+id+'.');
   if(['gym','trainer'].includes(node.kind)&&(!Number.isInteger(node.team)||!catalog.teams[node.team]))throw Error('Check the trainer lineup on '+id+'.');
@@ -244,6 +253,9 @@ function refresh(){
  $('town-form').hidden=!town;
  if(town){
   $('town-name').value=town.name??'';
+  $('town-gym').value=town.gymTeam===1?'Gym Leaders / Gym Leaders / Falkner':town.gymTeam??'';
+  $('town-rival').value=town.rivalTeam??'';
+  $('town-rival-color').value=town.rivalColor??'';
   const facilities=town.facilities??(town.kind==='town'?['heal','box','shop']:['heal','box']);
   for(const field of $('town-form').querySelectorAll('[name="facility"]'))field.checked=facilities.includes(field.value);
  }
@@ -280,12 +292,16 @@ function refresh(){
 function encounterFields(){
  $('portal-field').hidden=$('kind').value!=='portal';
  const kind=$('kind').value;
- const wild=kind==='wild'||kind==='alpha',color=$('pool-color').value;
- $('color-label').textContent=wild?'Pokémon pool color':kind==='event'?'Event color':['trainer','gym'].includes(kind)?'Trainer color':'Node color';
- $('pool-color').options[0].textContent=wild?'Custom Pokémon list':'Default color';
+ const wild=kind==='wild'||kind==='alpha',rival=kind==='rival';
+ const field=$('pool-color');
+ const colors=rival?rivalColors:Object.keys(poolColors);
+ const selected=field.value;
+ optionList(field,colors.map(color=>[color,color]),rival&&!rivalColors.includes(selected)?'Pink':selected,rival?undefined:wild?'Custom Pokémon list':'Default color');
+ const color=field.value;
+ $('color-label').textContent=rival?'Rival tier':wild?'Pokémon pool color':kind==='event'?'Event color':['trainer','gym'].includes(kind)?'Trainer color':'Node color';
  $('pool-field').hidden=!wild||Boolean(color);
  $('pool-summary').textContent=wild&&color
-  ?poolRoster[color].join(', ')||'This pool has no playable Pokémon yet.'
+  ?poolRoster[color]?.join(', ')||'This pool has no playable Pokémon yet.'
   :'';
 
  $('team-field').hidden=!['gym','trainer'].includes($('kind').value);
@@ -615,6 +631,14 @@ $('town-form').onchange=()=>{
   if(name)town.name=name;
   else delete town.name;
   town.facilities=[...$('town-form').querySelectorAll('[name="facility"]:checked')].map(field=>field.value);
+  const color=$('town-rival-color').value;
+  if(color)town.rivalColor=color;
+  else delete town.rivalColor;
+  for(const kind of ['gym','rival']){
+   const team=$('town-'+kind).value.trim();
+   if(team)town[kind+'Team']=team;
+   else delete town[kind+'Team'];
+  }
  });
 };
 $('zoom-in').onclick=()=>zoom(scale*1.25);
@@ -742,7 +766,12 @@ function saveNode(event){
  }
  encounterFields();
  const node={...current,kind,label:$('label').value.trim()||defaultLabel,point:[$('x').valueAsNumber,$('y').valueAsNumber]};
- if(!['town','camp'].includes(kind))delete node.facilities;
+ if(!['town','camp'].includes(kind)){
+  delete node.facilities;
+  delete node.gymTeam;
+  delete node.rivalTeam;
+  delete node.rivalColor;
+ }
  delete node.alpha;
  if(type==='alpha')node.alpha=true;
  delete node.target;
@@ -865,6 +894,7 @@ $('game-file').onchange=async event=>{
 };
 optionList($('kind'),[...Object.keys(kinds).map(kind=>[kind,kind]),['alpha','Alpha spot']]);
 optionList($('pool-color'),Object.keys(poolColors).map(color=>[color,color]),'','Default / custom wild list');
+optionList($('town-rival-color'),rivalColors.map(color=>[color,color]),'','No assigned rival encounter');
 optionList($('team'),catalog.teams.map((team,index)=>[index,team.join(' / ')]));
 try{
  const saved=localStorage.getItem(storageKey);

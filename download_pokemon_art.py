@@ -570,6 +570,29 @@ def read_icon_overrides(folder):
     return icons
 
 
+TRAINER_STATUS = {
+    "Generic Trainers": "normal",
+    "Evil Team": "evil-team",
+    "VIP Trainers": "vip",
+    "Elite 4": "vip",
+    "Champion": "vip",
+    "Gym Leaders": "gym",
+    "Rivals": "rival",
+}
+TRAINER_STATUS_ORDER = ("normal", "vip", "gym", "rival", "evil-team")
+
+
+def trainer_output_path(card, stem):
+    status = card["status"]
+    directory = Path(status)
+    if status == "gym":
+        rank = card.get("gym_rank")
+        directory /= f"rank-{rank:02d}" if rank is not None else "unranked"
+    elif status == "rival":
+        directory /= slugify(card["rival_tier"])
+    return directory / (stem + ".png")
+
+
 def make_trainer_card(card, illustration, trainer_art, portrait, icons):
     from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -604,7 +627,7 @@ def make_trainer_card(card, illustration, trainer_art, portrait, icons):
             art = ImageOps.fit(art, (width, height)) if cover else ImageOps.contain(art, (width, height))
             image.paste(art, (x + (width-art.width)//2, y + (height-art.height)//2), art)
         return True
-
+    
     def symbol(key, x, y, size, fallback=""):
         payload = icons.get(key)
         if payload is None and key in CHIP_ICONS:
@@ -619,7 +642,13 @@ def make_trainer_card(card, illustration, trainer_art, portrait, icons):
     draw.rounded_rectangle((53, 105, 557, 814), radius=30, fill="white", outline="#17201d", width=4)
     draw.rounded_rectangle((30, 30, 582, 161), radius=28, fill="white", outline="#17201d", width=4)
     draw.rounded_rectangle((43, 42, 569, 149), radius=17, fill=main, outline="#17201d", width=3)
-    label(306, 97, f'{card["trainer"]} / {card["pokemon"]}', 45, 505, "#f7ff53", 3)
+    label(306, 86, f'{card["trainer"]} / {card["pokemon"]}', 43, 505, "#f7ff53", 3)
+    status = card["status"].upper()
+    if card.get("gym_rank") is not None:
+        status += f' · RANK {card["gym_rank"]}'
+    elif card.get("rival_tier"):
+        status += f' · {card["rival_tier"].upper()}'
+    label(306, 128, status, 19, 505, "white", 2)
 
     draw.rounded_rectangle((69, 173, 543, 493), radius=22, fill=light, outline="#17201d", width=3)
     if illustration:
@@ -684,6 +713,7 @@ def compile_trainers(args):
     def value(cell):
         return cell.strip() if isinstance(cell, str) and cell.strip() not in ("", "-") else None
 
+    selected_sheet = args.trainer_sheet
     references = {
         (slugify(trainer), slugify(pokemon), slot): (tier, trainer, pokemon, level, slot, types, moves, file)
         for tier, trainer, pokemon, level, slot, types, moves, file in TRAINER_REFERENCE_CARDS
@@ -701,13 +731,22 @@ def compile_trainers(args):
     pokemon_book.close()
 
     roster = load_workbook(args.trainers, read_only=True, data_only=True)
+    if selected_sheet and selected_sheet not in roster:
+        roster.close()
+        raise ValueError(f"Trainer worksheet not found: {selected_sheet}")
     cards = []
     progression = {}
+    rival_tiers = {}
     if "Team Progression" in roster:
         for row in roster["Team Progression"].iter_rows(min_row=2, values_only=True):
             if value(row[1]) and value(row[2]):
                 progression[value(row[1]), value(row[2])] = sum(isinstance(level, (int,float)) for level in row[3:9])
+                if value(row[2]) == "Rival":
+                    tier = value(row[1])
+                    rival_tiers.setdefault(tier, len(rival_tiers) + 1)
     for sheet in roster:
+        if selected_sheet and sheet.title != selected_sheet:
+            continue
         headers = next(sheet.values, ())
         columns = {cell.strip(): i for i, cell in enumerate(headers) if isinstance(cell, str)}
         if not {"Trainer Name", "PKMN Name", "LVL", "Slot"} <= columns.keys():
@@ -720,20 +759,28 @@ def compile_trainers(args):
             if not trainer or not pokemon or not isinstance(level,(int,float)) or not isinstance(slot,(int,float)) or not 1 <= slot <= 6:
                 continue
             category = value(col("Category")) or ("Orange" if sheet.title in {"Elite 4","Champion"} else sheet.title)
-            cards.append(dict(trainer=trainer, pokemon=pokemon, level=level, slot=int(slot),
+            status = TRAINER_STATUS.get(sheet.title, "normal")
+            gym_number = col("Gym #")
+            card = dict(trainer=trainer, pokemon=pokemon, level=level, slot=int(slot), status=status,
                               category=category, types=[v for name in ("Type 1","Type 2") if (v := value(col(name)))],
                               move_names=[v for i in range(1,4) if (v := value(col(f"Move {i}")))],
                               attachment=value(col("Attachment")), battle_items=value(col("Battle Items")),
-                              sheet=sheet.title, source=f"{sheet.title}!{line_number}"))
+                              sheet=sheet.title, source=f"{sheet.title}!{line_number}")
+            if status == "gym":
+                card["gym_rank"] = int(gym_number) if isinstance(gym_number, (int, float)) and gym_number > 0 else None
+            elif status == "rival":
+                card["rival_tier"] = category
+                card["rival_tier_rank"] = rival_tiers.get(category)
+            cards.append(card)
     roster.close()
 
     existing = {(slugify(card["trainer"]),slugify(card["pokemon"]),card["slot"]) for card in cards}
-    if not args.no_reference_rows:
+    if not args.no_reference_rows and selected_sheet in (None, "Generic Trainers"):
         for key, (tier, trainer, pokemon, level, slot, types, move_names, file) in references.items():
             if key not in existing:
                 cards.append(dict(trainer=trainer,pokemon=pokemon,level=level,slot=slot,category=tier,
                                   types=list(types),move_names=list(move_names), attachment=None,battle_items=None,
-                                  sheet="Generic Trainers",source=file))
+                                  sheet="Generic Trainers",source=file,status="normal"))
     sizes = defaultdict(int)
     for card in cards:
         key = card["sheet"], card["category"], card["trainer"]
@@ -754,20 +801,21 @@ def compile_trainers(args):
 
     icons = read_icon_overrides(args.icons)
     chosen = {slugify(form) for form in args.forms}
-    if chosen:
-        cards = [card for card in cards if chosen.intersection({slugify(card["trainer"]),slugify(card["pokemon"])})]
-    if not cards:
-        raise ValueError("No matching trainer rows")
     args.trainer_cards.mkdir(parents=True,exist_ok=True)
     index_path = args.trainer_cards / "trainers.json"
-    manifest = json.loads(index_path.read_text(encoding="utf-8")) if chosen and index_path.is_file() else {}
+    manifest = json.loads(index_path.read_text(encoding="utf-8")) if (chosen or selected_sheet) and index_path.is_file() else {}
+    if selected_sheet and not chosen:
+        manifest = {key: card for key, card in manifest.items() if card["sheet"] != selected_sheet}
     used_ids = Counter()
+    written = 0
     for card in cards:
         trainer, pokemon = slugify(card["trainer"]),slugify(card["pokemon"])
         stem = f'{slugify(card["sheet"])}-{slugify(card["category"])}-{trainer}-{card["slot"]}-{pokemon}'
         used_ids[stem] += 1
         if used_ids[stem] > 1:
             stem += f"-{used_ids[stem]}"
+        if chosen and not chosen.intersection({trainer, pokemon}):
+            continue
         def asset(path):
             return path.read_bytes() if path.is_file() else None
         illustration = asset(args.trainer_art / (stem + ".png"))
@@ -780,19 +828,63 @@ def compile_trainers(args):
                     out=io.BytesIO()
                     panel.save(out,"PNG")
                     illustration=out.getvalue()
-        filename = stem+".png"
-        write_atomic(args.trainer_cards / filename, make_trainer_card(
+        filename = trainer_output_path(card, stem)
+        output_path = args.trainer_cards / filename
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(output_path, make_trainer_card(
             card, illustration, asset(args.trainer_art / (trainer+".png")),
             asset(args.out / (pokemon+".png")), icons))
-        manifest[stem] = {**card, "file":filename}
-    write_json(index_path,manifest)
-    print(f"{len(cards)} trainer cards in {args.trainer_cards}")
+        manifest[stem] = {**card, "file":filename.as_posix()}
+        written += 1
+    if not written:
+        raise ValueError("No matching trainer rows")
+    def sort_key(card):
+        status = card.get("status", TRAINER_STATUS.get(card["sheet"], "normal"))
+        return (TRAINER_STATUS_ORDER.index(status),
+                card.get("gym_rank") or card.get("rival_tier_rank") or 0)
+
+    write_json(index_path, dict(sorted(manifest.items(), key=lambda entry: sort_key(entry[1]))))
+    print(f"{written} trainer cards in {args.trainer_cards}")
+    return False
+
+
+def compile_move_table(args):
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(args.workbook, read_only=True, data_only=True)
+    try:
+        catalog = {}
+        for name, kind, power, dice, *effects in (
+            row[:7] for row in workbook["Move List"].iter_rows(min_row=2, values_only=True)
+        ):
+            if not isinstance(name, str) or not name.strip():
+                continue
+            entry = {
+                "name": name.strip(), "type": kind, "power": power, "dice": dice,
+                "effects": [effect.strip() for effect in effects if isinstance(effect, str) and effect.strip() not in ("", "-")],
+            }
+            if isinstance(power, (int, float)) and isinstance(dice, str) and re.fullmatch(r"[1-9]\d*D[1-9]\d*(?:;\s*[1-9]\d*D[1-9]\d*)*", dice):
+                groups = [tuple(map(int, group.strip().split("D"))) for group in dice.split(";")]
+                minimum = power + sum(count for count, _ in groups)
+                maximum = power + sum(count * sides for count, sides in groups)
+                entry.update(minimum=minimum, maximum=maximum, expected=(minimum + maximum) / 2)
+            key = name.strip().lower().replace(" ", "")
+            if key not in catalog or ("minimum" in entry and "minimum" not in catalog[key]):
+                catalog[key] = entry
+    finally:
+        workbook.close()
+    args.moves_output.parent.mkdir(parents=True, exist_ok=True)
+    write_json(args.moves_output, catalog)
+    print(f"{len(catalog)} moves in {args.moves_output}")
     return False
 
 
 def run_job(job, args):
     try:
-        return job(args)
+        failed = job(args)
+        if not failed and job in (compile_chips, compile_trainers):
+            return compile_move_table(args)
+        return failed
     except (OSError, ValueError, KeyError, ImportError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return True
@@ -1165,6 +1257,8 @@ def import_trainer_art(args):
 def compiler_menu(args):
     pokemon_workbook = args.workbook or Path("Pokemon & Move Database.xlsx")
     trainer_workbook = args.trainers or Path("Special Trainer.xlsx")
+    trainer_sheets = {"6": "Gym Leaders", "7": "Rivals"}
+    trainer_choices = {"2", "3", *trainer_sheets}
     def workbook_path(label, default):
         entered = input(f"{label} [{default}]: ").strip()
         return Path(entered.strip(chr(34))) if entered else default
@@ -1177,12 +1271,14 @@ def compiler_menu(args):
             print("  3  Compile both")
             print("  4  Download Pokémon portraits")
             print("  5  Find and import trainer portraits")
+            print("  6  Compile Gym Leaders")
+            print("  7  Compile Rivals")
             print("  0  Exit")
             choice = input("Choose an option: ").strip()
             if choice == "0":
                 return False
-            if choice not in {"1", "2", "3", "4", "5"}:
-                print("Choose an option from 0 to 5.")
+            if choice not in {"1", "4", "5", *trainer_choices}:
+                print("Choose an option from 0 to 7.")
                 continue
             if choice == "5":
                 trainer_workbook = workbook_path("Trainer roster workbook", trainer_workbook)
@@ -1197,7 +1293,7 @@ def compiler_menu(args):
                 continue
 
             pokemon_workbook = workbook_path("Pokémon and move workbook", pokemon_workbook)
-            if choice in {"2", "3"}:
+            if choice in trainer_choices:
                 trainer_workbook = workbook_path("Trainer roster workbook", trainer_workbook)
             if choice in {"1", "3"}:
                 selection = input("Pokémon filters, comma-separated, or Enter for all: ").strip()
@@ -1206,11 +1302,12 @@ def compiler_menu(args):
                     "forms": [part.strip() for part in selection.split(",") if part.strip()],
                 }
                 run_job(compile_chips, argparse.Namespace(**options))
-            if choice in {"2", "3"}:
+            if choice in trainer_choices:
                 selection = input("Trainer or Pokémon filters, comma-separated, or Enter for all: ").strip()
                 options = vars(args) | {
                     "workbook": pokemon_workbook,
                     "trainers": trainer_workbook,
+                    "trainer_sheet": trainer_sheets.get(choice),
                     "forms": [part.strip() for part in selection.split(",") if part.strip()],
                 }
                 run_job(compile_trainers, argparse.Namespace(**options))
@@ -1228,16 +1325,25 @@ def main():
     parser.add_argument("--refresh-catalog", action="store_true", help="Refresh the cached PokéAPI CSVs.")
     parser.add_argument("--delay", type=float, default=0.5, help="Minimum seconds between requests (default 0.5).")
     parser.add_argument("--compile", dest="workbook", type=Path, metavar="WORKBOOK", help="Compile chips offline from this workbook and the cached catalog.")
+    parser.add_argument("--moves-only", action="store_true", help="Compile only the move reference table. Use with --compile.")
+    parser.add_argument("--moves-output", type=Path, default=Path("assets/moves/moves.json"), help="Compiled move reference JSON.")
     parser.add_argument("--icons", type=Path, default=Path("assets/chip-icons"),
                         help="Folder containing optional chip icon PNG overrides.")
     parser.add_argument("--chips", type=Path, default=Path("assets/chips"), help="Compiled PNG directory.")
     parser.add_argument("--trainers", type=Path, metavar="ROSTER", help="Compile trainer cards from Special Trainer.xlsx. Use with --compile.")
+    parser.add_argument("--trainer-sheet", choices=TRAINER_STATUS, help="Compile only this trainer worksheet and retain other worksheets in the catalog.")
     parser.add_argument("--trainer-cards", type=Path, default=Path("assets/trainers"), help="Trainer card PNG output directory.")
     parser.add_argument("--trainer-art", type=Path, default=Path("assets/trainer-art"), help="Reference WebPs, card-specific illustration PNGs or trainer portrait PNGs.")
     parser.add_argument("--no-reference-rows", action="store_true", help="Only use roster rows and workbook move data.")
     args = parser.parse_args()
+    if args.moves_only:
+        if not args.workbook or args.trainers or args.menu:
+            parser.error("--moves-only requires --compile without --trainers or --menu")
+        return run_job(compile_move_table, args)
     if args.trainers and not args.workbook and not args.menu:
         parser.error("--trainers requires --compile with the Pokémon and move workbook")
+    if args.trainer_sheet and (not args.trainers or args.menu):
+        parser.error("--trainer-sheet requires --trainers in command-line mode")
     if not 0 <= args.delay < float("inf"):
         parser.error("--delay must be a nonnegative finite number")
     if args.menu or (len(sys.argv) == 1 and sys.stdin.isatty()):

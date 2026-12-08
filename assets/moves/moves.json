@@ -1,0 +1,8462 @@
+{
+  "hiddenpower": {
+    "name": "Hidden Power",
+    "type": "???",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Type decided when TM appears on the market."
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "webzone": {
+    "name": "Web Zone",
+    "type": "Bug",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Trap on 4+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "stringshot": {
+    "name": "Stringshot",
+    "type": "Bug",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "silktrap": {
+    "name": "Silk Trap",
+    "type": "Bug",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Total Disadvantage",
+      "Trap on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "quiverdance": {
+    "name": "Quiver Dance",
+    "type": "Bug",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +2 Power and Super Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "fellstinger": {
+    "name": "Fell Stinger",
+    "type": "Bug",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage on 4+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "infestation": {
+    "name": "Infestation",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "silverwind": {
+    "name": "Silver Wind",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "stickyweb": {
+    "name": "Sticky Web",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "pester": {
+    "name": "Pester",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "firstimpression": {
+    "name": "First Impression",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "swarmsurge": {
+    "name": "Swarm Surge",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "spiderweb": {
+    "name": "Spider Web",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tailglow": {
+    "name": "Tail Glow",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "pollenpuff": {
+    "name": "Pollen Puff",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "pounce": {
+    "name": "Pounce",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "savagespin-out": {
+    "name": "Savage Spin-Out",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "ragepowder": {
+    "name": "Rage Powder",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lunge": {
+    "name": "Lunge",
+    "type": "Bug",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "bugbuzz": {
+    "name": "Bug Buzz",
+    "type": "Bug",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "pinmissile": {
+    "name": "Pin Missile",
+    "type": "Bug",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "twineedle": {
+    "name": "Twineedle",
+    "type": "Bug",
+    "power": 0.0,
+    "dice": "2D8",
+    "effects": [
+      "Poison on 5+"
+    ],
+    "minimum": 2.0,
+    "maximum": 16.0,
+    "expected": 9.0
+  },
+  "megahorn": {
+    "name": "Megahorn",
+    "type": "Bug",
+    "power": 4.0,
+    "dice": "1D4",
+    "effects": [
+      "Advantage",
+      "Advantage on 4+"
+    ],
+    "minimum": 5.0,
+    "maximum": 8.0,
+    "expected": 6.5
+  },
+  "steamroller": {
+    "name": "Steamroller",
+    "type": "Bug",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "u-turn": {
+    "name": "U-Turn",
+    "type": "Bug",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Switch on 2+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "furycutter": {
+    "name": "Fury Cutter",
+    "type": "Bug",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Stacking Power (0/+1/+2/+3/0)",
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "strugglebug": {
+    "name": "Struggle Bug",
+    "type": "Bug",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "skittersmack": {
+    "name": "Skitter Smack",
+    "type": "Bug",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Recover on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "x-scissor": {
+    "name": "X-Scissor",
+    "type": "Bug",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "signalbeam": {
+    "name": "Signal Beam",
+    "type": "Bug",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Confuse (1) on 3+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "bugbite": {
+    "name": "Bug Bite",
+    "type": "Bug",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Special Effect on 2+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "leechlife": {
+    "name": "Leech Life",
+    "type": "Bug ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Recover on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "darkzone": {
+    "name": "Dark Zone",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "falsesurrender": {
+    "name": "False Surrender",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Ignores Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "embargo": {
+    "name": "Embargo",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Your opponent can't play item cards on 2+",
+      "Also disable your opponents Attachment"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "taunt": {
+    "name": "Taunt",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Remove your enemies special effects on 2+."
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "payback": {
+    "name": "Payback",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Lost: Advantage on 3+",
+      "Lost: next: Red advantage/Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "snarl": {
+    "name": "Snarl",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Opponent Next on 4+: -2 Power"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "darkestlariat": {
+    "name": "Darkest Lariat",
+    "type": "Dark",
+    "power": 0.0,
+    "dice": "2D6",
+    "effects": [
+      "Ignores Disadvantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 12.0,
+    "expected": 7.0
+  },
+  "beatup": {
+    "name": "Beat Up",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "eclipse": {
+    "name": "Eclipse",
+    "type": "Dark",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "brutalswing": {
+    "name": "Brutal Swing",
+    "type": "Dark",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "ceaselessedge": {
+    "name": "Ceaseless Edge",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sinisterslash": {
+    "name": "Sinister Slash",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "darkvoid": {
+    "name": "Dark Void",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fierywrath": {
+    "name": "Fiery Wrath",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "corruptsurge": {
+    "name": "Corrupt Surge",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flatter": {
+    "name": "Flatter",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fool'serrand": {
+    "name": "Fool's Errand",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fling": {
+    "name": "Fling",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "faketears": {
+    "name": "Fake Tears",
+    "type": "Dark",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "nightdaze": {
+    "name": "Night Daze",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "obstruct": {
+    "name": "Obstruct",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "powertrip": {
+    "name": "Power Trip",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "pursuit": {
+    "name": "Pursuit",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "punishment": {
+    "name": "Punishment",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "quash": {
+    "name": "Quash",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "switcheroo": {
+    "name": "Switcheroo",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "throatchop": {
+    "name": "Throat Chop",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "thief": {
+    "name": "Thief",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "wickedblow": {
+    "name": "Wicked Blow",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "memento": {
+    "name": "Memento",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "partingshot": {
+    "name": "Parting Shot",
+    "type": "Dark",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "jawlock": {
+    "name": "Jaw Lock",
+    "type": "Dark",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "assurance": {
+    "name": "Assurance",
+    "type": "Dark",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Red Disadvantage on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "nightslash": {
+    "name": "Night Slash",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "lashout": {
+    "name": "Lash Out",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Flinch on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "darkpulse": {
+    "name": "Dark Pulse",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "feintattack": {
+    "name": "Feint Attack",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Ignores Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "knockoff": {
+    "name": "Knock Off",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Disable Item & Ability on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "foulplay": {
+    "name": "Foul Play",
+    "type": "Dark",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = Opponent's Level halfed (Rounded Up)",
+      "Disadvantage"
+    ]
+  },
+  "honeclaws": {
+    "name": "Hone Claws",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "2D4",
+    "effects": [
+      "Super Advantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 11.0,
+    "expected": 8.0
+  },
+  "snatch": {
+    "name": "Snatch",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Loot on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "crunch": {
+    "name": "Crunch",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "nastyplot": {
+    "name": "Nasty Plot",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +2 Power and (Super Red Advantage OR Extra Damage on 6+)"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "suckerpunch": {
+    "name": "Sucker Punch",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 6+",
+      "Win Ties"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "bite": {
+    "name": "Bite",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "sneakaway": {
+    "name": "Sneak Away",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+",
+      "Switch on 2+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "kowtowcleave": {
+    "name": "Kowtow Cleave",
+    "type": "Dark",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Super Disadvantage",
+      "Extra Damage on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "torment": {
+    "name": "Torment",
+    "type": "Dark",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Enemy Recharge on 3+"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "trip": {
+    "name": "Trip",
+    "type": "Dark",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Paralyze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "dracozone": {
+    "name": "Draco Zone",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "chomp": {
+    "name": "Chomp",
+    "type": "Dragon",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "breakingswipe": {
+    "name": "Breaking Swipe",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Ignore Disadvantage",
+      "Extra Damage on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "dragonenergy": {
+    "name": "Dragon Energy",
+    "type": "Dragon",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "wyrmwind": {
+    "name": "Wyrmwind",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Confuse (2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "scaleshot": {
+    "name": "Scale Shot",
+    "type": "Dragon",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [
+      "Use 3d4"
+    ],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "deltabeam": {
+    "name": "Delta Beam",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+",
+      "Paralyze on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "dragondarts": {
+    "name": "Dragon Darts",
+    "type": "Dragon",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "clangingscales": {
+    "name": "Clanging Scales",
+    "type": "Dragon",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "eternabeam": {
+    "name": "Eternabeam",
+    "type": "Dragon",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flickerbeam": {
+    "name": "Flicker Beam",
+    "type": "Dragon",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "dragonbond": {
+    "name": "Dragon Bond",
+    "type": "Dragon",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "zephyrstrike": {
+    "name": "Zephyr Strike",
+    "type": "Dragon",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "dracometeor": {
+    "name": "Draco Meteor",
+    "type": "Dragon",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Next on 4+: -2 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "dragonhorn": {
+    "name": "Dragon Horn",
+    "type": "Dragon",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage on 5+"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "dragonhammer": {
+    "name": "Dragon Hammer",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "dragonrage": {
+    "name": "Dragon Rage",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Trap on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "dragonrush": {
+    "name": "Dragon Rush",
+    "type": "Dragon",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "drakeflare": {
+    "name": "Drake Flare",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "outrage": {
+    "name": "Outrage",
+    "type": "Dragon",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse Self (2) on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "twister": {
+    "name": "Twister",
+    "type": "Dragon",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "dualchop": {
+    "name": "Dual Chop",
+    "type": "Dragon",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "dragontail": {
+    "name": "Dragon Tail",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D4",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 7.0,
+    "expected": 5.5
+  },
+  "dragonclaw": {
+    "name": "Dragon Claw",
+    "type": "Dragon",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "dragonbreath": {
+    "name": "Dragon Breath",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "dragondance": {
+    "name": "Dragon Dance",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +1 Power and (Advantage OR Super Red Advantage)"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "dragonpulse": {
+    "name": "Dragon Pulse",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "glaiverush": {
+    "name": "Glaive Rush",
+    "type": "Dragon",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Recoil on 6+",
+      "Extra Damage on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "electrozone": {
+    "name": "Electro Zone",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 6+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "chargebeam": {
+    "name": "Charge Beam",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next on 4+: +1 Power and Total Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "magnetrise": {
+    "name": "Magnet Rise",
+    "type": "Electric",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Nullify weakness to ground attacks on 2+."
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "voltswitch": {
+    "name": "Volt Switch",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Switch on 2+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "boltstrike": {
+    "name": "Bolt Strike",
+    "type": "Electric",
+    "power": 5.0,
+    "dice": null,
+    "effects": [
+      "(Zekrom signature move)"
+    ]
+  },
+  "highvoltage": {
+    "name": "High Voltage",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "balllightning": {
+    "name": "Ball Lightning",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "supercellslam": {
+    "name": "Supercell Slam",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "thundercrash": {
+    "name": "Thunder Crash",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "zap": {
+    "name": "Zap",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "bolt": {
+    "name": "Bolt",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "thunderclap": {
+    "name": "Thunderclap",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Tie"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "boltbeak": {
+    "name": "Bolt Beak",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "charge": {
+    "name": "Charge",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "doubleshock": {
+    "name": "Double Shock",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "eerieimpulse": {
+    "name": "Eerie Impulse",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "electrify": {
+    "name": "Electrify",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "electroball": {
+    "name": "Electro Ball",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "electrodrift": {
+    "name": "Electro Drift",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "electroshot": {
+    "name": "Electro Shot",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "magneticflux": {
+    "name": "Magnetic Flux",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "cablefire": {
+    "name": "Cable Fire",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "plasmafists": {
+    "name": "Plasma Fists",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "wildboltstorm": {
+    "name": "Wildbolt Storm",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "overdrive": {
+    "name": "Overdrive",
+    "type": "Electric",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "nuzzle": {
+    "name": "Nuzzle",
+    "type": "Electric",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 2+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "shockwave": {
+    "name": "Shock Wave",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Super Advantage on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "paraboliccharge": {
+    "name": "Parabolic Charge",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Recover on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "thunderpunch": {
+    "name": "Thunder Punch",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Paralyze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "wildcharge": {
+    "name": "Wild Charge",
+    "type": "Electric",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recoil on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "electrocute": {
+    "name": "Electrocute",
+    "type": "Electric",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Paralyze on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "electroweb": {
+    "name": "Electro Web",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 5+",
+      "Paralyze on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "iondeluge": {
+    "name": "Ion Deluge",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse (2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "thunderwave": {
+    "name": "Thunder Wave",
+    "type": "Electric",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 2+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "volttackle": {
+    "name": "Volt Tackle",
+    "type": "Electric",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 6+",
+      "Recoil on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "gigavolt": {
+    "name": "Gigavolt",
+    "type": "Electric",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+",
+      "Next on 4+: -3 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "thunder": {
+    "name": "Thunder",
+    "type": "Electric",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "zapcannon": {
+    "name": "Zap Cannon",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Paralyze on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "discharge": {
+    "name": "Discharge",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "thunderfang": {
+    "name": "Thunder Fang",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 6+",
+      "Flinch on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "thundershock": {
+    "name": "Thunder Shock",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "spark": {
+    "name": "Spark",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "1D4",
+    "effects": [
+      "Additional 1d4 on 4+",
+      "Paralyze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 6.0,
+    "expected": 4.5
+  },
+  "thunderbolt": {
+    "name": "Thunderbolt",
+    "type": "Electric",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "electricterrain": {
+    "name": "Electric Terrain",
+    "type": "Electric",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Paralyze on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "mistyzone": {
+    "name": "Misty Zone",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "strangestream": {
+    "name": "Strange Stream",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(2) on 4+ OR Next: Super Red Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "wish": {
+    "name": "Wish",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flowerdance": {
+    "name": "Flower Dance",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "alluringvoice": {
+    "name": "Alluring Voice",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse (2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "baby-dolleyes": {
+    "name": "Baby-Doll Eyes",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "craftyshield": {
+    "name": "Crafty Shield",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "decorate": {
+    "name": "Decorate",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fairylock": {
+    "name": "Fairy Lock",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "floralhealing": {
+    "name": "Floral Healing",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fleurcannon": {
+    "name": "Fleur Cannon",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "geomancy": {
+    "name": "Geomancy",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mistyexplosion": {
+    "name": "Misty Explosion",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "springtidestorm": {
+    "name": "Springtide Storm",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "twinkletackle": {
+    "name": "Twinkle Tackle",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lightofruin": {
+    "name": "Light of Ruin",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "moonlight": {
+    "name": "Moonlight",
+    "type": "Fairy",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Red Disadvantage OR Recover on 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "sparklyswirl": {
+    "name": "Sparkly Swirl",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flowershield": {
+    "name": "Flower Shield",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "starfall": {
+    "name": "Starfall",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 6+ OR Extra Damage on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "lovelykiss": {
+    "name": "Lovely Kiss",
+    "type": "Fairy",
+    "power": 0.0,
+    "dice": null,
+    "effects": [
+      "Sleep on 4+"
+    ]
+  },
+  "nobleroar": {
+    "name": "Noble Roar",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "playnice": {
+    "name": "Play Nice",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "refresh": {
+    "name": "Refresh",
+    "type": "Fairy",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Cleanse on 5+ OR Recover 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "pixiepummel": {
+    "name": "Pixie Pummel",
+    "type": "Fairy",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Disadvantage OR Red Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "simplebeam": {
+    "name": "Simple Beam",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "glitzyglow": {
+    "name": "Glitzy Glow",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "pixiedust": {
+    "name": "Pixie Dust",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mistball": {
+    "name": "Mist Ball",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "soft-boiled": {
+    "name": "Soft-Boiled",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mist": {
+    "name": "Mist",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tickle": {
+    "name": "Tickle",
+    "type": "Fairy",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "spiritbreak": {
+    "name": "Spirit Break",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "sweetscent": {
+    "name": "Sweet Scent",
+    "type": "Fairy",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "On 2+: Reduce Opponent's Catch Rate by 2 (Only stacks with other Effects)"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "charm": {
+    "name": "Charm",
+    "type": "Fairy",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage OR Next: Super Red Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "sweetkiss": {
+    "name": "Sweet Kiss",
+    "type": "Fairy",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(3) on 5+ OR +1 Power"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "faeriefire": {
+    "name": "Faerie Fire",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "drainingkiss": {
+    "name": "Draining Kiss",
+    "type": "Fairy",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Recover on 5+ OR +1 Power"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "fairywind": {
+    "name": "Fairy Wind",
+    "type": "Fairy",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage OR Red Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "dazzlinggleam": {
+    "name": "Dazzling Gleam",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage OR Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "disarmingvoice": {
+    "name": "Disarming Voice",
+    "type": "Fairy",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "moonblast": {
+    "name": "Moonblast",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage OR Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "luckychant": {
+    "name": "Lucky Chant",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage OR Loot on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "playrough": {
+    "name": "Play Rough",
+    "type": "Fairy",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Disadvantage on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "healingwish": {
+    "name": "Healing Wish",
+    "type": "Fairy",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "User Faints",
+      "Next Pokemon enters with +1 HP"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "aurazone": {
+    "name": "Aura Zone",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Tie",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "reversal": {
+    "name": "Reversal",
+    "type": "Fighting",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "+1 for every HP the user has lost."
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "finalstand": {
+    "name": "Final Stand",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "all-outpummeling": {
+    "name": "All-Out Pummeling",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "axekick": {
+    "name": "Axe Kick",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "bodypress": {
+    "name": "Body Press",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "circlethrow": {
+    "name": "Circle Throw",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "hammerarm": {
+    "name": "Hammer Arm",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lowsweep": {
+    "name": "Low Sweep",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "quickguard": {
+    "name": "Quick Guard",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "rollingkick": {
+    "name": "Rolling Kick",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "skyuppercut": {
+    "name": "Sky Uppercut",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "stormthrow": {
+    "name": "Storm Throw",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "upperhand": {
+    "name": "Upper Hand",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "vacuumwave": {
+    "name": "Vacuum Wave",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "vitalthrow": {
+    "name": "Vital Throw",
+    "type": "Fighting",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "crosschop": {
+    "name": "Cross Chop",
+    "type": "Fighting",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "jumpkick": {
+    "name": "Jump Kick",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "focuspunch": {
+    "name": "Focus Punch",
+    "type": "Fighting",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Lose Ties"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "power-uppunch": {
+    "name": "Power-Up Punch",
+    "type": "Fighting",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +1 Power & Red Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "dynamicpunch": {
+    "name": "Dynamic Punch",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(1) enemy on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "hi-jumpkick": {
+    "name": "Hi-Jump Kick",
+    "type": "Fighting",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recoil on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "triplekick": {
+    "name": "Triple Kick",
+    "type": "Fighting",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "closecombat": {
+    "name": "Close Combat",
+    "type": "Fighting",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "karatechop": {
+    "name": "Karate Chop",
+    "type": "Fighting",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "doublekick": {
+    "name": "Double Kick",
+    "type": "Fighting",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "aurasphere": {
+    "name": "Aura Sphere",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "forcepalm": {
+    "name": "Force Palm",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "detect": {
+    "name": "Detect",
+    "type": "Fighting",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Advantage",
+      "Recharge"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "sacredsword": {
+    "name": "Sacred Sword",
+    "type": "Fighting",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "machpunch": {
+    "name": "Mach Punch",
+    "type": "Fighting",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Ties"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "lowkick": {
+    "name": "Low Kick",
+    "type": "Fighting",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = Opponent's Level halfed (Rounded Up)"
+    ]
+  },
+  "counter": {
+    "name": "Counter",
+    "type": "Fighting",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = Opponent's Power (including all Boni except LVL)",
+      "Advantage on 3+"
+    ]
+  },
+  "seismictoss": {
+    "name": "Seismic Toss",
+    "type": "Fighting",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = User's Level halfed (Rounded Up)"
+    ]
+  },
+  "revenge": {
+    "name": "Revenge",
+    "type": "Fighting",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Lost: +2 Power"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "focusblast": {
+    "name": "Focus Blast",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "On 3+: +2 Power"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "brickbreak": {
+    "name": "Brick Break",
+    "type": "Fighting",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "rocksmash": {
+    "name": "Rock Smash",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Enemy Disadvantage on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "drainpunch": {
+    "name": "Drain Punch",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Recover 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "submission": {
+    "name": "Submission",
+    "type": "Fighting",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Extra damage on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "bulkup": {
+    "name": "Bulk Up",
+    "type": "Fighting",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +1 Power and Advantage + Disadvantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "superpower": {
+    "name": "Superpower",
+    "type": "Fighting ",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Next on 4+: -3 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "flyingpress": {
+    "name": "Flying Press",
+    "type": "Fighting ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Also Flying Type",
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "finalgambit": {
+    "name": "Final Gambit",
+    "type": "Fighting ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Explosion"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "heatzone": {
+    "name": "Heat Zone",
+    "type": "Fire",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 6+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "inferno": {
+    "name": "Inferno",
+    "type": "Fire",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 2+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "fusionflare": {
+    "name": "Fusion Flare",
+    "type": "Fire",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "(Reshiram signature move)"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "blastburn": {
+    "name": "Blast Burn",
+    "type": "Fire",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage",
+      "Recoil on 6+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "smokecloud": {
+    "name": "Smoke Cloud",
+    "type": "Fire",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "burnup": {
+    "name": "Burn Up",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "firelash": {
+    "name": "Fire Lash",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flameburst": {
+    "name": "Flame Burst",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "wildfire": {
+    "name": "Wildfire",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "blueflare": {
+    "name": "Blue Flare",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "burningbulwark": {
+    "name": "Burning Bulwark",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fierydance": {
+    "name": "Fiery Dance",
+    "type": "Fire",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next on 4+: +1 Power and Total Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "firepledge": {
+    "name": "Fire Pledge",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flamecharge": {
+    "name": "Flame Charge",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "heatcrash": {
+    "name": "Heat Crash",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "magmastorm": {
+    "name": "Magma Storm",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "pyroball": {
+    "name": "Pyro Ball",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mysticalfire": {
+    "name": "Mystical Fire",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "ragingfury": {
+    "name": "Raging Fury",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sacredfire": {
+    "name": "Sacred Fire",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Ho-Oh Move"
+    ]
+  },
+  "searingshot": {
+    "name": "Searing Shot",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sizzlyslide": {
+    "name": "Sizzly Slide",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sunnyday": {
+    "name": "Sunny Day",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "temperflare": {
+    "name": "Temper Flare",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "torchsong": {
+    "name": "Torch Song",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "firebolt": {
+    "name": "Fire Bolt",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fireball": {
+    "name": "Fireball",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "incinerate": {
+    "name": "Incinerate",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lavaflow": {
+    "name": "Lava Flow",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "magmaburst": {
+    "name": "Magma Burst",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "singe": {
+    "name": "Singe",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "ignite": {
+    "name": "Ignite",
+    "type": "Fire",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lavaplume": {
+    "name": "Lava Plume",
+    "type": "Fire",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage on 5+",
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "flamewheel": {
+    "name": "Flame Wheel",
+    "type": "Fire",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Burn on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "fireblast": {
+    "name": "Fire Blast",
+    "type": "Fire",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "On 3+: +2 Power"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "flareblitz": {
+    "name": "Flare Blitz",
+    "type": "Fire",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recoil on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "v-create": {
+    "name": "V-Create",
+    "type": "Fire",
+    "power": 5.0,
+    "dice": "1D4",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 6.0,
+    "maximum": 9.0,
+    "expected": 7.5
+  },
+  "overheat": {
+    "name": "Overheat",
+    "type": "Fire",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "firepunch": {
+    "name": "Fire Punch",
+    "type": "Fire",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Burn on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "eruption": {
+    "name": "Eruption",
+    "type": "Fire",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 5+",
+      "Next on 4+: -3 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "will-o-wisp": {
+    "name": "Will-O-Wisp",
+    "type": "Fire",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 2+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "blazekick": {
+    "name": "Blaze Kick",
+    "type": "Fire",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 3+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "ember": {
+    "name": "Ember",
+    "type": "Fire",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "firefang": {
+    "name": "Fire Fang",
+    "type": "Fire",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 6+",
+      "Flinch on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "flamethrower": {
+    "name": "Flamethrower",
+    "type": "Fire",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "heatwave": {
+    "name": "Heat Wave",
+    "type": "Fire",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "firespin": {
+    "name": "Fire Spin",
+    "type": "Fire",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 4+",
+      "Burn on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "sizzle": {
+    "name": "Sizzle",
+    "type": "Fire",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "windzone": {
+    "name": "Wind Zone",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "hurricance": {
+    "name": "Hurricance",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Confuse(4) on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "roost": {
+    "name": "Roost",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Recover on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "mirrormove": {
+    "name": "Mirror Move",
+    "type": "Flying",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "Copies Enemy move"
+    ]
+  },
+  "flockattack": {
+    "name": "Flock Attack",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tempest": {
+    "name": "Tempest",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "featherdance": {
+    "name": "Feather Dance",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "plunge": {
+    "name": "Plunge",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "aeroblast": {
+    "name": "Aeroblast",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Lugia Move"
+    ]
+  },
+  "beakblast": {
+    "name": "Beak Blast",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "chatter": {
+    "name": "Chatter",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "whirlwind": {
+    "name": "Whirlwind",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "defog": {
+    "name": "Defog",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "floatyfall": {
+    "name": "Floaty Fall",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "skydrop": {
+    "name": "Sky Drop",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "airstream": {
+    "name": "Airstream",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Extra damage on 6+",
+      "Win Tie"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "pluck": {
+    "name": "Pluck",
+    "type": "Flying",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "skystrike": {
+    "name": "Skystrike",
+    "type": "Flying",
+    "power": 5.0,
+    "dice": "1D4",
+    "effects": [
+      "Super Advantage"
+    ],
+    "minimum": 6.0,
+    "maximum": 9.0,
+    "expected": 7.5
+  },
+  "wingattack": {
+    "name": "Wing Attack",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "oblivionwing": {
+    "name": "Oblivion Wing",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": null,
+    "effects": []
+  },
+  "dualwingbeat": {
+    "name": "Dual Wingbeat",
+    "type": "Flying",
+    "power": 0.0,
+    "dice": "2D8",
+    "effects": [],
+    "minimum": 2.0,
+    "maximum": 16.0,
+    "expected": 9.0
+  },
+  "gust": {
+    "name": "Gust",
+    "type": "Flying",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "aerialace": {
+    "name": "Aerial Ace",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "skyattack": {
+    "name": "Sky Attack",
+    "type": "Flying",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "tailwind": {
+    "name": "Tailwind",
+    "type": "Flying",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +2 Power and Super Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "acrobatics": {
+    "name": "Acrobatics",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "bravebird": {
+    "name": "Brave Bird",
+    "type": "Flying",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recoil on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "drillpeck": {
+    "name": "Drill Peck",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Advantage on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "aircutter": {
+    "name": "Air Cutter",
+    "type": "Flying",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "airslash": {
+    "name": "Air Slash",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "peck": {
+    "name": "Peck",
+    "type": "Flying",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Advantage",
+      "Advantage on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "bounce": {
+    "name": "Bounce",
+    "type": "Flying",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "fogzone": {
+    "name": "Fog Zone",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "grudge": {
+    "name": "Grudge",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "shadowclaw": {
+    "name": "Shadow Claw",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "poltergeist": {
+    "name": "Poltergeist",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 5+",
+      "Trap on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "apparition": {
+    "name": "Apparition",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "bansheeveil": {
+    "name": "Banshee Veil",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "shadowbone": {
+    "name": "Shadow Bone",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "shadowforce": {
+    "name": "Shadow Force",
+    "type": "Ghost",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "nightshade": {
+    "name": "Night Shade",
+    "type": "Ghost",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = User's Level halfed (Rounded Up)"
+    ]
+  },
+  "shadowpunch": {
+    "name": "Shadow Punch",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "spiritshackle": {
+    "name": "Spirit Shackle",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 5+",
+      "Disable Item & Ability on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "etherealburst": {
+    "name": "Ethereal Burst",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "ghostlypresence": {
+    "name": "Ghostly Presence",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Freeze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "lick": {
+    "name": "Lick",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "confuseray": {
+    "name": "Confuse Ray",
+    "type": "Ghost",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(2) on 2+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "phantomforce": {
+    "name": "Phantom Force",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "shadowsneak": {
+    "name": "Shadow Sneak",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Tie"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "ominouswind": {
+    "name": "Ominous Wind",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "specterstrike": {
+    "name": "Specter Strike",
+    "type": "Ghost",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "astonish": {
+    "name": "Astonish",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "hex": {
+    "name": "Hex",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "If Opponent has a Status Condition: +2 Power",
+      "Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "shadowball": {
+    "name": "Shadow Ball",
+    "type": "Ghost",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage on 4+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "shadowmeld": {
+    "name": "Shadowmeld",
+    "type": "Ghost",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Switch on 2+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "ragefist": {
+    "name": "Rage Fist",
+    "type": "Ghost",
+    "power": 4.0,
+    "dice": "1D8",
+    "effects": [
+      "Super Disadvantage",
+      "Recoil on 6+"
+    ],
+    "minimum": 5.0,
+    "maximum": 12.0,
+    "expected": 8.5
+  },
+  "terrorize": {
+    "name": "Terrorize",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "astralbarrage": {
+    "name": "Astral Barrage",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "bittermalice": {
+    "name": "Bitter Malice",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "curse": {
+    "name": "Curse",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "destinybond": {
+    "name": "Destiny Bond",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "moongeistbeam": {
+    "name": "Moongeist Beam",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "nightmare": {
+    "name": "Nightmare",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "spite": {
+    "name": "Spite",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "spectralthief": {
+    "name": "Spectral Thief",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "jumpscare": {
+    "name": "Jumpscare",
+    "type": "Ghost",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "grasszone": {
+    "name": "Grass Zone",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Recover on 5+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "powerwhip": {
+    "name": "Power Whip",
+    "type": "Grass",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Extra damage on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "energyball": {
+    "name": "Energy Ball",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "magicalleaf": {
+    "name": "Magical Leaf",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "sleeppowder": {
+    "name": "Sleep Powder",
+    "type": "Grass",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Sleep on 4+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "razorleaf": {
+    "name": "Razor Leaf",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "grassknot": {
+    "name": "Grass Knot",
+    "type": "Grass",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = Opponent's Level halfed (Rounded Up)"
+    ]
+  },
+  "aromatherapy": {
+    "name": "Aromatherapy",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Cleanse on 4+",
+      "Confusion (2) on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "entangle": {
+    "name": "Entangle",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Trap on 5+",
+      "Recover on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "worryseed": {
+    "name": "Worry Seed",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "on 2+: Remove all special effects from any pokemon's move until end of battle."
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "barkbarrier": {
+    "name": "Bark Barrier",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "appleacid": {
+    "name": "Apple Acid",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "chloroblast": {
+    "name": "Chloroblast",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "cottonspore": {
+    "name": "Cotton Spore",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flowertrick": {
+    "name": "Flower Trick",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "frenzyplant": {
+    "name": "Frenzy Plant",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "grasspledge": {
+    "name": "Grass Pledge",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "grassyglide": {
+    "name": "Grassy Glide",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "ingrain": {
+    "name": "Ingrain",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "leaftornado": {
+    "name": "Leaf Tornado",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "overgrowth": {
+    "name": "Overgrowth",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "petalblizzard": {
+    "name": "Petal Blizzard",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sappyseed": {
+    "name": "Sappy Seed",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "seedbomb": {
+    "name": "Seed Bomb",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 6+",
+      "Extra DMG on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "seedflare": {
+    "name": "Seed Flare",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "solarblade": {
+    "name": "Solar Blade",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "spicyextract": {
+    "name": "Spicy Extract",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "strengthsap": {
+    "name": "Strength Sap",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "synthesis": {
+    "name": "Synthesis",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "syrupbomb": {
+    "name": "Syrup Bomb",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "trailblaze": {
+    "name": "Trailblaze",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tropkick": {
+    "name": "Trop Kick",
+    "type": "Grass",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "vinewhip": {
+    "name": "Vine Whip",
+    "type": "Grass",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "leafblade": {
+    "name": "Leaf Blade",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "spore": {
+    "name": "Spore",
+    "type": "Grass",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Sleep on 3+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "bulletseed": {
+    "name": "Bullet Seed",
+    "type": "Grass",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "grasswhistle": {
+    "name": "Grass Whistle",
+    "type": "Grass",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Sleep on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "forest'scurse": {
+    "name": "Forest's Curse",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Trap on 5+",
+      "On 2+: Opponent's Types change to Grass"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "hornleech": {
+    "name": "Horn Leech",
+    "type": "Grass",
+    "power": 0.0,
+    "dice": "2D8",
+    "effects": [
+      "Recover on 5+"
+    ],
+    "minimum": 2.0,
+    "maximum": 16.0,
+    "expected": 9.0
+  },
+  "solarbeam": {
+    "name": "Solar Beam",
+    "type": "Grass",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Total Disadvantage",
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "woodhammer": {
+    "name": "Wood Hammer",
+    "type": "Grass",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recoil on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "cottonguard": {
+    "name": "Cotton Guard",
+    "type": "Grass",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "needlearm": {
+    "name": "Needle Arm",
+    "type": "Grass",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "needlestorm": {
+    "name": "Needle Storm",
+    "type": "Grass",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Additional 1d4 on 2+; 4+; 6+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "chokingroots": {
+    "name": "Choking Roots",
+    "type": "Grass",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Trap on 5+",
+      "Recover on 5+",
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "spikyshield": {
+    "name": "Spiky Shield",
+    "type": "Grass",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+",
+      "Extra damage on 5+",
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "logswing": {
+    "name": "Log Swing",
+    "type": "Grass",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "stunspore": {
+    "name": "Stun Spore",
+    "type": "Grass",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 2+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "leechseed": {
+    "name": "Leech Seed",
+    "type": "Grass",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Trap on 5+",
+      "Recover on 5+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "petaldance": {
+    "name": "Petal Dance",
+    "type": "Grass",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(2) self on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "branchpoke": {
+    "name": "Branch Poke",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D4",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 7.0,
+    "expected": 5.5
+  },
+  "leafstorm": {
+    "name": "Leaf Storm",
+    "type": "Grass",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Red Disadvantage",
+      "Next on 4+: -2 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "megadrain": {
+    "name": "Mega Drain",
+    "type": "Grass",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Recover on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "absorb": {
+    "name": "Absorb",
+    "type": "Grass",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Recover on 6+"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "gigadrain": {
+    "name": "Giga Drain",
+    "type": "Grass",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Recover on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "leafage": {
+    "name": "Leafage",
+    "type": "Grass",
+    "power": 1.0,
+    "dice": "2D4",
+    "effects": [
+      "Advantage on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 9.0,
+    "expected": 6.0
+  },
+  "sandzone": {
+    "name": "Sand Zone",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage on 4+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "magnitude": {
+    "name": "Magnitude",
+    "type": "Ground",
+    "power": 0.0,
+    "dice": "1D10",
+    "effects": [],
+    "minimum": 1.0,
+    "maximum": 10.0,
+    "expected": 5.5
+  },
+  "mudshot": {
+    "name": "Mud Shot",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "on 3+: Enemy has -1 next turn"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "fissure": {
+    "name": "Fissure",
+    "type": "Ground",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "quake": {
+    "name": "Quake",
+    "type": "Ground",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "headlongrush": {
+    "name": "Headlong Rush",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "highhorsepower": {
+    "name": "High Horsepower",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "rototiller": {
+    "name": "Rototiller",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "shoreup": {
+    "name": "Shore Up",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sandstorm": {
+    "name": "Sandstorm",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "landscape": {
+    "name": "Landscape",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tremors": {
+    "name": "Tremors",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "dirtblast": {
+    "name": "Dirt Blast",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "plateshift": {
+    "name": "Plate Shift",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Tailwind?"
+    ]
+  },
+  "land'swrath": {
+    "name": "Land's Wrath",
+    "type": null,
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "cataclysm": {
+    "name": "Cataclysm",
+    "type": "Ground",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "soilburst": {
+    "name": "Soil Burst",
+    "type": "Ground",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "burrow": {
+    "name": "Burrow",
+    "type": "Ground",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Full Disadvantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "seismicwave": {
+    "name": "Seismic Wave",
+    "type": "Ground",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "bonerush": {
+    "name": "Bone Rush",
+    "type": "Ground",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "boneclub": {
+    "name": "Bone Club",
+    "type": "Ground",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "bonemerang": {
+    "name": "Bonemerang",
+    "type": "Ground",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "scorchingsands": {
+    "name": "Scorching Sands",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "sandtomb": {
+    "name": "Sand Tomb",
+    "type": "Ground",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "dustdevil": {
+    "name": "Dust Devil",
+    "type": "Ground",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "mudblast": {
+    "name": "Mud Blast",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "drillrun": {
+    "name": "Drill Run",
+    "type": "Ground",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "mudbomb": {
+    "name": "Mud Bomb",
+    "type": "Ground",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "sandattack": {
+    "name": "Sand Attack",
+    "type": "Ground",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "bulldoze": {
+    "name": "Bulldoze",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "loamtoss": {
+    "name": "Loam Toss",
+    "type": "Ground",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "earthquake": {
+    "name": "Earthquake",
+    "type": "Ground",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "earthpower": {
+    "name": "Earth Power",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "dig": {
+    "name": "Dig",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "stompingtantrum": {
+    "name": "Stomping Tantrum",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Lost: Advantage and Disavantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "landslide": {
+    "name": "Landslide",
+    "type": "Ground",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Next on 4+: -3 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "mudslap": {
+    "name": "Mud Slap",
+    "type": "Ground",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "permafrost": {
+    "name": "Permafrost",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "dusttyphoon": {
+    "name": "Dust Typhoon",
+    "type": "Ground",
+    "power": 3.0,
+    "dice": "2D4",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 5.0,
+    "maximum": 11.0,
+    "expected": 8.0
+  },
+  "snowzone": {
+    "name": "Snow Zone",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 6+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "frostclaw": {
+    "name": "Frost Claw",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "snowflurry": {
+    "name": "Snow Flurry",
+    "type": "Ice",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Freeze on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "sleetstorm": {
+    "name": "Sleet Storm",
+    "type": "Ice",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "slushysnow": {
+    "name": "Slushy Snow",
+    "type": "Ice",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "freezeshock": {
+    "name": "Freeze Shock",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "glaciallance": {
+    "name": "Glacial Lance",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "hail": {
+    "name": "Hail",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "glaciate": {
+    "name": "Glaciate",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "iceball": {
+    "name": "Ice Ball",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "iceburn": {
+    "name": "Ice Burn",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "icehammer": {
+    "name": "Ice Hammer",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "icebarrier": {
+    "name": "Ice Barrier",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "icespinner": {
+    "name": "Ice Spinner",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "hailstorm": {
+    "name": "Hailstorm",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "snowstorm": {
+    "name": "Snowstorm",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mountaingale": {
+    "name": "Mountain Gale",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "snowscape": {
+    "name": "Snowscape",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "subzero": {
+    "name": "Subzero",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tripleaxel": {
+    "name": "Triple Axel",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "frostnova": {
+    "name": "Frost Nova",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "frostbolt": {
+    "name": "Frost Bolt",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "haze": {
+    "name": "Haze",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "frostbite": {
+    "name": "Frostbite",
+    "type": "Ice",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "auroraveil": {
+    "name": "Aurora Veil",
+    "type": "Ice",
+    "power": 1.0,
+    "dice": "2D4",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 9.0,
+    "expected": 6.0
+  },
+  "aurorabeam": {
+    "name": "Aurora Beam",
+    "type": "Ice",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "icywind": {
+    "name": "Icy Wind",
+    "type": "Ice",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "iciclecrash": {
+    "name": "Icicle Crash",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "freeze-dry": {
+    "name": "Freeze-Dry",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Advantage",
+      "Super Effective against Water"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "coldsnap": {
+    "name": "Cold Snap",
+    "type": "Ice",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 5+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "iceshard": {
+    "name": "Ice Shard",
+    "type": "Ice",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Tie"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "iciclespear": {
+    "name": "Icicle Spear",
+    "type": "Ice",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "sheercold": {
+    "name": "Sheer Cold",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Extra damage on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "icepunch": {
+    "name": "Ice Punch",
+    "type": "Ice",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Freeze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "deepfreeze": {
+    "name": "Deep Freeze",
+    "type": "Ice",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 6+",
+      "Next on 4+: -3 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "icefang": {
+    "name": "Ice Fang",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 6+",
+      "Flinch on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "aurorawave": {
+    "name": "Aurora Wave",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "2D4",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 11.0,
+    "expected": 8.0
+  },
+  "blizzard": {
+    "name": "Blizzard",
+    "type": "Ice",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 6+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "icebeam": {
+    "name": "Ice Beam",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "powdersnow": {
+    "name": "Powder Snow",
+    "type": "Ice",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Freeze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "avalanche": {
+    "name": "Avalanche",
+    "type": "Ice",
+    "power": 3.0,
+    "dice": "2D4",
+    "effects": [
+      "Flinch on 6+"
+    ],
+    "minimum": 5.0,
+    "maximum": 11.0,
+    "expected": 8.0
+  },
+  "frostbreath": {
+    "name": "Frost Breath",
+    "type": "Ice",
+    "power": 2.0,
+    "dice": "1D4",
+    "effects": [
+      "Additional 1d4 on 4+",
+      "Freeze on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 6.0,
+    "expected": 4.5
+  },
+  "weirdzone": {
+    "name": "Weird Zone",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Sleep on 5+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "retaliate": {
+    "name": "Retaliate",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Lost: +2 Power"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "milkdrink": {
+    "name": "Milk Drink",
+    "type": "Normal",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 4+",
+      "Recover on 5+ and 6+",
+      "Recharge"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "megapunch": {
+    "name": "Mega Punch",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "hornattack": {
+    "name": "Horn Attack",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Extra damage on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "harden": {
+    "name": "Harden",
+    "type": "Normal",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "howl": {
+    "name": "Howl",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "furyattack": {
+    "name": "Fury Attack",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "2D6 on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "doubleslap": {
+    "name": "Double Slap",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Super Advantage on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "doubleteam": {
+    "name": "Double Team",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "balance": {
+    "name": "Balance",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Ignore Type Chart?"
+    ]
+  },
+  "clobber": {
+    "name": "Clobber",
+    "type": "Normal",
+    "power": 6.0,
+    "dice": "1D4",
+    "effects": [],
+    "minimum": 7.0,
+    "maximum": 10.0,
+    "expected": 8.5
+  },
+  "safeguard": {
+    "name": "Safeguard",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "On a 2+ your opponent has red die disadvantage until your pokemon faints."
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "slackoff": {
+    "name": "Slack Off",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "on 2+: heal 1",
+      "Recharge"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "swift": {
+    "name": "Swift",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Super Advantage on 4+",
+      "Ignores Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "facade": {
+    "name": "Facade",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Power +3 when affected by status."
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "skullbash": {
+    "name": "Skull Bash",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next move +2 Enemy Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "chipaway": {
+    "name": "Chip Away",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Ignores Disadvantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "crushclaw": {
+    "name": "Crush Claw",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "doubleedge": {
+    "name": "Double Edge",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Deals 1 damage to self on 6+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "encore": {
+    "name": "Encore",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Priority: your opponent selects the move he used last if possible."
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "fakeout": {
+    "name": "Fake Out",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch, only usable on first turn"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "protect": {
+    "name": "Protect",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Enemy Triple Disadvantage, Recharge"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "slam": {
+    "name": "Slam",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Extra damage on 6+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "swagger": {
+    "name": "Swagger",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse on 2+",
+      "Enemy +2 next"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "extremespeed": {
+    "name": "Extreme Speed",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "2D4",
+    "effects": [
+      "Advantage",
+      "Win Tie"
+    ],
+    "minimum": 5.0,
+    "maximum": 11.0,
+    "expected": 8.0
+  },
+  "lastresort": {
+    "name": "Last Resort",
+    "type": "Normal",
+    "power": 6.0,
+    "dice": "1D6",
+    "effects": [
+      "Only usable at 1 HP.",
+      "Recharge"
+    ],
+    "minimum": 7.0,
+    "maximum": 12.0,
+    "expected": 9.5
+  },
+  "takedown": {
+    "name": "Takedown",
+    "type": "Normal",
+    "power": 6.0,
+    "dice": "1D6",
+    "effects": [
+      "Damage self by 1 on 6+"
+    ],
+    "minimum": 7.0,
+    "maximum": 12.0,
+    "expected": 9.5
+  },
+  "barrage": {
+    "name": "Barrage",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "horndrill": {
+    "name": "Horn Drill",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "hyperfang": {
+    "name": "Hyper Fang",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "megakick": {
+    "name": "Mega Kick",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "boomburst": {
+    "name": "Boomburst",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "constrict": {
+    "name": "Constrict",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "copycat": {
+    "name": "Copycat",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "crushgrip": {
+    "name": "Crush Grip",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "double-edge": {
+    "name": "Double-Edge",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "echoedvoice": {
+    "name": "Echoed Voice",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "endure": {
+    "name": "Endure",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "flail": {
+    "name": "Flail",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "headcharge": {
+    "name": "Head Charge",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "hyperdrill": {
+    "name": "Hyper Drill",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "judgement": {
+    "name": "Judgement",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lock-on": {
+    "name": "Lock-On",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "rapidspin": {
+    "name": "Rapid Spin",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "return": {
+    "name": "Return",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "round": {
+    "name": "Round",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tailslap": {
+    "name": "Tail Slap",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sonicboom": {
+    "name": "Sonic Boom",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "uproar": {
+    "name": "Uproar",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "substitute": {
+    "name": "Substitute",
+    "type": "Normal",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "minimize": {
+    "name": "Minimize",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "rage": {
+    "name": "Rage",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "screech": {
+    "name": "Screech",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "spikecannon": {
+    "name": "Spike Cannon",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "swordsdance": {
+    "name": "Swords Dance",
+    "type": "Normal",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "helpinghand": {
+    "name": "Helping Hand",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: Super Red Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "shellsmash": {
+    "name": "Shell Smash",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +1 Power and Super Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "workup": {
+    "name": "Work Up",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +2 Power",
+      "Lvl 6+: (Next: Advantage)"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "quickattack": {
+    "name": "Quick Attack",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Tie"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "hyperbeam": {
+    "name": "Hyper Beam",
+    "type": "Normal",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "growl": {
+    "name": "Growl",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "covet": {
+    "name": "Covet",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Disables Items & Abilities on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "splash": {
+    "name": "Splash",
+    "type": "Normal",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "supersonic": {
+    "name": "Supersonic",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(1) on 3+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "furyswipes": {
+    "name": "Fury Swipes",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "2D4",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 9.0,
+    "expected": 6.0
+  },
+  "conversion": {
+    "name": "Conversion",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: Super Red Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "guillotine": {
+    "name": "Guillotine",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Instakill on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "sing": {
+    "name": "Sing",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Sleep on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "present": {
+    "name": "Present",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "All Effects on 6+: Trap; Heal Enemy; Recover; Extra Damage; Recoil; Loot"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "vicegrip": {
+    "name": "Vice Grip",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Trap on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "sharpen": {
+    "name": "Sharpen",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: Super Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "eggbomb": {
+    "name": "Egg Bomb",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "glare": {
+    "name": "Glare",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 3+",
+      "Trap on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "gigaimpact": {
+    "name": "Giga Impact",
+    "type": "Normal",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse (4) on 6+",
+      "Next on 4+: 0 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "thrash": {
+    "name": "Thrash",
+    "type": "Normal",
+    "power": 6.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(2) self on 5+"
+    ],
+    "minimum": 7.0,
+    "maximum": 12.0,
+    "expected": 9.5
+  },
+  "superfang": {
+    "name": "Super Fang",
+    "type": "Normal",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = Opponent's level halfed (Rounded Up)",
+      "Advantage on 4+"
+    ]
+  },
+  "technoblast": {
+    "name": "Techno Blast",
+    "type": "Normal",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Type change on d4 (Electric/Fire/Ice/Water)"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "batonpass": {
+    "name": "Baton Pass",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Switch on 3+",
+      "Next: Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "tailwhip": {
+    "name": "Tail Whip",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "wrap": {
+    "name": "Wrap",
+    "type": "Normal",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Additional 1d4 on 4+",
+      "Trap on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "disable": {
+    "name": "Disable",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Enemy Recharge on 3+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "explosion": {
+    "name": "Explosion",
+    "type": "Normal",
+    "power": 6.0,
+    "dice": "1D6",
+    "effects": [
+      "User Faints! Extra damage! Extra damage if opponent was beat by a value of 5+"
+    ],
+    "minimum": 7.0,
+    "maximum": 12.0,
+    "expected": 9.5
+  },
+  "smokescreen": {
+    "name": "Smokescreen",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Red Disadvantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "triattack": {
+    "name": "Tri Attack",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 6+",
+      "Burn on 6+",
+      "Freeze on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "selfdestruct": {
+    "name": "Self Destruct",
+    "type": "Normal",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "User Faints! Extra damage! Extra damage if opponent was beat by a value of 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "mimic": {
+    "name": "Mimic",
+    "type": "Normal",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "Choose an opponent's move. Mimic gets replaced with that move for the rest of the battle or until you switch out."
+    ]
+  },
+  "transform": {
+    "name": "Transform",
+    "type": "Normal",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Transform into your Opponent."
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "bind": {
+    "name": "Bind",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Additional 1d4 on 4+",
+      "Trap on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "payday": {
+    "name": "Pay Day",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Loot on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "dizzypunch": {
+    "name": "Dizzy Punch",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Confuse (2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "metronome": {
+    "name": "Metronome",
+    "type": "Normal",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "Reveal the top card of the TM deck. You use that move."
+    ]
+  },
+  "sketch": {
+    "name": "Sketch",
+    "type": "Normal",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "On 2+: Choose an opponent's move. Sketch gets replaced with that move for the rest of the game."
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "slash": {
+    "name": "Slash",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "scratch": {
+    "name": "Scratch",
+    "type": "Normal",
+    "power": 0.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage on 4+"
+    ],
+    "minimum": 1.0,
+    "maximum": 8.0,
+    "expected": 4.5
+  },
+  "focusenergy": {
+    "name": "Focus Energy",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "stomp": {
+    "name": "Stomp",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "defensecurl": {
+    "name": "Defense Curl",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "leer": {
+    "name": "Leer",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Opponent Next on 3+: -1 Power"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "bodyslam": {
+    "name": "Body Slam",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "tackle": {
+    "name": "Tackle",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D4",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 6.0,
+    "expected": 4.5
+  },
+  "headbutt": {
+    "name": "Headbutt",
+    "type": "Normal",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "tonguetwister": {
+    "name": "Tongue Twister",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Advantage",
+      "Trap on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "yawn": {
+    "name": "Yawn",
+    "type": "Normal",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Next: Sleep 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "bigyawn": {
+    "name": "Big Yawn",
+    "type": "Normal",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Next: Sleep 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "pound": {
+    "name": "Pound",
+    "type": "Normal ",
+    "power": 3.0,
+    "dice": "1D4",
+    "effects": [
+      "Advantage on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 7.0,
+    "expected": 5.5
+  },
+  "razorwind": {
+    "name": "Razor Wind",
+    "type": "Normal ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +2 Power and (Super Red Advantage OR Extra Damage on 6+)"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "relicsong": {
+    "name": "Relic Song",
+    "type": "Normal ",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Sleep on 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "hypervoice": {
+    "name": "Hyper Voice",
+    "type": "Normal ",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Advantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "recover": {
+    "name": "Recover",
+    "type": "Normal ",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 4+",
+      "Double Recover 4+; 4+",
+      "Double Recharge"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "toxiczone": {
+    "name": "Toxic Zone",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 4+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "acid": {
+    "name": "Acid",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Confuse (2) on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "poisonfang": {
+    "name": "Poison Fang",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 6+",
+      "Flinch on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "poisonpowder": {
+    "name": "Poison Powder",
+    "type": "Poison",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 2+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "smog": {
+    "name": "Smog",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Poison on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "toxicspikes": {
+    "name": "Toxic Spikes",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Poison on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "belch": {
+    "name": "Belch",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "If Pokemon consumed berry: +3 this combat"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "poisontail": {
+    "name": "Poison Tail",
+    "type": "Poison",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 3+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "toxinretention": {
+    "name": "Toxin Retention",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "acidrain": {
+    "name": "Acid Rain",
+    "type": "Poison",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "aciddownpour": {
+    "name": "Acid Downpour",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "banefulbunker": {
+    "name": "Baneful Bunker",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "barbbarrage": {
+    "name": "Barb Barrage",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "coil": {
+    "name": "Coil",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "direclaw": {
+    "name": "Dire Claw",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "malignantchain": {
+    "name": "Malignant Chain",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "venomdrench": {
+    "name": "Venom Drench",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "toxicthread": {
+    "name": "Toxic Thread",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "stickyooze": {
+    "name": "Sticky Ooze",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mortalspin": {
+    "name": "Mortal Spin",
+    "type": "Poison",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "trashblast": {
+    "name": "Trash Blast",
+    "type": "Poison",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "sludge": {
+    "name": "Sludge",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "oldvenoshock": {
+    "name": "Old Venoshock",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "If opponent is poisoned: +2 Power",
+      "lvl 6+: +2 Power => +3 Power"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "venoshock": {
+    "name": "Venoshock",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "If opponent is poisoned: +2 Power",
+      "Poison on 6+",
+      "Extra Damage on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "clearsmog": {
+    "name": "Clear Smog",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "corrosivegas": {
+    "name": "Corrosive Gas",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Advantage",
+      "Super Effective against Steel"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "poisonram": {
+    "name": "Poison Ram",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Poison on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "venombite": {
+    "name": "Venom Bite",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Poison on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "noxiousgas": {
+    "name": "Noxious Gas",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Extra damage on 6+",
+      "Poison on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "miasma": {
+    "name": "Miasma",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse (2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "stench": {
+    "name": "Stench",
+    "type": "Poison",
+    "power": 4.0,
+    "dice": "1D4",
+    "effects": [
+      "Paralyze on 4+"
+    ],
+    "minimum": 5.0,
+    "maximum": 8.0,
+    "expected": 6.5
+  },
+  "sludgebomb": {
+    "name": "Sludge Bomb",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "sludgewave": {
+    "name": "Sludge Wave",
+    "type": "Poison",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 4+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "toxic": {
+    "name": "Toxic",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 2+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "acidspray": {
+    "name": "Acid Spray",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "crosspoison": {
+    "name": "Cross Poison",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Poison on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "gastroacid": {
+    "name": "Gastro Acid",
+    "type": "Poison",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +2 Power and Super Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "gunkshot": {
+    "name": "Gunk Shot",
+    "type": "Poison",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 4+",
+      "Next on 4+: -3 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "poisonjab": {
+    "name": "Poison Jab",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Poison on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "venomstab": {
+    "name": "Venom Stab",
+    "type": "Poison ",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Advantage on 4+",
+      "Poison on 4+"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "acidarmor": {
+    "name": "Acid Armor",
+    "type": "Poison ",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "acidsplash": {
+    "name": "Acid Splash",
+    "type": "Poison ",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Red Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "neurotoxin": {
+    "name": "Neurotoxin",
+    "type": "Poison ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Trap on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "poisonsting": {
+    "name": "Poison Sting",
+    "type": "Poison ",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Poison on 5+"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "oozeblast": {
+    "name": "Ooze Blast",
+    "type": "Poison ",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 4+",
+      "Poison on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "vicioussting": {
+    "name": "Vicious Sting",
+    "type": "Poison",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Poison on 5+ OR Extra DMG on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "psyzone": {
+    "name": "Psy Zone",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confusion (1) on 4+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "stargaze": {
+    "name": "Stargaze",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "lightscreen": {
+    "name": "Light Screen",
+    "type": "Psychic",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Next: Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "reflect": {
+    "name": "Reflect",
+    "type": "Psychic",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "calmmind": {
+    "name": "Calm Mind",
+    "type": "Psychic",
+    "power": 1.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage",
+      "Next: +1  PWR  & Advantage/Red Advantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 7.0,
+    "expected": 4.5
+  },
+  "magiccoat": {
+    "name": "Magic Coat",
+    "type": "Psychic",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Copy your enemies special effects on 2+."
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "extrasensory": {
+    "name": "Extrasensory",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "tailbite": {
+    "name": "Tail Bite",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 6+",
+      "Confusion on 6+",
+      "Also Dark Type"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "mysticmash": {
+    "name": "Mystic Mash",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "dreameater": {
+    "name": "Dream Eater",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "eeriespell": {
+    "name": "Eerie Spell",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "expandingforce": {
+    "name": "Expanding Force",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "freezingglare": {
+    "name": "Freezing Glare",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "supernova": {
+    "name": "Supernova",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "gravity": {
+    "name": "Gravity",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "healpulse": {
+    "name": "Heal Pulse",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "imprison": {
+    "name": "Imprison",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "luminacrash": {
+    "name": "Lumina Crash",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "magicpowder": {
+    "name": "Magic Powder",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mindstorm": {
+    "name": "Mindstorm",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "meditate": {
+    "name": "Meditate",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "miracleeye": {
+    "name": "Miracle Eye",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "mysticalpower": {
+    "name": "Mystical Power",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "prismaticlaser": {
+    "name": "Prismatic Laser",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "psyblade": {
+    "name": "Psyblade",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "psychicnoise": {
+    "name": "Psychic Noise",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "psychoboost": {
+    "name": "Psycho Boost",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "telekinesis": {
+    "name": "Telekinesis",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "twinbeam": {
+    "name": "Twin Beam",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lunardance": {
+    "name": "Lunar Dance",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "lunarblessing": {
+    "name": "Lunar Blessing",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "psionicsmash": {
+    "name": "Psionic Smash",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "psychicfangs": {
+    "name": "Psychic Fangs",
+    "type": "Psychic",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "cometpunch": {
+    "name": "Comet Punch",
+    "type": "Psychic",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Confuse (2) on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "rest&snore": {
+    "name": "Rest & Snore",
+    "type": "Psychic",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Recover 1",
+      "Cleanse all Status then sleep (1 Turn)",
+      "Gain +2 while Asleep"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "rest": {
+    "name": "Rest",
+    "type": "Psychic",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Self Sleep",
+      "Tripple Recover on 2+, 4+, 6+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "snore": {
+    "name": "Snore",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Super Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "teleport": {
+    "name": "Teleport",
+    "type": "Psychic",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "barrier": {
+    "name": "Barrier",
+    "type": "Psychic",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "amnesia": {
+    "name": "Amnesia",
+    "type": "Psychic",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "kinesis": {
+    "name": "Kinesis",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: Super Red Advantage OR Super Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "psychocut": {
+    "name": "Psycho Cut",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "mirrorcoat": {
+    "name": "Mirror Coat",
+    "type": "Psychic",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = Opponent's Power (including all Boni except LVL)",
+      "Disadvantage on 3+"
+    ]
+  },
+  "futuresight": {
+    "name": "Future Sight",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: +2 Power and Advantage and Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "hypnosis": {
+    "name": "Hypnosis",
+    "type": "Psychic",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Sleep on 4+"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "psychic": {
+    "name": "Psychic",
+    "type": "Psychic",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Enemy Red Disadvantage at 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "psywave": {
+    "name": "Psywave",
+    "type": "Psychic",
+    "power": 0.0,
+    "dice": "2D6",
+    "effects": [
+      "Confuse(1) on 3+"
+    ],
+    "minimum": 2.0,
+    "maximum": 12.0,
+    "expected": 7.0
+  },
+  "agility": {
+    "name": "Agility",
+    "type": "Psychic",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Next: Red Advantage and Super Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "psyshock": {
+    "name": "Psyshock",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "zenheadbutt": {
+    "name": "Zen Headbutt",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "confusion": {
+    "name": "Confusion",
+    "type": "Psychic",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(2) on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "psybeam": {
+    "name": "Psybeam",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "mentalarmor": {
+    "name": "Mental Armor",
+    "type": "Psychic",
+    "power": 3.0,
+    "dice": "2D4",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 11.0,
+    "expected": 8.0
+  },
+  "disorient": {
+    "name": "Disorient",
+    "type": "Psychic ",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Trap on 4+",
+      "Confuse (2) on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "psykiss": {
+    "name": "Psykiss",
+    "type": "Psychic ",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Confuse (2) on 6+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "hypnotize": {
+    "name": "Hypnotize",
+    "type": "Psychic ",
+    "power": 4.0,
+    "dice": "1D4",
+    "effects": [
+      "Sleep on 4+"
+    ],
+    "minimum": 5.0,
+    "maximum": 8.0,
+    "expected": 6.5
+  },
+  "cosmicpower": {
+    "name": "Cosmic Power",
+    "type": "Psychic ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "mysticbeam": {
+    "name": "Mystic Beam",
+    "type": "Psychic ",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Extra Damage on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "rockzone": {
+    "name": "Rock Zone",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage on 4+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "rockpolish": {
+    "name": "Rock Polish",
+    "type": "Rock",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [
+      "Next move +2"
+    ],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "crystalwave": {
+    "name": "Crystal Wave",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "rocksolid": {
+    "name": "Rock Solid",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "continentalcrush": {
+    "name": "Continental Crush",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "diamondstorm": {
+    "name": "Diamond Storm",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "meteorbeam": {
+    "name": "Meteor Beam",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "saltcure": {
+    "name": "Salt Cure",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "smackdown": {
+    "name": "Smack Down",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "stealthrock": {
+    "name": "Stealth Rock",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "wideguard": {
+    "name": "Wide Guard",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "volcalith": {
+    "name": "Volcalith",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "consolidate": {
+    "name": "Consolidate",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "crystallize": {
+    "name": "Crystallize",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "gravelgatling": {
+    "name": "Gravel Gatling",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tarshot": {
+    "name": "Tar Shot",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "rocktumble": {
+    "name": "Rock Tumble",
+    "type": "Rock",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "ancientpower": {
+    "name": "Ancient Power",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage on 4+",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "crystalbarrier": {
+    "name": "Crystal Barrier",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Total Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "strength": {
+    "name": "Strength",
+    "type": "Rock",
+    "power": 0.0,
+    "dice": "1D10",
+    "effects": [],
+    "minimum": 1.0,
+    "maximum": 10.0,
+    "expected": 5.5
+  },
+  "accelerock": {
+    "name": "Accelerock",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Ties"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "cementslam": {
+    "name": "Cement Slam",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "runebeam": {
+    "name": "Rune Beam",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "rollout": {
+    "name": "Rollout",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Stacking Power (0/+1/+2/+3/0)"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "pebbletoss": {
+    "name": "Pebble Toss",
+    "type": "Rock",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "stoneshard": {
+    "name": "Stone Shard",
+    "type": "Rock",
+    "power": 4.0,
+    "dice": "1D4",
+    "effects": [],
+    "minimum": 5.0,
+    "maximum": 8.0,
+    "expected": 6.5
+  },
+  "mineralblast": {
+    "name": "Mineral Blast",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "tectonicrage": {
+    "name": "Tectonic Rage",
+    "type": "Rock",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Next on 4+: -3 Power"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "rockslide": {
+    "name": "Rock Slide",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "rocktomb": {
+    "name": "Rock Tomb",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "rockblast": {
+    "name": "Rock Blast",
+    "type": "Rock",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "rockthrow": {
+    "name": "Rock Throw",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "rockwrecker": {
+    "name": "Rock Wrecker",
+    "type": "Rock",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "powergem": {
+    "name": "Power Gem",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "headsmash": {
+    "name": "Head Smash",
+    "type": "Rock",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recoil on 6+"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "gravalanche": {
+    "name": "Gravalanche",
+    "type": "Rock",
+    "power": 2.0,
+    "dice": "2D4",
+    "effects": [
+      "Advantage on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 10.0,
+    "expected": 7.0
+  },
+  "rockfall": {
+    "name": "Rockfall",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "stoneedge": {
+    "name": "Stone Edge",
+    "type": "Rock",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "stoneaxe": {
+    "name": "Stone Axe",
+    "type": "Rock",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Super Advantage"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "spikezone": {
+    "name": "Spike Zone",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Extra Damage on 6+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "mirrorshot": {
+    "name": "Mirror Shot",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "makeitrain": {
+    "name": "Make It Rain",
+    "type": "Steel",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Total Disadvantage",
+      "Loot on 6+",
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "razoredge": {
+    "name": "Razor Edge",
+    "type": "Steel",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "meltdown": {
+    "name": "Meltdown",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Steel & Fire Move"
+    ]
+  },
+  "heavyslam": {
+    "name": "Heavy Slam",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "steelspike": {
+    "name": "Steel Spike",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "metalburst": {
+    "name": "Metal Burst",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "anchorshot": {
+    "name": "Anchor Shot",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "doubleironbash": {
+    "name": "Double Iron Bash",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "geargrind": {
+    "name": "Gear Grind",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "hardpress": {
+    "name": "Hard Press",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "spikes": {
+    "name": "Spikes",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "shiftgear": {
+    "name": "Shift Gear",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "spinout": {
+    "name": "Spin Out",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "steelroller": {
+    "name": "Steel Roller",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "sunsteelstrike": {
+    "name": "Sunsteel Strike",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "alloybarrier": {
+    "name": "Alloy Barrier",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "oreblast": {
+    "name": "Ore Blast",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "electromagnet": {
+    "name": "Electromagnet",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Steel & Electric Move"
+    ]
+  },
+  "steelbeam": {
+    "name": "Steel Beam",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "roughgrit": {
+    "name": "Rough Grit",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "alloybeam": {
+    "name": "Alloy Beam",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "gyroball": {
+    "name": "Gyro Ball",
+    "type": "Steel",
+    "power": "X",
+    "dice": "1D6",
+    "effects": [
+      "X = User's Level halfed (Rounded Up)"
+    ]
+  },
+  "knifeedge": {
+    "name": "Knife Edge",
+    "type": "Steel",
+    "power": 1.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 6+"
+    ],
+    "minimum": 2.0,
+    "maximum": 9.0,
+    "expected": 5.5
+  },
+  "magnetbomb": {
+    "name": "Magnet Bomb",
+    "type": "Steel",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "king'sshield": {
+    "name": "King's Shield",
+    "type": "Steel",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage",
+      "Recharge"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "bulletpunch": {
+    "name": "Bullet Punch",
+    "type": "Steel",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Ties"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "meteormash": {
+    "name": "Meteor Mash",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "On 5+: All your moves gain +1 until you faint or switch out. (Doesn't Stack)"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "autotomize": {
+    "name": "Autotomize",
+    "type": "Steel",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "tri-cannon": {
+    "name": "Tri-Cannon",
+    "type": "Steel",
+    "power": 0.0,
+    "dice": "2D4; 1D8",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 16.0,
+    "expected": 9.5
+  },
+  "girdersmack": {
+    "name": "Girder Smack",
+    "type": "Steel",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Paralyze on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "ironhead": {
+    "name": "Iron Head",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "corkscrew": {
+    "name": "Corkscrew",
+    "type": "Steel",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "irontail": {
+    "name": "Iron Tail",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "steelwing": {
+    "name": "Steel Wing",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Disadvantage on 4+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "smartstrike": {
+    "name": "Smart Strike",
+    "type": "Steel",
+    "power": 5.0,
+    "dice": "1D4",
+    "effects": [
+      "Super Advantage"
+    ],
+    "minimum": 6.0,
+    "maximum": 9.0,
+    "expected": 7.5
+  },
+  "metalclaw": {
+    "name": "Metal Claw",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "flashcannon": {
+    "name": "Flash Cannon",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Red Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "irondefense": {
+    "name": "Iron Defense",
+    "type": "Steel",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "shelter": {
+    "name": "Shelter",
+    "type": "Steel",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage",
+      "Next: Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "bastion": {
+    "name": "Bastion",
+    "type": "Steel",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Full Disadvantages",
+      "Next: Full Disadvantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "gigatonhammer": {
+    "name": "Gigaton Hammer",
+    "type": "Steel",
+    "power": 6.0,
+    "dice": "1D4",
+    "effects": [
+      "Advantage",
+      "Recharge"
+    ],
+    "minimum": 7.0,
+    "maximum": 10.0,
+    "expected": 8.5
+  },
+  "rainzone": {
+    "name": "Rain Zone",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Cleanse on 5+",
+      "Field Effect on 3+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "whirlpool": {
+    "name": "Whirlpool",
+    "type": "Water",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "brine": {
+    "name": "Brine",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Gain 1 Attack Bonus for each HP your opponent is below his maximum."
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "riptide": {
+    "name": "Riptide",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Flinch on 6+",
+      "Win Ties"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "rushingtide": {
+    "name": "Rushing Tide",
+    "type": "Water",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "hydrovortex": {
+    "name": "Hydro Vortex",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "2D4",
+    "effects": [
+      "Cleanse on 5+",
+      "Trap on 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 11.0,
+    "expected": 8.0
+  },
+  "lifedew": {
+    "name": "Life Dew",
+    "type": "Water",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "hydrate": {
+    "name": "Hydrate",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "aquacutter": {
+    "name": "Aqua Cutter",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "aquastep": {
+    "name": "Aqua Step",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "bouncybubble": {
+    "name": "Bouncy Bubble",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "chillingwater": {
+    "name": "Chilling Water",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "dive": {
+    "name": "Dive",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "fishiousrend": {
+    "name": "Fishious Rend",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "hydrosteam": {
+    "name": "Hydro Steam",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "jetpunch": {
+    "name": "Jet Punch",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "muddywater": {
+    "name": "Muddy Water",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Water & Ground Move"
+    ]
+  },
+  "raindance": {
+    "name": "Rain Dance",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "soak": {
+    "name": "Soak",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "waterpledge": {
+    "name": "Water Pledge",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "waterspout": {
+    "name": "Water Spout",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "wavecrash": {
+    "name": "Wave Crash",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "surgingstrikes": {
+    "name": "Surging Strikes",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "watershuriken": {
+    "name": "Water Shuriken",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": []
+  },
+  "steamcloud": {
+    "name": "Steam Cloud",
+    "type": "Water",
+    "power": "-",
+    "dice": "-",
+    "effects": []
+  },
+  "geyser": {
+    "name": "Geyser",
+    "type": "Water",
+    "power": null,
+    "dice": null,
+    "effects": [
+      "Water & Fire Type"
+    ]
+  },
+  "scald": {
+    "name": "Scald",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "surf": {
+    "name": "Surf",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "crabhammer": {
+    "name": "Crab Hammer",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Ignores Disadvantage",
+      "Trap on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "steameruption": {
+    "name": "Steam Eruption",
+    "type": "Water",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Burn on 5+"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "foamburst": {
+    "name": "Foam Burst",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D8",
+    "effects": [
+      "Cleanse on 5+",
+      "Confuse (2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 11.0,
+    "expected": 7.5
+  },
+  "finslap": {
+    "name": "Fin Slap",
+    "type": "Water",
+    "power": 0.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 1.0,
+    "maximum": 6.0,
+    "expected": 3.5
+  },
+  "cleansingwave": {
+    "name": "Cleansing Wave",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D8",
+    "effects": [
+      "Cleanse on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 10.0,
+    "expected": 6.5
+  },
+  "clamp": {
+    "name": "Clamp",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D4",
+    "effects": [
+      "Additional 1d4 on 4+",
+      "Trap on 4+"
+    ],
+    "minimum": 3.0,
+    "maximum": 6.0,
+    "expected": 4.5
+  },
+  "razorshell": {
+    "name": "Razor Shell",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage",
+      "Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "aquatail": {
+    "name": "Aqua Tail",
+    "type": "Water",
+    "power": 4.0,
+    "dice": "1D6",
+    "effects": [
+      "Advantage"
+    ],
+    "minimum": 5.0,
+    "maximum": 10.0,
+    "expected": 7.5
+  },
+  "aquaring": {
+    "name": "Aqua Ring",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Cleanse on 4+",
+      "Recover on 6+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "withdraw": {
+    "name": "Withdraw",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Disadvantage"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "flipturn": {
+    "name": "Flip Turn",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Cleanse on 5+",
+      "Switch on 2+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "watergun": {
+    "name": "Water Gun",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "liquidation": {
+    "name": "Liquidation",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "hydrocannon": {
+    "name": "Hydro Cannon",
+    "type": "Water",
+    "power": 5.0,
+    "dice": "1D6",
+    "effects": [
+      "Recharge"
+    ],
+    "minimum": 6.0,
+    "maximum": 11.0,
+    "expected": 8.5
+  },
+  "stormsurge": {
+    "name": "Stormsurge",
+    "type": "Water",
+    "power": 0.0,
+    "dice": "3D4",
+    "effects": [
+      "Cleanse on 5+"
+    ],
+    "minimum": 3.0,
+    "maximum": 12.0,
+    "expected": 7.5
+  },
+  "bubblebeam": {
+    "name": "Bubble Beam",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Red Disadvantage",
+      "Cleanse on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "bubble": {
+    "name": "Bubble",
+    "type": "Water",
+    "power": 0.0,
+    "dice": "2D4",
+    "effects": [
+      "Cleanse on 5+"
+    ],
+    "minimum": 2.0,
+    "maximum": 8.0,
+    "expected": 5.0
+  },
+  "aquajet": {
+    "name": "Aqua Jet",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Win Tie"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "hydropump": {
+    "name": "Hydro Pump",
+    "type": "Water",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "On 3+: +2 Power"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "spout": {
+    "name": "Spout",
+    "type": "Water",
+    "power": 2.0,
+    "dice": "1D6",
+    "effects": [
+      "Super Disadvantage",
+      "Cleanse on 6+"
+    ],
+    "minimum": 3.0,
+    "maximum": 8.0,
+    "expected": 5.5
+  },
+  "waterfall": {
+    "name": "Waterfall",
+    "type": "Water ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Flinch on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  },
+  "waterpulse": {
+    "name": "Water Pulse",
+    "type": "Water ",
+    "power": 3.0,
+    "dice": "1D6",
+    "effects": [
+      "Confuse(2) on 5+"
+    ],
+    "minimum": 4.0,
+    "maximum": 9.0,
+    "expected": 6.5
+  }
+}

@@ -40,6 +40,7 @@
     },
     "town": {
       "name": "Viridian City",
+      "rivalColor": "Pink",
       "label": "Pokémon Center",
       "kind": "town",
       "point": [
@@ -88,6 +89,8 @@
     },
     "pewter": {
       "name": "Pewter City",
+      "gymTeam": 1,
+      "rivalColor": "Green",
       "label": "Pokémon Center",
       "kind": "town",
       "point": [
