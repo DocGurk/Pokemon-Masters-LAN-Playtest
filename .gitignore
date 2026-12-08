@@ -1,0 +1,16 @@
+# Local source artwork and map images
+/assets/pokemon/
+/assets/trainer-art/
+/assets/chip-icons/
+/assets/maps/
+
+# Compiled images. The LAN game loads the JSON catalogs separately.
+/assets/chips/*
+!/assets/chips/chips.json
+/assets/chips-rebuilt/*
+!/assets/chips-rebuilt/chips.json
+/assets/trainers/*
+!/assets/trainers/trainers.json
+
+__pycache__/
+*.py[cod]

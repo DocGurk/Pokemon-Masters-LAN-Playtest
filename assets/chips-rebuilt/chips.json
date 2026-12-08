@@ -1,0 +1,37 @@
+{
+  "0001-bulbasaur": {
+    "number": 1,
+    "name": "Bulbasaur",
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "moves": [
+      [
+        "Absorb",
+        "Grass",
+        1.0,
+        "1D8",
+        [
+          "Recover on 6+"
+        ]
+      ],
+      [
+        "Tackle",
+        "Normal",
+        2.0,
+        "1D4",
+        [
+          "Advantage"
+        ]
+      ]
+    ],
+    "level": 1.0,
+    "catch": "3+",
+    "tier": "Pink",
+    "evolution": "Evolves to Ivysaur  ·  2",
+    "file": "0001-bulbasaur.png",
+    "portrait": "bulbasaur",
+    "hash": "6fdc411dffe87562b101e72b9dd28d8cd5a1924e5bb5259076f5d9a67b11c6d5"
+  }
+}

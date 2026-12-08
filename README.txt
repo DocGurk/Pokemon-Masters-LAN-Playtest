@@ -1,0 +1,54 @@
+Pokémon Masters playtest
+
+Extract the ZIP. Run from the extracted folder with Python 3.10+.
+
+Password-protected internet playtest
+
+1. Point a DNS name such as playtest.example.com at the host's public
+   address. If behind a router, forward TCP 80 and 443 to the Caddy host.
+   Keep port 8000 local.
+2. Install Caddy 2.8+ and run caddy hash-password. Enter a unique password
+   at its prompt. In Caddyfile, replace playtest.example.com with your DNS
+   name and REPLACE_WITH_PASSWORD_HASH with the output. The example
+   username is playtester.
+3. In one terminal run:
+
+       py playtest_server.py --players 2
+
+4. In a separate terminal run:
+
+       caddy validate --config Caddyfile --adapter caddyfile
+       caddy run --config Caddyfile --adapter caddyfile
+
+5. Everyone opens https://your-dns-name/, signs in with the username and
+   password, then enters the room code printed by Python. The HTTPS
+   password covers the page, assets, and room API.
+
+Direct LAN playtest
+
+For a private LAN session without the Caddy proxy, run:
+
+    py playtest_server.py --bind 0.0.0.0 --players 2
+
+Other players open http://<host LAN IP>:8000/. The --players option accepts
+2, 3, or 4. Use python or python3 if your system uses that command.
+
+Map and session behavior
+
+This bundle uses the latest supplied 68-location map. Copy
+viridian_forest.jpg into assets/maps/ for the forest background.
+Without that image, forest routes and tiles still appear on a grid.
+To update the map, replace map-layout.json before starting a room.
+
+The LAN game reads the compiled Pokémon and trainer catalogs from
+assets/chips/chips.json and assets/trainers/trainers.json at startup.
+The map's existing team values 0 and 1 select Bugcatcher and Falkner.
+A custom map can also use a team string in the form
+sheet / category / trainer, using the fields from the trainer catalog.
+
+Each browser controls its own trainer and rolls locally. Other players'
+map positions and battle indicators sync. Trainers take independent
+turns against existing encounters. The password controls who can join
+the playtest. Players with access run their own game logic in their
+browser. Refresh the same tab to reclaim your trainer. Stopping the
+Python host clears the room and progress.

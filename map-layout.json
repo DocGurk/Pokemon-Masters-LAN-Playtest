@@ -1,0 +1,970 @@
+{
+  "version": 1,
+  "size": [
+    2048,
+    1448
+  ],
+  "locations": {
+    "camp": {
+      "name": "Pallet Town",
+      "label": "Starter camp",
+      "kind": "camp",
+      "point": [
+        491,
+        943
+      ]
+    },
+    "meadow": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "point": [
+        521,
+        821
+      ],
+      "pool": [
+        "Pidgey",
+        "Caterpie"
+      ]
+    },
+    "creek": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "point": [
+        499,
+        753
+      ],
+      "pool": [
+        "Pidgey",
+        "Weedle"
+      ]
+    },
+    "town": {
+      "name": "Viridian City",
+      "label": "Pokémon Center",
+      "kind": "town",
+      "point": [
+        511,
+        686
+      ]
+    },
+    "route2": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "point": [
+        483,
+        598
+      ],
+      "pool": [
+        "Pidgey",
+        "Caterpie",
+        "Weedle"
+      ]
+    },
+    "woods": {
+      "label": "Event draw",
+      "kind": "event",
+      "point": [
+        466,
+        549
+      ]
+    },
+    "crossing": {
+      "label": "Bugcatcher",
+      "kind": "trainer",
+      "point": [
+        545,
+        464
+      ],
+      "team": 0
+    },
+    "forest": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "point": [
+        545,
+        421
+      ],
+      "poolColor": "Blue"
+    },
+    "pewter": {
+      "name": "Pewter City",
+      "label": "Pokémon Center",
+      "kind": "town",
+      "point": [
+        512,
+        318
+      ]
+    },
+    "gym": {
+      "label": "Falkner · Pewter Gym",
+      "kind": "gym",
+      "point": [
+        490,
+        257
+      ],
+      "team": 1
+    },
+    "route3": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "point": [
+        620,
+        316
+      ],
+      "pool": [
+        "Pidgey",
+        "Weedle"
+      ]
+    },
+    "hollow": {
+      "label": "Event draw",
+      "kind": "event",
+      "point": [
+        673,
+        320
+      ]
+    },
+    "foothills": {
+      "label": "Event draw",
+      "kind": "event",
+      "point": [
+        823,
+        298
+      ]
+    },
+    "moon": {
+      "name": "Mt. Moon",
+      "label": "Mt. Moon entrance",
+      "kind": "goal",
+      "point": [
+        869,
+        235
+      ]
+    },
+    "node-1": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        514,
+        872
+      ],
+      "poolColor": "Pink"
+    },
+    "node-2": {
+      "label": "Event draw",
+      "kind": "event",
+      "point": [
+        493,
+        789
+      ]
+    },
+    "node-3": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        466,
+        765
+      ],
+      "poolColor": "Pink"
+    },
+    "node-4": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        467,
+        812
+      ],
+      "poolColor": "Pink"
+    },
+    "node-5": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        415,
+        663
+      ],
+      "poolColor": "Pink"
+    },
+    "node-6": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        349,
+        659
+      ],
+      "poolColor": "Pink"
+    },
+    "node-7": {
+      "kind": "event",
+      "label": "Event draw",
+      "point": [
+        304,
+        664
+      ],
+      "poolColor": "Green"
+    },
+    "node-8": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        256,
+        662
+      ],
+      "poolColor": "Green"
+    },
+    "node-9": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        257,
+        707
+      ],
+      "poolColor": "Pink"
+    },
+    "node-10": {
+      "kind": "wild",
+      "label": "Wild encounter",
+      "point": [
+        369,
+        703
+      ],
+      "poolColor": "Pink"
+    },
+    "node-11": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        480,
+        520
+      ],
+      "target": "node-26"
+    },
+    "node-12": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        501,
+        549
+      ],
+      "poolColor": "Pink"
+    },
+    "node-13": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        548,
+        531
+      ]
+    },
+    "node-14": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        511,
+        394
+      ],
+      "poolColor": "Pink"
+    },
+    "node-15": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        480,
+        397
+      ]
+    },
+    "node-16": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        482,
+        423
+      ],
+      "target": "node-49"
+    },
+    "node-17": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        710,
+        320
+      ],
+      "poolColor": "Green"
+    },
+    "node-18": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        672,
+        292
+      ],
+      "poolColor": "Pink"
+    },
+    "node-19": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        715,
+        292
+      ],
+      "poolColor": "Pink"
+    },
+    "node-20": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        750,
+        317
+      ],
+      "poolColor": "Pink"
+    },
+    "node-21": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        832,
+        329
+      ]
+    },
+    "node-22": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        884,
+        327
+      ]
+    },
+    "node-23": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        879,
+        273
+      ]
+    },
+    "node-24": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        909,
+        238
+      ]
+    },
+    "node-25": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        1043,
+        879
+      ]
+    },
+    "node-26": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Viridian Forest",
+      "point": [
+        1043,
+        916
+      ],
+      "target": "node-11"
+    },
+    "node-27": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        959,
+        874
+      ],
+      "poolColor": "Pink"
+    },
+    "node-28": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        957,
+        790
+      ],
+      "poolColor": "Green"
+    },
+    "node-29": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Viridian Forest",
+      "point": [
+        1023,
+        794
+      ],
+      "team": 0
+    },
+    "node-30": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        889,
+        773
+      ],
+      "poolColor": "Green"
+    },
+    "node-31": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        887,
+        873
+      ]
+    },
+    "node-32": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        1121,
+        876
+      ]
+    },
+    "node-33": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        1120,
+        795
+      ],
+      "poolColor": "Pink"
+    },
+    "node-34": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        1168,
+        793
+      ]
+    },
+    "node-35": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        1174,
+        739
+      ],
+      "poolColor": "Pink"
+    },
+    "node-36": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        1172,
+        682
+      ]
+    },
+    "node-37": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Viridian Forest",
+      "point": [
+        1119,
+        733
+      ],
+      "team": 0
+    },
+    "node-38": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        1117,
+        681
+      ],
+      "poolColor": "Pink"
+    },
+    "node-39": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        1121,
+        606
+      ],
+      "poolColor": "Pink"
+    },
+    "node-40": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        1043,
+        607
+      ],
+      "poolColor": "Pink"
+    },
+    "node-41": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        1042,
+        657
+      ],
+      "poolColor": "Pink"
+    },
+    "node-42": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        988,
+        650
+      ],
+      "poolColor": "Pink"
+    },
+    "node-43": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        984,
+        556
+      ]
+    },
+    "node-44": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        934,
+        560
+      ],
+      "poolColor": "Pink"
+    },
+    "node-45": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        935,
+        622
+      ],
+      "poolColor": "Pink"
+    },
+    "node-46": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        934,
+        701
+      ],
+      "poolColor": "Pink"
+    },
+    "node-47": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        878,
+        700
+      ],
+      "poolColor": "Pink"
+    },
+    "node-48": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Viridian Forest",
+      "point": [
+        881,
+        638
+      ],
+      "poolColor": "Pink"
+    },
+    "node-49": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Viridian Forest",
+      "point": [
+        888,
+        577
+      ],
+      "target": "node-16"
+    },
+    "node-50": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        1168,
+        600
+      ]
+    },
+    "node-51": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        1163,
+        541
+      ]
+    },
+    "node-52": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Viridian Forest",
+      "point": [
+        1043,
+        543
+      ]
+    },
+    "node-53": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Viridian Forest",
+      "point": [
+        1087,
+        608
+      ],
+      "team": 0
+    },
+    "node-54": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Viridian Forest",
+      "point": [
+        982,
+        713
+      ],
+      "target": "town"
+    }
+  },
+  "roads": [
+    [
+      "camp",
+      "meadow"
+    ],
+    [
+      "creek",
+      "town"
+    ],
+    [
+      "town",
+      "route2"
+    ],
+    [
+      "route2",
+      "woods"
+    ],
+    [
+      "crossing",
+      "forest"
+    ],
+    [
+      "pewter",
+      "gym"
+    ],
+    [
+      "pewter",
+      "route3"
+    ],
+    [
+      "route3",
+      "hollow"
+    ],
+    [
+      "meadow",
+      "node-4"
+    ],
+    [
+      "node-3",
+      "node-4"
+    ],
+    [
+      "creek",
+      "node-3"
+    ],
+    [
+      "node-2",
+      "creek"
+    ],
+    [
+      "node-4",
+      "node-2"
+    ],
+    [
+      "node-5",
+      "town"
+    ],
+    [
+      "node-10",
+      "node-5"
+    ],
+    [
+      "node-5",
+      "node-6"
+    ],
+    [
+      "node-6",
+      "node-7"
+    ],
+    [
+      "node-7",
+      "node-8"
+    ],
+    [
+      "node-8",
+      "node-9",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-9",
+      "node-10"
+    ],
+    [
+      "route2",
+      "node-12"
+    ],
+    [
+      "node-12",
+      "node-11"
+    ],
+    [
+      "woods",
+      "node-11"
+    ],
+    [
+      "node-12",
+      "woods"
+    ],
+    [
+      "node-12",
+      "node-13",
+      {
+        "oneWay": false,
+        "badgePoints": 4
+      }
+    ],
+    [
+      "crossing",
+      "node-13"
+    ],
+    [
+      "node-14",
+      "pewter"
+    ],
+    [
+      "node-14",
+      "forest",
+      {
+        "oneWay": false,
+        "badgePoints": 4
+      }
+    ],
+    [
+      "node-16",
+      "node-15"
+    ],
+    [
+      "node-15",
+      "node-14"
+    ],
+    [
+      "hollow",
+      "node-18"
+    ],
+    [
+      "node-18",
+      "node-19"
+    ],
+    [
+      "node-19",
+      "node-20"
+    ],
+    [
+      "node-20",
+      "foothills"
+    ],
+    [
+      "node-17",
+      "node-19"
+    ],
+    [
+      "foothills",
+      "node-21"
+    ],
+    [
+      "node-21",
+      "node-22"
+    ],
+    [
+      "node-22",
+      "node-23"
+    ],
+    [
+      "node-23",
+      "moon"
+    ],
+    [
+      "moon",
+      "node-24"
+    ],
+    [
+      "node-24",
+      "node-23"
+    ],
+    [
+      "node-48",
+      "node-49"
+    ],
+    [
+      "node-48",
+      "node-47"
+    ],
+    [
+      "node-47",
+      "node-46"
+    ],
+    [
+      "node-46",
+      "node-45"
+    ],
+    [
+      "node-45",
+      "node-44"
+    ],
+    [
+      "node-44",
+      "node-43"
+    ],
+    [
+      "node-43",
+      "node-42"
+    ],
+    [
+      "node-42",
+      "node-41"
+    ],
+    [
+      "node-41",
+      "node-40"
+    ],
+    [
+      "node-40",
+      "node-52"
+    ],
+    [
+      "node-52",
+      "node-51"
+    ],
+    [
+      "node-51",
+      "node-50"
+    ],
+    [
+      "node-50",
+      "node-39"
+    ],
+    [
+      "node-39",
+      "node-38"
+    ],
+    [
+      "node-53",
+      "node-39"
+    ],
+    [
+      "node-53",
+      "node-40"
+    ],
+    [
+      "node-38",
+      "node-37"
+    ],
+    [
+      "node-38",
+      "node-36"
+    ],
+    [
+      "node-36",
+      "node-35"
+    ],
+    [
+      "node-35",
+      "node-34"
+    ],
+    [
+      "node-37",
+      "node-33"
+    ],
+    [
+      "node-34",
+      "node-33"
+    ],
+    [
+      "node-33",
+      "node-32"
+    ],
+    [
+      "node-32",
+      "node-25"
+    ],
+    [
+      "node-25",
+      "node-29"
+    ],
+    [
+      "node-29",
+      "node-28"
+    ],
+    [
+      "node-28",
+      "node-30"
+    ],
+    [
+      "node-27",
+      "node-28"
+    ],
+    [
+      "node-27",
+      "node-31"
+    ],
+    [
+      "node-27",
+      "node-25"
+    ],
+    [
+      "node-25",
+      "node-26"
+    ],
+    [
+      "node-54",
+      "node-46"
+    ]
+  ],
+  "bends": {},
+  "layerMaps": {
+    "Overworld": "map.jpg",
+    "Viridian Forest": "viridian_forest.jpg"
+  }
+}
