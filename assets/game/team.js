@@ -123,7 +123,7 @@ function renderMemberMoves(member,expanded){
   const {type,power,dice,effects,minimum,maximum,expected}=moveRollStats(member,name);
   const explanation=[dice+' · Power '+power,...effects].map(escapeChip).join('<br>');
   return '<tr><th scope="row">'+escapeChip(name)+'<br><small>'+escapeChip(type)+'</small></th>'+
-   '<td class="roll-number">'+expected+'</td><td class="roll-number">'+minimum+'–'+maximum+'</td><td>'+explanation+'</td></tr>';
+   '<td class="roll-number">'+escapeChip(expected)+'</td><td class="roll-number">'+escapeChip(minimum)+'–'+escapeChip(maximum)+'</td><td>'+explanation+'</td></tr>';
  }).join('');
  return '<details class="move-details"'+(expanded?' open':'')+'><summary>Moves</summary>'+
   '<p class="muted">Neutral attack rolls include level and current Burn. Range is the lowest to highest roll.</p>'+

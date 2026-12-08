@@ -51,6 +51,9 @@
 .compiled-chip-image{display:block;width:100%;height:auto;object-fit:contain;margin-inline:auto}
 .battle-side .compiled-chip-image{width:min(100%,310px);aspect-ratio:1}
 #game-tabs{scroll-margin-top:8px}
+#lan-form[hidden],#create-room-form[hidden]{display:none}
+#create-room-form{margin-top:8px}
+#load-room-controls,#save-room-controls{margin-top:8px}
 #trainer-lineup-preview{width:min(920px,94vw);max-height:88dvh;overflow:auto}
 .trainer-lineup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-block:12px}
 .trainer-lineup-grid figure{margin:0;text-align:center}

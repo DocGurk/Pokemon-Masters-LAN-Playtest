@@ -193,9 +193,9 @@ function renderRound(){
  const round=state.lastRound;
  get('last-round').innerHTML=round
   ?'<h3>Last battle roll</h3><div class="round-grid">'+round.sides.map(result=>{
-   const effects=result.effects.map(effect=>'<small>'+effect.text+' · '+(effect.target===null&&!effect.supported?'reference':effect.hit?(effect.supported?'passed':'passed · preview'):'missed')+'</small>').join('<br>');
-   return '<div class="card round-card"><h3>'+result.pokemon+' · '+result.name+'</h3><p>'+rollBreakdown(result)+'</p><p class="red-die">Red d6 · '+(result.red??'—')+'</p>'+effects+'</div>';
-  }).join('')+'</div><p class="round-outcome">'+round.outcome+'</p>'
+   const effects=result.effects.map(effect=>'<small>'+escapeChip(effect.text)+' · '+(effect.target===null&&!effect.supported?'reference':effect.hit?(effect.supported?'passed':'passed · preview'):'missed')+'</small>').join('<br>');
+   return '<div class="card round-card"><h3>'+escapeChip(result.pokemon)+' · '+escapeChip(result.name)+'</h3><p>'+escapeChip(rollBreakdown(result))+'</p><p class="red-die">Red d6 · '+escapeChip(result.red??'—')+'</p>'+effects+'</div>';
+  }).join('')+'</div><p class="round-outcome">'+escapeChip(round.outcome)+'</p>'
   :'';
 }
 

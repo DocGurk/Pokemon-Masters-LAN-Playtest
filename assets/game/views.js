@@ -222,7 +222,7 @@ function render(){
  }else if(phase==='done'){
   if(kind==='event'){
    const name=state.events[state.location];
-   body.innerHTML='<div class="card"><h3>'+name+'</h3><p>'+data.events[name]+'</p></div>';
+   body.innerHTML='<div class="card"><h3>'+escapeChip(name)+'</h3><p>'+escapeChip(data.events[name])+'</p></div>';
   }else body.textContent=state.result||'You have already cleared this stop.';
  }else if(kind==='wild'&&phase==='ready'){
   body.innerHTML=wildMatchup(team[state.active],state.wild)+(state.wild.catchTarget===null?'':'<p>Roll '+state.wild.catchTarget+' or higher to catch this Pokémon, or start a battle.</p>');

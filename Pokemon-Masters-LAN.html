@@ -5,7 +5,18 @@
 <main>
 <section class="panel pad">
 <form id="lan-form" class="spread"><label>Room code <input id="room-code" required maxlength="6" autocomplete="off"></label><button id="join-room" disabled>Join LAN room</button></form>
+<form id="create-room-form" class="spread"><label>Room size <select id="room-size">
+ <option value="1">Solo</option><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option>
+</select></label><button id="create-room" disabled>Create room</button></form>
+<div id="load-room-controls">
+ <button id="load-room" type="button" class="secondary" disabled>Load room save</button>
+ <input id="room-save-file" type="file" accept=".json,application/json" hidden>
+</div>
 <p id="lan-status" role="status">Loading map…</p>
+<div id="save-room-controls" hidden>
+ <button id="save-room" type="button" class="secondary">Download room save</button>
+ <p id="room-save-status" role="status"></p>
+</div>
 </section>
 <div id="lan-game" hidden>
 <header><div><div class="eyebrow">Tabletop journey</div><h1>Pokémon Masters</h1></div></header>

@@ -31,7 +31,9 @@ For a private LAN session without the Caddy proxy, run:
     py playtest_server.py --bind 0.0.0.0 --players 2
 
 Other players open http://<host LAN IP>:8000/. The --players option accepts
-2, 3, or 4. Use python or python3 if your system uses that command.
+1 through 4. Use 1 for a solo room. Multiplayer rooms also let the first
+trainer start immediately while other seats are open.
+Use python or python3 if your system uses that command.
 
 Linux launcher
 
@@ -40,6 +42,7 @@ From the deployed game directory, start the room with:
     sh ./start-playtest.sh --players 2
 
 The default address is 127.0.0.1:8000, which matches the Caddy proxy.
+For solo play, start a room with sh ./start-playtest.sh --players 1.
 To keep the room running after signing out of SSH:
 
     nohup sh ./start-playtest.sh --players 2 > playtest.log 2>&1 &
@@ -90,6 +93,16 @@ The compiler groups the PNGs and catalog by Normal, VIP, Gym, Rival, and Evil Te
 Gym cards use the roster's Gym # for their rank. Rival cards use the
 roster's color tier and the order in Team Progression. Evil Team cards
 use the evil-team status and folder. Elite Four and Champion cards use VIP status.
+
+Pick Create room in the lobby to open a solo room or a room with 2–4 seats.
+Share the displayed room code with players joining that room. The host can
+also use the room code printed at startup. A server accepts up to 16
+player-created rooms, and those rooms expire after two hours of inactivity.
+Trainer 1 can use Download room save to export every trainer's last
+synced progress as a JSON file. Use Load room save from the lobby to
+open it later with a fresh room code. Other players should rejoin in
+their original trainer order to reclaim their saved teams. Keep the
+JSON file locally to resume after expiry or a server restart.
 
 Each browser controls its own trainer and rolls locally. Other players'
 map positions and battle indicators sync. Trainers take independent

@@ -45,13 +45,17 @@ function updateRoom(result){
   changed=true;
  }
  if(changed){renderTrainers();renderMap()}
- get('lan-status').textContent='Trainer '+(currentTrainer+1)+' · '+result.players.length+'/'+result.seats+' joined';
+ const roomStatus=result.seats===1?'Solo room':result.players.length+'/'+result.seats+' joined';
+ get('lan-status').textContent='Room '+lanRoom+' · Trainer '+(currentTrainer+1)+' · '+roomStatus;
+}
+function trainerSnapshot(){
+ return {...state,log:state.log.slice(0,100),cleared:[...state.cleared],revealedWild:[...state.revealedWild]};
 }
 async function syncRoom(){
  if(syncing)return;
  syncing=true;
  try{
-  const snapshot={...state,log:state.log.slice(0,100),cleared:[...state.cleared],revealedWild:[...state.revealedWild]};
+  const snapshot=trainerSnapshot();
   const serialized=JSON.stringify(snapshot);
   const payload={room:lanRoom,token:lanToken};
   if(serialized!==sentSnapshot)payload.state=snapshot;
@@ -62,9 +66,28 @@ async function syncRoom(){
   get('lan-status').textContent='Sync paused · '+error.message;
  }finally{syncing=false}
 }
+async function downloadRoomSave(){
+ const button=get('save-room'),status=get('room-save-status');
+ button.disabled=true;
+ status.textContent='Saving room…';
+ try{
+  const save=await roomPost('/save-room',{room:lanRoom,token:lanToken,state:trainerSnapshot()});
+  const blob=new Blob([JSON.stringify(save)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='pokemon-masters-room-'+lanRoom+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent='Room save downloaded. Share the room code to invite players.';
+ }catch(error){status.textContent=error.message}
+ finally{button.disabled=false}
+}
 async function startGame(){
  const status=get('lan-status');
  const join=get('join-room');
+ const create=get('create-room');
+ const load=get('load-room'),fileInput=get('room-save-file');
  const code=get('room-code');
  try{
   const files=['/assets/chips/chips.json','/assets/trainers/trainers.json','/map-layout.json','/assets/moves/moves.json'];
@@ -77,29 +100,55 @@ async function startGame(){
   loadCompiledCatalog(chips,trainers);
   applyMap(layout);
  }catch(error){status.textContent=error.message;return}
- join.disabled=false;
- get('lan-form').onsubmit=async event=>{
-  event.preventDefault();
-  join.disabled=true;
-  const room=code.value.trim().toUpperCase();
-  const storageKey='pokemon-masters-lan:'+room;
-  let previousToken;
-  try{previousToken=sessionStorage.getItem(storageKey)}catch{}
+ join.disabled=create.disabled=load.disabled=false;
+ status.textContent='Join, create, or load a room.';
+ async function enterRoom(path,payload){
+  if(join.disabled||create.disabled)return;
+  join.disabled=create.disabled=load.disabled=true;
   try{
-   const result=await roomPost('/join',{room,token:previousToken});
-   lanRoom=room;
+   const result=await roomPost(path,payload);
+   lanRoom=result.room;
    lanToken=result.token;
-   try{sessionStorage.setItem(storageKey,lanToken)}catch{}
+   try{sessionStorage.setItem('pokemon-masters-lan:'+lanRoom,lanToken)}catch{}
    trainers=new Array(result.seats);
    const own=result.players.find(player=>player.slot===result.slot);
    trainers[result.slot]=own.state?restoreTrainer(own.state):newTrainer();
    get('lan-form').hidden=true;
+   get('create-room-form').hidden=true;
+   get('load-room-controls').hidden=true;
+   get('save-room-controls').hidden=result.slot!==0;
    get('lan-game').hidden=false;
    selectTrainer(result.slot);
    updateRoom(result);
    void syncRoom();
    setInterval(syncRoom,750);
-  }catch(error){status.textContent=error.message;join.disabled=false}
+  }catch(error){status.textContent=error.message;join.disabled=create.disabled=load.disabled=false}
+ }
+ get('lan-form').onsubmit=event=>{
+  event.preventDefault();
+  const room=code.value.trim().toUpperCase();
+  let token;
+  try{token=sessionStorage.getItem('pokemon-masters-lan:'+room)}catch{}
+  void enterRoom('/join',{room,token});
  };
+ get('create-room-form').onsubmit=event=>{
+  event.preventDefault();
+  void enterRoom('/create-room',{seats:Number(get('room-size').value)});
+ };
+ load.onclick=()=>fileInput.click();
+ fileInput.onchange=async()=>{
+  const file=fileInput.files[0];
+  fileInput.value='';
+  if(!file)return;
+  try{
+   if(file.size>4*1024*1024+64*1024)throw Error('The room save is too large.');
+   const save=JSON.parse(await file.text());
+   if(Array.isArray(save?.players)&&save.players.some(player=>player&&!Object.hasOwn(locations,player.location))){
+    throw Error('This room save references a location missing from the current map.');
+   }
+   await enterRoom('/load-room',{save});
+  }catch(error){status.textContent=error.message}
+ };
+ get('save-room').onclick=downloadRoomSave;
 }
 startGame();
