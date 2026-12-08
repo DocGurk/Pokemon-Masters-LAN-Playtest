@@ -1,0 +1,2 @@
+/start-playtest.sh text eol=lf
+/stop-playtest.sh text eol=lf

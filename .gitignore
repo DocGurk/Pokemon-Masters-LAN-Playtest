@@ -14,3 +14,6 @@
 
 __pycache__/
 *.py[cod]
+
+# Local production deployment helper
+/deploy-prod.ps1

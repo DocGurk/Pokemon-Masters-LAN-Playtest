@@ -33,6 +33,24 @@ For a private LAN session without the Caddy proxy, run:
 Other players open http://<host LAN IP>:8000/. The --players option accepts
 2, 3, or 4. Use python or python3 if your system uses that command.
 
+Linux launcher
+
+From the deployed game directory, start the room with:
+
+    sh ./start-playtest.sh --players 2
+
+The default address is 127.0.0.1:8000, which matches the Caddy proxy.
+To keep the room running after signing out of SSH:
+
+    nohup sh ./start-playtest.sh --players 2 > playtest.log 2>&1 &
+    tail -f playtest.log
+
+Stop the game server from a Linux SSH session with:
+
+    sh ./stop-playtest.sh
+
+Shutting down the game server clears the current room and its progress.
+
 Map and session behavior
 
 This bundle uses the latest supplied 68-location map. Copy
@@ -79,3 +97,14 @@ turns against existing encounters. The password controls who can join
 the playtest. Players with access run their own game logic in their
 browser. Refresh the same tab to reclaim your trainer. Stopping the
 Python host clears the room and progress.
+
+Game source files
+
+Pokemon-Masters-LAN.html contains the page and the inline layout block
+used by the map editor's HTML export. The game code lives in assets/game/.
+
+  state.js and session.js    Trainer state, room startup, and LAN sync
+  catalog.js and artwork.js Compiled data, card rendering, and fallback art
+  map.js and battle.js      Map movement, encounters, and combat rules
+  team.js and views.js      Team, inventory, facilities, and screen controls
+  game.css                  Game styles
