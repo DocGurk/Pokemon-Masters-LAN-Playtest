@@ -19,6 +19,7 @@ const here=()=>locations[state.location];
 const layerOf=node=>node.layer||'Overworld';
 const settlements=new Map();
 const isSettlement=node=>['camp','town'].includes(node.kind);
+const isSpecialSpace=kind=>kind==='special'||kind==='special-event';
 const settlementPoint=id=>settlements.get(id)?.point??id;
 function groupSettlements(){
  settlements.clear();
@@ -50,7 +51,8 @@ function groupSettlements(){
   }));
   const hasCenter=facilities.has('heal')&&towns.some(id=>locations[id].kind==='town');
   const stopMovement=tiles.some(id=>locations[id].stopMovement);
-  const settlement={point,name:locations[point].name??locations[point].label,facilities,encounters,hasCenter,stopMovement,celadon:Boolean(celadon)};
+  const specialEvents=tiles.filter(id=>locations[id].eventText?.trim());
+  const settlement={point,name:locations[point].name??locations[point].label,facilities,encounters,specialEvents,hasCenter,stopMovement,celadon:Boolean(celadon)};
   for(const id of tiles)settlements.set(id,settlement);
  }
 }
@@ -76,7 +78,7 @@ function transferPortal(){
  render();
 }
 function spaceLabel(location){
- return location.name??({portal:'Portal',camp:'Start',wild:'Wild',event:'Event','special-event':'Special event',trainer:'Trainer','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',gym:'Gym',rival:'Rival'})[location.kind];
+ return location.name??({portal:'Portal',camp:'Start',wild:'Wild',event:'Event',special:'Special','special-event':'Special event',trainer:'Trainer','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',gym:'Gym',rival:'Rival',goal:'Goal'})[location.kind];
 }
 const canRoll=()=>['ready','done'].includes(state.phase);
 const stopsMovement=id=>Boolean(settlements.get(id)?.stopMovement||locations[id]?.stopMovement);
@@ -148,10 +150,11 @@ function arrive(){
  }
  note('Landed on '+spaceLabel(here())+'.');
  render();
+ if(gameView==='wild')scrollToGameTabs();
 }
 const mapSize=[2048,1448];
 function validateMap(value){
- const kinds=['camp','wild','event','trainer','town','gym','goal','portal','rival','rocket-grunt','special-trainer','special-event'];
+ const kinds=['camp','wild','event','trainer','town','gym','goal','portal','rival','rocket-grunt','special-trainer','special','special-event'];
  const inMap=point=>Array.isArray(point)&&point.length===2&&point.every((coordinate,index)=>Number.isInteger(coordinate)&&coordinate>=0&&coordinate<=mapSize[index]);
  const keysOfRoad=([a,b])=>[a,b].sort().join(':');
  if(value?.version!==1||JSON.stringify(value.size)!==JSON.stringify(mapSize)||!value.locations||Array.isArray(value.locations)||typeof value.locations!=='object'||!Array.isArray(value.roads)||!value.bends||Array.isArray(value.bends)||typeof value.bends!=='object')throw Error('Choose a version 1 layout for this map.');
@@ -167,7 +170,7 @@ function validateMap(value){
   if((node.rivalColor!==undefined&&(!isSettlement(node)||!rivalColors.has(node.rivalColor)))||
    (node.kind==='rival'&&!rivalColors.has(node.poolColor)))throw Error('Choose a compiled rival color on '+id+'.');
   if(node.stopMovement!==undefined&&typeof node.stopMovement!=='boolean')throw Error('Invalid Stop Movement flag on '+id+'.');
-  if(node.eventText!==undefined&&(node.kind!=='special-event'||typeof node.eventText!=='string'))throw Error('Invalid special event text on '+id+'.');
+  if(node.eventText!==undefined&&typeof node.eventText!=='string')throw Error('Invalid special event text on '+id+'.');
   if(node.kind==='special-trainer'&&node.team!==undefined&&!trainerPool(node.kind).includes(node.team))throw Error('Invalid special trainer on '+id+'.');
   if(node.poolColor!==undefined&&!Object.hasOwn(tierColors,node.poolColor))throw Error('Unknown color pool on '+id+'.');
   if(node.kind==='wild'&&node.poolColor===undefined&&(!Array.isArray(node.pool)||!node.pool.length||node.pool.some(name=>!Object.hasOwn(data.pokemon,name))))throw Error('Choose a color pool or enter valid wild Pokémon on '+id+'.');
@@ -199,8 +202,8 @@ function applyMap(layout){
  for(const road of layout.roads)roads.push(road);
  groupSettlements();
 }
-const nodeColors={camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d','special-event':'#a9ce8d',trainer:'#ffc578','rocket-grunt':'#de8181','special-trainer':'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
-const mapMarkers={wild:'W',trainer:'T','rocket-grunt':'G','special-trainer':'★',event:'E','special-event':'!',gym:'◆',portal:'↕',rival:'R'};
+const nodeColors={camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d',special:'#ebbbff','special-event':'#a9ce8d',trainer:'#ffc578','rocket-grunt':'#de8181','special-trainer':'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
+const mapMarkers={camp:'⌂',town:'✚',goal:'⚑',wild:'W',trainer:'T','rocket-grunt':'G','special-trainer':'★',event:'E',special:'✦','special-event':'!',gym:'◆',portal:'↕',rival:'R'};
 let fullMap=false;
 function previewMovement(board,destination,routes,segments){
  for(const part of board.querySelectorAll('.move-preview'))part.classList.remove('move-preview');
@@ -295,10 +298,12 @@ function renderMap(){
   button.style.top=y(py);
   button.style.setProperty('--node-color',tierColors[location.poolColor]??nodeColors[location.kind]);
   button.disabled=!available;
-  button.title=label;
+  button.dataset.guideTip=label;
   button.setAttribute('aria-label',label);
   if(current)button.setAttribute('aria-current','location');
-  button.textContent=state.cleared.has(id)?'✓':locked?'×':mapMarkers[location.kind]??'';
+  const marker=state.cleared.has(id)?'✓':locked?'×':mapMarkers[location.kind]??'';
+  button.textContent=marker;
+  button.dataset.guideSymbol=marker;
   if(stopsMovement(id))button.classList.add('stop-movement');
   if(revealed){
    const form=memberForm(revealed);

@@ -23,16 +23,28 @@ function restoreTrainer(snapshot){
   }
   trainer.box.push(...trainer.team.splice(partyLimit));
  }
+ if(trainer.phase==='choose'&&trainer.team.length)trainer.phase='ready';
  if(trainer.phase==='fight'&&locations[trainer.location]?.kind==='wild'){
   trainer.wild=trainer.enemy[0];
   trainer.revealedWild.set(trainer.location,trainer.wild);
  }else if(trainer.wild&&trainer.revealedWild.has(trainer.location)){
   trainer.wild=trainer.revealedWild.get(trainer.location);
  }
+ const members=new Set([...trainer.team,...trainer.box,...trainer.enemy,...trainer.revealedWild.values(),trainer.wild]);
+ members.delete(null);
+ members.delete(undefined);
+ members.forEach(normalizeCombatEffects);
  return trainer;
 }
 function updateRoom(result){
  let changed=false;
+ const connected=new Set(result.players.map(player=>player.slot));
+ for(const slot of lanRevisions.keys()){
+  if(connected.has(slot))continue;
+  delete trainers[slot];
+  lanRevisions.delete(slot);
+  changed=true;
+ }
  for(const player of result.players){
   if(player.slot===currentTrainer||lanRevisions.get(player.slot)===player.revision)continue;
   const snapshot=player.state;
@@ -49,15 +61,18 @@ function updateRoom(result){
  if(changed||previousAfk.size!==roomAfk.size||[...roomAfk].some(slot=>!previousAfk.has(slot)))renderTrainers();
  if(changed)renderMap();
  updatePresence(result);
- const roomStatus=result.seats===1?'Solo room':result.players.length+'/'+result.seats+' joined';
+ const roomStatus=result.players.length===1?'Solo · 1 connected':result.players.length+'/'+result.seats+' connected';
  get('lan-status').textContent='Room '+lanRoom+' · Trainer '+(currentTrainer+1)+' · '+roomStatus;
 }
 function updatePresence(result){
- pendingChallenge=result.challenge??null;
+ const connected=new Set(result.players.map(player=>player.slot));
+ const challenge=result.challenge;
+ pendingChallenge=challenge&&connected.has(challenge.sender)&&connected.has(challenge.recipient)?challenge:null;
  const afk=roomAfk.has(currentTrainer),toggle=get('toggle-afk');
+ toggle.hidden=connected.size<2;
  toggle.textContent=afk?'Back from AFK':'Mark AFK';
  toggle.setAttribute('aria-pressed',String(afk));
- get('room-challenge-controls').hidden=result.seats===1;
+ get('room-challenge-controls').hidden=connected.size<2;
  const available=result.players.filter(player=>player.slot!==currentTrainer&&!player.afk);
  const target=get('challenge-target'),signature=available.map(player=>player.slot).join(',');
  if(signature!==challengeTargets){
@@ -124,8 +139,14 @@ async function startGame(){
  const status=get('lan-status');
  const join=get('join-room');
  const create=get('create-room');
+ const solo=get('play-solo');
  const load=get('load-room'),fileInput=get('room-save-file');
  const code=get('room-code');
+ if([typeof uiSymbol,typeof effectBadge,typeof typeBadges,typeof normalizeCombatEffects,typeof renderEncounter]
+  .some(helper=>helper!=='function')){
+  status.textContent='The game files are out of sync. Hard-refresh the page. If this keeps happening, upload the latest game files together.';
+  return;
+ }
  try{
   const files=['/assets/chips/chips.json','/assets/trainers/trainers.json','/map-layout.json','/assets/moves/moves.json'];
   const [chips,trainers,layout,moves]=await Promise.all(files.map(async file=>{
@@ -137,11 +158,11 @@ async function startGame(){
   loadCompiledCatalog(chips,trainers);
   applyMap(layout);
  }catch(error){status.textContent=error.message;return}
- join.disabled=create.disabled=load.disabled=false;
+ join.disabled=create.disabled=load.disabled=solo.disabled=false;
  status.textContent='Join, create, or load a room.';
  async function enterRoom(path,payload){
   if(join.disabled||create.disabled)return;
-  join.disabled=create.disabled=load.disabled=true;
+  join.disabled=create.disabled=load.disabled=solo.disabled=true;
   try{
    const result=await roomPost(path,payload);
    lanRoom=result.room;
@@ -152,6 +173,8 @@ async function startGame(){
    trainers[result.slot]=own.state?restoreTrainer(own.state):newTrainer();
    get('lan-form').hidden=true;
    get('create-room-form').hidden=true;
+   solo.hidden=true;
+   get('room-capacity-help').hidden=true;
    get('load-room-controls').hidden=true;
    get('save-room-controls').hidden=result.slot!==0;
    get('lan-game').hidden=false;
@@ -159,7 +182,18 @@ async function startGame(){
    updateRoom(result);
    void syncRoom();
    setInterval(syncRoom,750);
-  }catch(error){status.textContent=error.message;join.disabled=create.disabled=load.disabled=false}
+  }catch(error){
+   get('lan-game').hidden=true;
+   get('save-room-controls').hidden=true;
+   get('lan-form').hidden=false;
+   get('create-room-form').hidden=false;
+   get('room-capacity-help').hidden=false;
+   get('load-room-controls').hidden=false;
+   solo.hidden=false;
+   if(lanRoom)code.value=lanRoom;
+   status.textContent=error.message;
+   join.disabled=create.disabled=load.disabled=solo.disabled=false;
+  }
  }
  get('lan-form').onsubmit=event=>{
   event.preventDefault();
@@ -172,6 +206,7 @@ async function startGame(){
   event.preventDefault();
   void enterRoom('/create-room',{seats:Number(get('room-size').value)});
  };
+ solo.onclick=()=>void enterRoom('/create-room',{seats:1});
  load.onclick=()=>fileInput.click();
  fileInput.onchange=async()=>{
   const file=fileInput.files[0];

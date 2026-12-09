@@ -1,0 +1,56 @@
+[data-ui-icon]::before{
+ content:var(--ui-icon) / "";
+ display:inline-block;
+ min-width:1em;
+ margin-inline-end:.42em;
+ text-align:center;
+ font-family:"Segoe UI Symbol",system-ui,sans-serif;
+ font-weight:700;
+ line-height:1;
+}
+[data-ui-icon="map"]{--ui-icon:"▧"}
+[data-ui-icon="battle"]{--ui-icon:"⚔"}
+[data-ui-icon="wild"]{--ui-icon:"W"}
+[data-ui-icon="log"]{--ui-icon:"▤"}
+[data-ui-icon="team"]{--ui-icon:"♟"}
+[data-ui-icon="guide"]{--ui-icon:"ⓘ"}
+[data-ui-icon="options"]{--ui-icon:"⚙"}
+[data-ui-icon="snapshot"]{--ui-icon:"▣"}
+[data-ui-icon="keys"]{--ui-icon:"⌨"}
+[data-ui-icon="inventory"]{--ui-icon:"▦"}
+[data-ui-icon="solo"]{--ui-icon:"●"}
+[data-ui-icon="join"]{--ui-icon:"↪"}
+[data-ui-icon="add"]{--ui-icon:"+"}
+[data-ui-icon="download"]{--ui-icon:"⇩"}
+[data-ui-icon="upload"]{--ui-icon:"⇧"}
+[data-ui-icon="afk"]{--ui-icon:"Ⅱ"}
+[data-ui-icon="confirm"]{--ui-icon:"✓"}
+[data-ui-icon="close"]{--ui-icon:"×"}
+[data-ui-icon="center"]{--ui-icon:"⊙"}
+[data-ui-icon="fit"]{--ui-icon:"⛶"}
+[data-ui-icon="box"]{--ui-icon:"□"}
+[data-ui-icon="attach"]{--ui-icon:"⧉"}
+[data-ui-icon="berry"]{--ui-icon:"♣"}
+[data-ui-icon="heal"]{--ui-icon:"✚"}
+[data-ui-icon="shop"]{--ui-icon:"¤"}
+[data-ui-icon="gym"]{--ui-icon:"◆"}
+[data-ui-icon="rival"]{--ui-icon:"R"}
+[data-ui-icon="portal"]{--ui-icon:"↕"}
+[data-ui-icon="stop"]{--ui-icon:"■"}
+[data-ui-icon="dice"]{--ui-icon:"⚄"}
+[data-ui-icon="catch"]{--ui-icon:"◉"}
+[data-ui-icon="event"]{--ui-icon:"E"}
+[data-ui-icon="preview"]{--ui-icon:"◎"}
+[data-ui-icon="switch"]{--ui-icon:"⇄"}
+[data-ui-icon="run"]{--ui-icon:"→"}
+[data-ui-icon="node"]{--ui-icon:"○"}
+[data-ui-icon="road"]{--ui-icon:"↔"}
+[data-ui-icon="bend"]{--ui-icon:"∟"}
+[data-ui-icon="town"]{--ui-icon:"✚"}
+[data-ui-icon="layer"]{--ui-icon:"▱"}
+[data-ui-icon="select"]{--ui-icon:"⌖"}
+[data-ui-icon="pan"]{--ui-icon:"✥"}
+[data-ui-icon="undo"]{--ui-icon:"↶"}
+[data-ui-icon="redo"]{--ui-icon:"↷"}
+[data-ui-icon="ev"]{--ui-icon:"μ"}
+[data-ui-icon="roll-range"]{--ui-icon:"⟷"}

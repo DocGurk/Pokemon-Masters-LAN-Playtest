@@ -8,11 +8,20 @@ if not exist "%VENV_PYTHON%" goto missingSetup
 if errorlevel 1 goto missingSetup
 
 if /i "%~1"=="menu" goto menu
+if /i "%~1"=="gimp" goto importGimp
 if not "%~1"=="" (
-    echo Usage: compile-assets.bat [menu]
+    echo Usage: compile-assets.bat [menu ^| gimp ["GIMP source folder"]]
     exit /b 1
 )
+goto catalog
 
+:importGimp
+set "GIMP_SOURCE=%~2"
+if not defined GIMP_SOURCE set "GIMP_SOURCE=gimp"
+"%VENV_PYTHON%" export_gimp_assets.py "%GIMP_SOURCE%"
+if errorlevel 1 exit /b 1
+
+:catalog
 if not exist "assets\pokemon\pokemon.csv" goto fetchCatalog
 if not exist "assets\pokemon\pokemon_types.csv" goto fetchCatalog
 if not exist "assets\pokemon\types.csv" goto fetchCatalog

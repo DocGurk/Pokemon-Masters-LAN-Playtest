@@ -35,9 +35,11 @@ function starterPool(){
 function start(name){
  if(state.phase!=='choose'||!starterPool().includes(name))return;
  state.team.push(creature(name));
- note(name+' joined your team.');
+ state.result=name+' joined your team.';
+ note(state.result);
  state.phase='ready';
  render();
+ get('actions').querySelector('[data-shortcut="r"]')?.scrollIntoView({block:'nearest',behavior:'instant'});
 }
 function event(){
  const name=pick(Object.keys(data.events));
@@ -74,7 +76,7 @@ function updateGameView(){
   get('battle-map-message').textContent=state.battleResult?.title??(state.phase==='fight'?'Battle in progress · '+state.enemy[0].name:'Wild encounter · '+state.wild.name);
   get('map-return-battle').textContent=state.phase==='battle-result'?'View result':'Open encounter';
  }
- for(const view of ['overworld','battle','wild','log','team']){
+ for(const view of ['overworld','battle','wild','log','team','guide','options']){
   get(view+'-view').hidden=gameView!==view;
   get(view+'-tab').setAttribute('aria-pressed',String(gameView===view));
  }
@@ -90,17 +92,71 @@ function showGameView(view){
  }else if(gameView==='overworld'){
   if(lastMapPosition!==state.location)revealTrainer();
   scrollToGameTabs();
- }
+ }else if(['guide','options'].includes(gameView))scrollToGameTabs();
 }
 function scrollToGameTabs(actionOffset){
  const view=gameView;
  requestAnimationFrame(()=>{
   if(gameView!==view)return;
   if(typeof actionOffset==='number'&&state.phase==='fight'&&view===encounterView()){
-   const offset=get('actions').getBoundingClientRect().top-actionOffset;
+   const offset=battleActionAnchor().getBoundingClientRect().top-actionOffset;
    window.scrollBy({top:offset,behavior:'instant'});
-  }else get('game-tabs').scrollIntoView({block:'start',behavior:'instant'});
+  }else{
+   const showBattleHeading=view===encounterView()&&
+    (get('scene').querySelector('.chip-duel')||window.matchMedia('(max-width:760px)').matches);
+   const target=showBattleHeading?'scene':'game-tabs';
+   get(target).scrollIntoView({block:'start',behavior:'instant'});
+  }
  });
+}
+function battleActionAnchor(){
+ return get('scene').querySelector('.player-moves button')??get('actions');
+}
+function combatMoveDetails(name,member,target){
+ const stats=moveRollStats(member,name,target);
+ if(!stats)return null;
+ const {power,dice,effects,burn,matchup}=stats;
+ return {...stats,detail:dice+' '+signed(power)+' power '+signed(member.level)+' level '+signed(matchup)+' type modifier'+
+  (burn?' · − 1 Burn':'')+(effects.length?' · '+effects.join(', '):'')};
+}
+function setCombatMoveTooltip(element,{expected,minimum,maximum}){
+ element.dataset.guideTip='Attack roll against the current target';
+ element.dataset.rollEv=expected;
+ element.dataset.rollRange=minimum+'–'+maximum;
+}
+function combatMoveLabel(name,type){
+ return '<span class="combat-move-label">'+chipIcon('type-'+iconKey(type),type)+escapeChip(name)+'</span>';
+}
+function chipBattleMoves(side,member,target,buttons=[]){
+ const panel=document.createElement('section');
+ const player=side.classList.contains('ally');
+ panel.className='chip-moves-panel'+(player?' player-moves':' opponent-moves');
+ const title=document.createElement('h4');
+ title.textContent=player?'Your moves':'Opponent moves';
+ const list=document.createElement('ul');
+ list.className='chip-battle-move-list';
+ if(buttons.length){
+  for(const button of buttons){
+   const row=document.createElement('li');
+   row.append(button);
+   list.append(row);
+  }
+ }else{
+  for(const name of member.moves){
+   const info=combatMoveDetails(name,member,target);
+   if(!info)continue;
+   const row=document.createElement('li');
+   row.className='combat-move combat-move-preview';
+   row.tabIndex=0;
+   setCombatMoveTooltip(row,info);
+   row.style.setProperty('--move-type',typeColors[info.type]??'#e5ddcb');
+   row.innerHTML=combatMoveLabel(name,info.type)+'<small>'+escapeChip(info.detail)+'</small>';
+   list.append(row);
+  }
+ }
+ if(!list.children.length)return;
+ panel.append(title,list);
+ side.querySelector('.battle-side-content').append(panel);
 }
 function openTrainerPreview(encounter,challenge){
  const lineup=trainerLineup(encounter);
@@ -124,8 +180,7 @@ function focusGameAction(){
  get(state.phase==='moving'?'map-viewport':'title').focus({preventScroll:true});
 }
 function render(){
- const {phase,team,bag}=state;
- const location=state.townBattle??here(),kind=location.kind,settlement=settlements.get(state.location);
+ const {bag}=state;
  const growth=pendingGrowth.splice(0);
  visibleGrowth=new Map();
  for(const event of growth){
@@ -134,6 +189,7 @@ function render(){
  }
  get('growth-notices').innerHTML=growth.map(event=>'<span class="'+event.kind+'">'+escapeChip(event.message)+'</span>').join('');
  updateGameView();
+ renderEncounter();
  renderMap();
  if(lastMapPosition!==state.location)revealTrainer(lastMapPosition===undefined);
  renderTrainers();
@@ -142,23 +198,50 @@ function render(){
  get('bag').textContent=bag.Potion+' Potion · '+bag['Great Ball']+' Great Ball';
  get('inventory-items').innerHTML=Object.entries(bag).map(([name,count])=>'<div><dt>'+escapeChip(name)+'</dt><dd>'+count+'</dd></div>').join('');
  get('inventory-title').textContent='Trainer '+(currentTrainer+1)+' · Inventory';
- renderParties();
  renderRound();
  get('log').innerHTML=state.log.map(line=>'<li>'+escapeChip(line)+'</li>').join('')||'<li>Your rolls will appear here.</li>';
+ try{renderParties()}
+ catch(error){
+  console.error('Could not render team details',error);
+  for(const id of ['party','managed-party'])get(id).textContent='Team details could not be displayed.';
+ }
+}
+function renderEncounter(){
+ const {phase,team,bag}=state;
+ const location=state.townBattle??here(),kind=location.kind,settlement=settlements.get(state.location);
  const scene=get('scene');
- scene.innerHTML='<div class="eyebrow">'+escapeChip(spaceLabel(location))+'</div><h2 id="title" tabindex="-1">'+escapeChip(location.label)+'</h2><div id="body"></div><div id="actions" class="actions"></div>';
+ const showRoll=Boolean(encounterView())&&phase!=='ready';
+ const round=phase==='ready'?null:state.lastRound;
+ const animateClash=Boolean(round&&round===pendingClashAnimation);
+ const rolls=showRoll?'<div class="combat-roll" role="status" aria-label="Last combat roll" tabindex="0">'+roundSummary(round,animateClash)+'</div>':'';
+ pendingClashAnimation=null;
+ scene.innerHTML='<div class="eyebrow">'+escapeChip(spaceLabel(location))+'</div><h2 id="title" tabindex="-1">'+escapeChip(location.label)+'</h2><div id="body"></div>'+rolls+'<div id="actions" class="actions"></div>';
  const body=get('body');
  let actionIndex=0;
- function action(label,fn,{detail='',secondary=false,disabled=false,key}={}){
+ function action(label,fn,{detail='',secondary=false,disabled=false,key,moveStats,icon,types=[]}={}){
   const button=document.createElement('button');
   button.textContent=label;
+  if(icon)button.dataset.uiIcon=icon;
+  if(types.length){
+   const badges=document.createElement('span');
+   badges.className='action-types';
+   badges.innerHTML=typeBadges(types);
+   button.prepend(badges);
+  }
+  if(moveStats){
+   const {type}=moveStats;
+   button.classList.add('combat-move');
+   button.style.setProperty('--move-type',typeColors[type]??'#e5ddcb');
+   button.innerHTML=combatMoveLabel(label,type);
+   setCombatMoveTooltip(button,moveStats);
+  }
   if(detail){const hint=document.createElement('small');hint.textContent=detail;button.append(hint)}
   if(secondary)button.className='secondary';
   button.disabled=disabled;
   if(!disabled)labelShortcut(button,key??actionKeys[actionIndex++]);
   button.onclick=()=>{
    const view=gameView,wasFighting=state.phase==='fight';
-   const bounds=wasFighting?get('actions').getBoundingClientRect():null;
+   const bounds=wasFighting?battleActionAnchor().getBoundingClientRect():null;
    fn();
    focusGameAction();
    if(gameView===encounterView()){
@@ -177,11 +260,12 @@ function render(){
     state.rival=name;
     note(name+' is your rival.');
     render();
-   },{detail:[...rivalLineups.get(name).keys()].join(' · ')});
+   },{icon:'rival',detail:[...rivalLineups.get(name).keys()].join(' · ')});
   }
  }
  if(settlement&&canRoll()){
   get('title').textContent=settlement.name;
+  get('title').dataset.uiIcon=settlement.hasCenter?'heal':'town';
   body.textContent=[state.result,'Party '+team.length+'/'+partyLimit+' · '+state.box.length+' Pokémon in the Box'].filter(Boolean).join(' ');
   if(settlement.facilities.has('heal'))action('Heal party',()=>{
    heal();
@@ -194,9 +278,9 @@ function render(){
    state.result='Party healed at '+settlement.name+'.'+(first?' Received one Potion.':'');
    note(state.result);
    render();
-  });
-  if(settlement.facilities.has('box'))action('Open Pokémon Box',openBox);
-  if(settlement.facilities.has('shop'))action('Shop',()=>openShop(settlement),{detail:state.credits+' credits'});
+  },{icon:'heal'});
+  if(settlement.facilities.has('box'))action('Open Pokémon Box',openBox,{icon:'box'});
+  if(settlement.facilities.has('shop'))action('Shop',()=>openShop(settlement),{icon:'shop',detail:state.credits+' credits'});
   const shown=new Set();
   const firstRival=!state.rival&&settlement.encounters.find(encounter=>encounter.color&&!state.cleared.has(encounter.key)&&rivalOptions(encounter.color).length);
   if(firstRival)offerRival(firstRival.color);
@@ -206,7 +290,7 @@ function render(){
    if(shown.has(encounter.key))continue;
    shown.add(encounter.key);
    const cleared=state.cleared.has(encounter.key);
-   action((encounter.kind==='gym'?'Gym':'Rival')+' · '+encounter.label,()=>openTrainerPreview(encounter,encounter),{disabled:cleared,detail:cleared?'Defeated':encounter.color??'Preview lineup'});
+   action((encounter.kind==='gym'?'Gym':'Rival')+' · '+encounter.label,()=>openTrainerPreview(encounter,encounter),{icon:encounter.kind,disabled:cleared,detail:cleared?'Defeated':encounter.color??'Preview lineup'});
   }
  }else if(phase==='moving'){
   get('title').textContent='Movement';
@@ -214,13 +298,14 @@ function render(){
   body.textContent='Rolled '+rolled+' · '+remaining+' movement remaining.';
   if(kind==='portal'){
    const target=locations[location.target];
-   action('Use portal',transferPortal,{disabled:!target,detail:target?'To '+layerOf(target)+' · Keep '+remaining+' movement':''});
+   action('Use portal',transferPortal,{icon:'portal',disabled:!target,detail:target?'To '+layerOf(target)+' · Keep '+remaining+' movement':''});
   }
-  action(settlement?'Stop at '+settlement.name:'Stop here',land,{disabled:!canStopMovement(),key:'s'});
+  action(settlement?'Stop at '+settlement.name:'Stop here',land,{icon:'stop',disabled:!canStopMovement(),key:'s'});
  }else if(phase==='choose'){
   body.innerHTML='<p>Pick a partner and set out for Mt. Moon.</p>';
   for(const name of starterPool()){
-   action(name,()=>start(name),{detail:data.pokemon[name][0]+' · '+data.pokemon[name][4].join(' / ')});
+   const [primary,secondary,,,moves]=data.pokemon[name];
+   action(name,()=>start(name),{types:[primary,secondary],detail:moves.join(' / ')});
   }
  }else if(phase==='won'){
   get('title').textContent='Mt. Moon reached';
@@ -228,51 +313,51 @@ function render(){
  }else if(phase==='battle-result'){
   get('title').textContent=state.battleResult.title;
   body.textContent=state.battleResult.message;
-  action('Continue to overworld',continueBattleResult);
+  action('Continue to overworld',continueBattleResult,{icon:'map'});
  }else if(phase==='done'){
   if(kind==='event'){
    const name=state.events[state.location];
    body.innerHTML='<div class="card"><h3>'+escapeChip(name)+'</h3><p>'+escapeChip(data.events[name])+'</p></div>';
-  }else if(kind==='special-event')body.textContent=location.eventText||'Special event resolved.';
+  }else if(isSpecialSpace(kind))body.textContent=location.eventText||'Special event resolved.';
   else body.textContent=state.result||'You have already cleared this stop.';
  }else if(kind==='wild'&&phase==='ready'){
   body.innerHTML=wildMatchup(team[state.active],state.wild)+(state.wild.catchTarget===null?'':'<p>Roll '+state.wild.catchTarget+' or higher to catch this Pokémon, or start a battle.</p>');
   if(state.wild.catchTarget!==null){
-   action('Catch · roll d6',()=>catchWild(false));
-   action('Use Great Ball',()=>catchWild(true),{detail:'+2 to the catch roll',disabled:bag['Great Ball']===0});
+   action('Catch · roll d6',()=>catchWild(false),{icon:'catch'});
+   action('Use Great Ball',()=>catchWild(true),{icon:'catch',detail:'+2 to the catch roll',disabled:bag['Great Ball']===0});
   }
-  action('Fight '+state.wild.name,fight);
-  action('Pass',()=>leaveWild('You left the wild Pokémon alone.'),{secondary:true});
+  action('Fight '+state.wild.name,fight,{icon:'battle'});
+  action('Pass',()=>leaveWild('You left the wild Pokémon alone.'),{icon:'run',secondary:true});
  }else if(kind==='event'){
   body.innerHTML='<p>Draw a card and resolve its effect.</p>';
-  action('Draw event',event);
- }else if(kind==='special-event'){
+  action('Draw event',event,{icon:'event'});
+ }else if(isSpecialSpace(kind)){
   body.textContent=location.eventText||'Resolve the special event for this space.';
   action('Mark event resolved',()=>{
    state.cleared.add(state.location);
    state.phase='done';
    note(location.label+' resolved.');
    render();
-  });
+  },{icon:'confirm'});
  }else if(kind==='portal'){
   const target=locations[here().target];
   body.textContent=target?'Destination: '+layerOf(target)+' · '+(target.name||target.label):'This portal has no destination.';
-  action('Use portal',transferPortal,{disabled:!target});
+  action('Use portal',transferPortal,{icon:'portal',disabled:!target});
  }else if(kind==='rival'&&phase==='ready'){
   const encounter=resolveRival({kind,color:location.poolColor,key:state.location});
   body.textContent=encounter?encounter.label+' is here for a '+encounter.color+' tier battle.':
    state.rival?'Your rival has no lineup for this color.':'Choose your rival for this run.';
   offerRival(location.poolColor);
-  if(encounter)action('Preview '+encounter.label,()=>openTrainerPreview(encounter,encounter));
+  if(encounter)action('Preview '+encounter.label,()=>openTrainerPreview(encounter,encounter),{icon:'preview'});
  }else if(['rocket-grunt','special-trainer'].includes(kind)&&phase==='ready'){
   const encounter=pooledTrainerEncounter(location);
   body.textContent=encounter?encounter.label+' is ready to battle.':'No compiled trainers match this color.';
-  if(encounter)action('Preview lineup',()=>openTrainerPreview(encounter,encounter));
+  if(encounter)action('Preview lineup',()=>openTrainerPreview(encounter,encounter),{icon:'preview'});
  }else if(phase==='ready'){
   const lineup=trainerLineup(location);
   body.innerHTML='<div class="trainer-preview">'+renderTrainerCard(location,trainerCreature(lineup[0]),0,lineup.length)+
    '<p>'+lineup.map(card=>escapeChip(card.pokemon)).join(' → ')+'</p></div>';
-  action('Preview lineup',()=>openTrainerPreview(location));
+  action('Preview lineup',()=>openTrainerPreview(location),{icon:'preview'});
  }else if(needsReplacement()){
   body.innerHTML=kind==='wild'?wildMatchup(team[state.active],state.enemy[0]):
    trainerMatchup(location,team[state.active],state.enemy[0],state.enemy.length);
@@ -280,7 +365,7 @@ function render(){
   prompt.textContent=team[state.active]?.name+' fainted. Choose the next Pokémon.';
   body.append(prompt);
   for(const [index,member] of team.entries()){
-   if(member.hp>0)action('Send out '+member.name,()=>switchParty(index),{detail:member.hp+'/'+member.max+' HP'});
+   if(member.hp>0)action('Send out '+member.name,()=>switchParty(index),{icon:'switch',detail:member.hp+'/'+member.max+' HP'});
   }
  }else{
   const ally=team[state.active],enemy=state.enemy[0];
@@ -288,29 +373,73 @@ function render(){
   body.innerHTML=(kind==='wild'?wildMatchup(ally,enemy):
    trainerMatchup(location,ally,enemy,state.enemy.length))+'<h3>Choose a move</h3>';
   for(const name of ally.moves){
-   const [type,power,dice,bonuses]=move(name,ally);
-   const mod=effectiveness(type,enemy);
-   action(name,()=>duel(name),{detail:type+' · '+dice+' '+signed(power)+' power '+signed(ally.level)+' level '+signed(mod)+' type'+(bonuses.length?' · '+bonuses.join(', '):'')});
+   const info=combatMoveDetails(name,ally,enemy);
+   if(info)action(name,()=>duel(name),{moveStats:info,detail:info.detail});
   }
   if(kind==='wild'){
    if(enemy.catchTarget!==null){
-    action('Catch · roll d6',()=>catchWild(false),{detail:enemy.catchTarget+'+ to catch',disabled:isTrapped()});
-    action('Use Great Ball',()=>catchWild(true),{detail:'+2 to the catch roll',disabled:bag['Great Ball']===0||isTrapped()});
+    action('Catch · roll d6',()=>catchWild(false),{icon:'catch',detail:enemy.catchTarget+'+ to catch',disabled:isTrapped()});
+    action('Use Great Ball',()=>catchWild(true),{icon:'catch',detail:'+2 to the catch roll',disabled:bag['Great Ball']===0||isTrapped()});
    }
-   action('Run away',()=>leaveWild('You ran away from wild '+enemy.name+'.'),{secondary:true,disabled:isTrapped()});
+   action('Run away',()=>leaveWild('You ran away from wild '+enemy.name+'.'),{icon:'run',secondary:true,disabled:isTrapped()});
   }
-  action('Potion',()=>{bag.Potion--;ally.hp++;note(ally.name+' recovered 1 HP with a Potion.');render()},{secondary:true,disabled:!bag.Potion||ally.hp===ally.max});
+  action('Potion',()=>{bag.Potion--;ally.hp++;note(ally.name+' recovered 1 HP with a Potion.');render()},{icon:'heal',secondary:true,disabled:!bag.Potion||ally.hp===ally.max});
   for(const [index,member] of team.entries()){
-   if(index!==state.active&&member.hp>0)action('Switch to '+member.name,()=>switchParty(index),{secondary:true,disabled:isTrapped()});
+   if(index!==state.active&&member.hp>0)action('Switch to '+member.name,()=>switchParty(index),{icon:'switch',secondary:true,disabled:isTrapped()});
   }
  }
- if(canRoll())action('Roll movement d6',rollMovement,{secondary:get('actions').children.length>0,key:'r'});
+ if((canRoll()||phase==='won')&&!isSpecialSpace(kind)){
+  const eventNodes=settlement?.specialEvents??(location.eventText?.trim()?[state.location]:[]);
+  for(const id of eventNodes){
+   const node=locations[id],key='special-event:'+id;
+   const card=document.createElement('section');
+   card.className='card';
+   const heading=document.createElement('h3');
+   heading.textContent=eventNodes.length>1?'Special Event · '+(node.name||node.label):'Special Event';
+   const instructions=document.createElement('p');
+   instructions.textContent=node.eventText;
+   instructions.style.whiteSpace='pre-wrap';
+   card.append(heading,instructions);
+   body.append(card);
+   const resolved=state.cleared.has(key);
+   action(resolved?'Event resolved':'Mark event resolved',()=>{
+    state.cleared.add(key);
+    note('Special event resolved at '+(node.name||node.label)+'.');
+    render();
+   },{icon:'confirm',secondary:true,disabled:resolved,detail:eventNodes.length>1?node.name||node.label:''});
+  }
+ }
+ if(canRoll())action('Roll movement d6',rollMovement,{icon:'dice',secondary:get('actions').children.length>0,key:'r'});
+ const matchup=body.querySelector('.battle-matchup');
+ if(matchup){
+  const [ally,opponent]=matchup.children;
+  const layout=document.createElement('div');
+  layout.className='battle-layout';
+  const controls=document.createElement('div');
+  controls.className='battle-controls';
+  matchup.remove();
+  const rollPanel=scene.querySelector('.combat-roll'),actions=get('actions');
+  if(rollPanel)controls.append(rollPanel);
+  controls.append(body,actions);
+  if(!opponent.querySelector('.compiled-trainer-card')){
+   layout.classList.add('chip-duel');
+   const active=team[state.active],enemy=state.enemy[0]??state.wild;
+   const moveButtons=[...actions.querySelectorAll('button.combat-move')];
+   if(moveButtons.length)body.querySelector('h3')?.remove();
+   chipBattleMoves(ally,active,enemy,moveButtons);
+   chipBattleMoves(opponent,enemy,active);
+   layout.append(ally,opponent,controls);
+  }else layout.append(ally,controls,opponent);
+  scene.append(layout);
+ }
 }
 get('overworld-tab').onclick=()=>showGameView('overworld');
 get('battle-tab').onclick=()=>showGameView('battle');
 get('wild-tab').onclick=()=>showGameView('wild');
 get('log-tab').onclick=()=>showGameView('log');
 get('team-tab').onclick=()=>showGameView('team');
+get('guide-tab').onclick=()=>showGameView('guide');
+get('options-tab').onclick=()=>showGameView('options');
 get('map-return-battle').onclick=()=>showGameView(encounterView());
 get('open-shortcuts').onclick=()=>get('shortcuts').showModal();
 document.addEventListener('keydown',event=>{
@@ -321,7 +450,7 @@ document.addEventListener('keydown',event=>{
  const sections=dialog?[dialog]:[get('scene'),get('overworld-view'),get('team-view')];
  const shortcut=sections.flatMap(section=>[...section.querySelectorAll('button[data-shortcut]')])
   .find(button=>button.dataset.shortcut===key&&!button.disabled&&!button.closest('[hidden]'));
- const global={b:'battle-tab',c:'map-center',i:'open-inventory',l:'log-tab',m:'map-toggle',o:'overworld-tab',p:'open-snapshots',t:'team-tab',w:'wild-tab','?':'open-shortcuts'}[key];
+ const global={b:'battle-tab',c:'map-center',g:'guide-tab',i:'open-inventory',l:'log-tab',m:'map-toggle',o:'overworld-tab',p:'open-snapshots',t:'team-tab',w:'wild-tab','?':'open-shortcuts'}[key];
  const button=shortcut??(!dialog&&global?get(global):null);
  if(!button||button.disabled||button.closest('[hidden]'))return;
  event.preventDefault();

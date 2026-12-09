@@ -263,11 +263,13 @@ def effect_icon(effect):
              "win ties": "win-ties", "lose ties": "lose-ties", "recharge": "recharge",
              "recover": "recover", "burn": "burn", "flinch": "flinch", "poison": "poison",
              "sleep": "sleep", "confuse": "confuse", "freeze": "freeze",
-             "paralyze": "paralyze", "disable": "disable", "ignore type chart": "ignore-type"}
+             "paralyze": "paralyze", "trap": "trap", "disable": "disable", "ignore type chart": "ignore-type"}
     if plain.startswith("stacking power"):
         return "stacking", ""
     if plain.startswith("next:"):
         return "next", threshold[1] if threshold else ""
+    if plain.startswith("trap "):
+        return "trap", threshold[1] if threshold else ""
     return exact.get(plain, "special"), threshold[1] if threshold else ""
 
 
@@ -336,12 +338,20 @@ def make_chip(row, portrait, evolution_portrait=None, icon_overrides=None):
     ImageDraw.Draw(panel).ellipse((55, 55, 724, 724), fill=255)
     ImageDraw.Draw(panel).rectangle((0, 0, 780, 460), fill=0)
     chip.paste(tint(accent, .38), (0, 0, 780, 780), panel)
+    border_art = (icon_overrides or {}).get("border-" + slugify(row["tier"] or ""))
+    if border_art:
+        with Image.open(io.BytesIO(border_art)) as source:
+            chip.alpha_composite(source.convert("RGBA").resize(chip.size, Image.Resampling.LANCZOS))
     draw.rounded_rectangle((123, 459, 670, 546), radius=13, fill=accent, outline="#182019", width=3)
 
     picture(portrait, 390, 285, (424, 390))
     filled, total = row["stars"]
-    for index in range(total):
-        star(390 + 70 * (index - (total - 1) / 2), 91, index < filled)
+    star_art = (icon_overrides or {}).get(f"stars-{filled}-{total}")
+    if star_art:
+        picture(star_art, 390, 91, (70 * total + 5, 68))
+    else:
+        for index in range(total):
+            star(390 + 70 * (index - (total - 1) / 2), 91, index < filled)
 
     if row["evolution"]:
         draw.rounded_rectangle((586, 340, 707, 462), radius=20, fill="#252c29", outline="#111917", width=2)
@@ -422,7 +432,7 @@ def compile_chips(args):
     previous = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
     listing = previous.copy() if wanted else {}
     compiler_hash = hashlib.sha256(Path(__file__).read_bytes())
-    icon_overrides = read_icon_overrides(args.icons)
+    icon_overrides = compiler_icons(args)
     for name, payload in icon_overrides.items():
         compiler_hash.update(name.encode() + b"\0" + hashlib.sha256(payload).digest())
     compiler_hash = compiler_hash.digest()
@@ -567,6 +577,16 @@ def read_icon_overrides(folder):
             if not valid_png(data):
                 raise ValueError(f"Invalid chip icon PNG: {path}")
             icons[path.stem] = data
+    return icons
+
+
+def compiler_icons(args):
+    icons = read_icon_overrides(args.gimp_assets)
+    for key, payload in read_icon_overrides(args.icons).items():
+        # Older installs have a copy of the bundled icons in the overrides folder.
+        if key not in icons or key not in CHIP_ICONS or payload != base64.b64decode(CHIP_ICONS[key]):
+            icons[key] = payload
+    icons.setdefault("trap", base64.b64decode(CHIP_ICONS["special"]))
     return icons
 
 
@@ -799,7 +819,7 @@ def compile_trainers(args):
                              "Elite 4":"Elite 4","Champion":"Champion"}.get(card["sheet"])
         card["team_size"] = max(sizes[group], progression.get((card["category"],progression_group),0))
 
-    icons = read_icon_overrides(args.icons)
+    icons = compiler_icons(args)
     chosen = {slugify(form) for form in args.forms}
     args.trainer_cards.mkdir(parents=True,exist_ok=True)
     index_path = args.trainer_cards / "trainers.json"
@@ -1329,6 +1349,8 @@ def main():
     parser.add_argument("--moves-output", type=Path, default=Path("assets/moves/moves.json"), help="Compiled move reference JSON.")
     parser.add_argument("--icons", type=Path, default=Path("assets/chip-icons"),
                         help="Folder containing optional chip icon PNG overrides.")
+    parser.add_argument("--gimp-assets", type=Path, default=Path("assets/gimp-assets"),
+                        help="Folder of artwork layers exported from the GIMP templates.")
     parser.add_argument("--chips", type=Path, default=Path("assets/chips"), help="Compiled PNG directory.")
     parser.add_argument("--trainers", type=Path, metavar="ROSTER", help="Compile trainer cards from Special Trainer.xlsx. Use with --compile.")
     parser.add_argument("--trainer-sheet", choices=TRAINER_STATUS, help="Compile only this trainer worksheet and retain other worksheets in the catalog.")

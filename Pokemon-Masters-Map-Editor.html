@@ -15,12 +15,13 @@ aside [role="tabpanel"]{padding:10px}
 #special-event-text,#batch-node-text{width:100%;font:inherit;color:inherit;background:#25382e;border:1px solid #546c5c;border-radius:6px;padding:7px;resize:vertical}
 </style>
 <header><h1>Pokémon Masters Map Editor</h1><div class="buttons"><button id="import">Import layout</button><button id="json">Download layout JSON</button><button id="game" class="primary">Build playable HTML</button><input id="import-file" type="file" accept=".json" hidden><input id="game-file" type="file" accept=".html,.htm" hidden></div></header>
+<link rel="stylesheet" href="assets/game/icons.css">
 <main>
 <section>
 <div class="buttons" aria-label="Map tools">
-<button data-tool="select" data-key="v" aria-keyshortcuts="V" aria-pressed="true">Select / move <kbd>V</kbd></button><button data-tool="node" data-key="n" aria-keyshortcuts="N" aria-pressed="false">Add node <kbd>N</kbd></button><button data-tool="road" data-key="c" aria-keyshortcuts="C" aria-pressed="false">Connect <kbd>C</kbd></button><button data-tool="select-road" data-key="r" aria-keyshortcuts="R" aria-pressed="false">Select road <kbd>R</kbd></button><button data-tool="bend" data-key="b" aria-keyshortcuts="B" aria-pressed="false">Add bend <kbd>B</kbd></button><button data-tool="pan" data-key="h" aria-keyshortcuts="H" aria-pressed="false">Pan <kbd>H</kbd></button>
-<button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom"></output><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit map to view</button><button id="center">Center selection</button>
-<button id="undo">Undo</button><button id="redo">Redo</button>
+<button data-tool="select" data-ui-icon="select" data-key="v" aria-keyshortcuts="V" aria-pressed="true">Select / move <kbd>V</kbd></button><button data-tool="node" data-ui-icon="add" data-key="n" aria-keyshortcuts="N" aria-pressed="false">Add node <kbd>N</kbd></button><button data-tool="road" data-ui-icon="road" data-key="c" aria-keyshortcuts="C" aria-pressed="false">Connect <kbd>C</kbd></button><button data-tool="select-road" data-ui-icon="road" data-key="r" aria-keyshortcuts="R" aria-pressed="false">Select road <kbd>R</kbd></button><button data-tool="bend" data-ui-icon="bend" data-key="b" aria-keyshortcuts="B" aria-pressed="false">Add bend <kbd>B</kbd></button><button data-tool="pan" data-ui-icon="pan" data-key="h" aria-keyshortcuts="H" aria-pressed="false">Pan <kbd>H</kbd></button>
+<button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom"></output><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit" data-ui-icon="fit">Fit map to view</button><button id="center" data-ui-icon="center">Center selection</button>
+<button id="undo" data-ui-icon="undo">Undo</button><button id="redo" data-ui-icon="redo">Redo</button>
 </div>
 <div class="viewport" id="viewport" tabindex="0" aria-label="Scrollable map">
 <div class="stage" id="stage"><img id="art" alt="" draggable="false"><canvas id="canvas" aria-label="Campaign map. Select nodes and roads using the inspector."></canvas></div>
@@ -29,7 +30,7 @@ aside [role="tabpanel"]{padding:10px}
 </section>
 <aside aria-label="Map inspector">
 <label>Map layer<select id="layer"></select></label>
-<div class="buttons" role="tablist" aria-label="Inspector tools"><button type="button" id="inspector-nodes" role="tab" aria-controls="tab-nodes" aria-selected="true" tabindex="0" data-inspector="nodes">Nodes</button><button type="button" id="inspector-roads" role="tab" aria-controls="tab-roads" aria-selected="false" tabindex="-1" data-inspector="roads">Roads</button><button type="button" id="inspector-towns" role="tab" aria-controls="tab-towns" aria-selected="false" tabindex="-1" data-inspector="towns">Towns</button><button type="button" id="inspector-layers" role="tab" aria-controls="tab-layers" aria-selected="false" tabindex="-1" data-inspector="layers">Layers</button></div>
+<div class="buttons" role="tablist" aria-label="Inspector tools"><button type="button" id="inspector-nodes" data-ui-icon="node" role="tab" aria-controls="tab-nodes" aria-selected="true" tabindex="0" data-inspector="nodes">Nodes</button><button type="button" id="inspector-roads" data-ui-icon="road" role="tab" aria-controls="tab-roads" aria-selected="false" tabindex="-1" data-inspector="roads">Roads</button><button type="button" id="inspector-towns" data-ui-icon="town" role="tab" aria-controls="tab-towns" aria-selected="false" tabindex="-1" data-inspector="towns">Towns</button><button type="button" id="inspector-layers" data-ui-icon="layer" role="tab" aria-controls="tab-layers" aria-selected="false" tabindex="-1" data-inspector="layers">Layers</button></div>
 <section id="tab-nodes" role="tabpanel" aria-labelledby="inspector-nodes">
 <h2>Nodes</h2><label>Location<select id="nodes"></select></label>
 <form id="node-form" hidden>
@@ -42,7 +43,7 @@ aside [role="tabpanel"]{padding:10px}
 <label id="team-field">Trainer lineup<select id="team"></select></label>
 <label id="special-team-field">Fixed VIP lineup<input id="special-team" list="special-trainer-options" placeholder="Leave empty to draw from the color pool"></label>
 <datalist id="special-trainer-options"><option value="VIP Trainers / Blue / Dawn"></option><option value="VIP Trainers / Blue / Eusine"></option><option value="VIP Trainers / Blue / Kiawe"></option><option value="VIP Trainers / Blue / Serena"></option><option value="VIP Trainers / Blue / Viola"></option><option value="VIP Trainers / Green / Ethan"></option><option value="VIP Trainers / Green / Ilima"></option><option value="VIP Trainers / Green / Lyra"></option><option value="VIP Trainers / Green / Mira"></option><option value="VIP Trainers / Green / Roxanne"></option><option value="VIP Trainers / Pink / Hau"></option><option value="VIP Trainers / Pink / Hop"></option><option value="VIP Trainers / Pink / Joey"></option><option value="VIP Trainers / Pink / Shauna"></option><option value="VIP Trainers / Pink / Trevor"></option><option value="VIP Trainers / Yellow / Buck"></option><option value="VIP Trainers / Yellow / Clemont"></option><option value="VIP Trainers / Yellow / Gladion"></option></datalist>
-<label id="special-event-field">Special event instructions<textarea id="special-event-text" rows="3" maxlength="1000"></textarea></label>
+<label>Special Event instructions<textarea id="special-event-text" rows="3" maxlength="1000" placeholder="Optional instructions shown when a player stops here"></textarea></label>
 <label class="stop-movement-field"><input id="stop-movement" type="checkbox"> Stop Movement</label>
 <div id="portal-field">
  <label>Search destinations<input id="portal-search" type="search" placeholder="Layer, node name, or ID" autocomplete="off"></label>
@@ -68,7 +69,7 @@ aside [role="tabpanel"]{padding:10px}
 <label>Road<select id="roads"></select></label>
 <form id="road-form">
 <div class="coords"><label>From · departure node<select id="from"></select></label><label>To · arrival node<select id="to"></select></label></div>
-<div class="buttons"><button type="submit">Connect From → To</button><button id="delete-road" type="button" class="danger">Delete road</button></div>
+<div class="buttons"><button type="submit">Connect From → To</button><button id="delete-road" data-ui-icon="close" type="button" class="danger">Delete road</button></div>
 </form>
 <form id="road-rules" hidden>
 <label>Direction<select id="direction"><option value="both">Both ways</option><option value="forward">One way · From → To</option><option value="reverse">One way · To → From</option></select></label>
@@ -78,7 +79,7 @@ aside [role="tabpanel"]{padding:10px}
 <label>Bend<select id="bends"></select></label>
 <form id="bend-form" hidden>
 <div class="coords"><label>X<input id="bend-x" type="number" min="0" max="2048" required></label><label>Y<input id="bend-y" type="number" min="0" max="1448" required></label></div>
-<div class="buttons"><button type="submit">Apply bend</button><button id="delete-bend" type="button" class="danger">Delete bend</button></div>
+<div class="buttons"><button type="submit">Apply bend</button><button id="delete-bend" data-ui-icon="close" type="button" class="danger">Delete bend</button></div>
 </form>
 </section>
 <section id="tab-towns" role="tabpanel" aria-labelledby="inspector-towns" hidden>
@@ -114,13 +115,13 @@ const mapURL='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQIBAQI
 const [width,height]=baseLayout.size;
 const $=id=>document.getElementById(id);
 const viewport=$('viewport'),stage=$('stage'),canvas=$('canvas'),ctx=canvas.getContext('2d');
-const kinds={portal:'#c2aaff',camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d','special-event':'#a9ce8d',trainer:'#ffc578','rocket-grunt':'#de8181','special-trainer':'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
-const nodeMarkers={wild:'W',trainer:'T','rocket-grunt':'G','special-trainer':'★',event:'E','special-event':'!',gym:'◆',portal:'↕',rival:'R'};
+const kinds={portal:'#c2aaff',camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d',special:'#ebbbff','special-event':'#a9ce8d',trainer:'#ffc578','rocket-grunt':'#de8181','special-trainer':'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
+const nodeMarkers={camp:'⌂',town:'✚',goal:'⚑',wild:'W',trainer:'T','rocket-grunt':'G','special-trainer':'★',event:'E',special:'✦','special-event':'!',gym:'◆',portal:'↕',rival:'R'};
 const poolColors={"Pink": "#ea829b", "Green": "#73b78a", "Blue": "#6486ed", "Yellow": "#ebc558", "Red": "#e55d65", "Mega": "#b799ed", "Legendary": "#e1bd6b"};
 const poolRoster={"Pink": ["Bulbasaur", "Charmander", "Squirtle", "Caterpie", "Weedle", "Pidgey"], "Green": [], "Blue": ["Pidgeotto"], "Yellow": [], "Red": [], "Mega": [], "Legendary": []};
 const required={camp:'camp',gym:'gym',pewter:'town',route3:'wild',moon:'goal'};
-const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw','special-event':'Special event',trainer:'Trainer encounter','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',town:'Pokémon Center',gym:'Gym battle',goal:'Destination',rival:'Rival battle'};
-const nodeTypeLabels={wild:'Pokémon encounter',trainer:'Trainer battle','rocket-grunt':'Rocket Grunt','special-trainer':'Special Trainer','special-event':'Special Event',rival:'Rival Battle'};
+const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw',special:'Special','special-event':'Special event',trainer:'Trainer encounter','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',town:'Pokémon Center',gym:'Gym battle',goal:'Destination',rival:'Rival battle'};
+const nodeTypeLabels={wild:'Pokémon encounter',trainer:'Trainer battle','rocket-grunt':'Rocket Grunt','special-trainer':'Special Trainer',special:'Special','special-event':'Special Event',rival:'Rival Battle'};
 const nodeTypeOptions=[...Object.keys(kinds).map(kind=>[kind,nodeTypeLabels[kind]??kind]),['alpha','Alpha spot']];
 const rivalColors=['Pink','Green','Blue','Yellow','Red','Purple'];
 poolColors.Purple='#a477cd';
@@ -174,7 +175,7 @@ function validate(value){
   if((node.rivalColor!==undefined&&(!['camp','town'].includes(node.kind)||!rivalColors.includes(node.rivalColor)))||
    (node.kind==='rival'&&!rivalColors.includes(node.poolColor)))throw Error('Choose a rival tier on '+id+'.');
   if(node.stopMovement!==undefined&&typeof node.stopMovement!=='boolean')throw Error('Invalid Stop Movement flag on '+id+'.');
-  if(node.eventText!==undefined&&(node.kind!=='special-event'||typeof node.eventText!=='string'))throw Error('Invalid special event text on '+id+'.');
+  if(node.eventText!==undefined&&typeof node.eventText!=='string')throw Error('Invalid special event text on '+id+'.');
   if(node.kind==='special-trainer'&&node.team!==undefined&&(typeof node.team!=='string'||!/^VIP Trainers \/ [^/]+ \/ .+$/.test(node.team)))throw Error('Choose a VIP trainer lineup on '+id+'.');
   if(node.poolColor!==undefined&&!Object.hasOwn(poolColors,node.poolColor))throw Error('Unknown color pool on '+id+'.');
   if(node.kind==='wild'&&node.poolColor===undefined&&(!Array.isArray(node.pool)||!node.pool.length||node.pool.some(name=>!catalog.pokemon.includes(name))))throw Error('Choose a color pool or enter valid wild Pokémon on '+id+'.');
@@ -389,7 +390,6 @@ function encounterFields(selected=$('pool-color').value){
 
  $('team-field').hidden=!['gym','trainer'].includes($('kind').value);
  $('special-team-field').hidden=kind!=='special-trainer';
- $('special-event-field').hidden=kind!=='special-event';
 }
 function draw(){
  ctx.setTransform(scale,0,0,scale,0,0);
@@ -867,7 +867,6 @@ function changeBatchNode(id,field,value){
   if(kind!=='wild')delete node.pool;
   else if(!node.pool?.length&&!node.poolColor)node.poolColor='Pink';
   if(['rival','rocket-grunt','special-trainer'].includes(kind)&&!rivalColors.includes(node.poolColor))node.poolColor='Pink';
-  if(kind!=='special-event')delete node.eventText;
   if(!['camp','town'].includes(kind)){
    for(const key of ['facilities','gymTeam','rivalTeam','rivalColor'])delete node[key];
   }
@@ -887,7 +886,7 @@ function changeBatchNode(id,field,value){
  else if(field==='vip'&&node.kind==='special-trainer'){
   if(value)node.team=value;
   else delete node.team;
- }else if(field==='eventText'&&node.kind==='special-event'){
+ }else if(field==='eventText'){
   if(value)node.eventText=value;
   else delete node.eventText;
  }
@@ -951,7 +950,7 @@ function saveNode(event){
  if(kind==='wild'&&!node.poolColor)node.pool=$('pool').value.split(',').map(name=>name.trim()).filter(Boolean);
  if(['gym','trainer'].includes(kind))node.team=Number($('team').value);
  if(kind==='special-trainer'&&$('special-team').value.trim())node.team=$('special-team').value.trim();
- if(kind==='special-event'&&$('special-event-text').value.trim())node.eventText=$('special-event-text').value.trim();
+ if($('special-event-text').value.trim())node.eventText=$('special-event-text').value.trim();
  if($('stop-movement').checked)node.stopMovement=true;
  const draft={...layout,locations:{...layout.locations,[selection.node]:node}};
  try{

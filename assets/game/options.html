@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Pokémon Masters Options</title>
+ <link rel="stylesheet" href="game.css">
+ <script src="options.js" defer></script>
+<link rel="stylesheet" href="icons.css">
+</head>
+<body>
+<main>
+ <section id="options-view" class="game-panel panel pad" aria-labelledby="options-title">
+  <h2 id="options-title" data-ui-icon="options">Options</h2>
+  <p>These preferences are saved in this browser.</p>
+  <form class="game-options">
+   <fieldset>
+    <legend>Help and display</legend>
+    <label><input type="checkbox" name="tooltips" checked> Show keyword and effect tooltips</label>
+    <label><input type="checkbox" name="shortcuts" checked> Show keyboard shortcut labels</label>
+   </fieldset>
+   <fieldset>
+    <legend>Battle</legend>
+    <label><input type="checkbox" name="roll-math" checked> Show dice and modifiers beside the totals</label>
+    <label><input type="checkbox" name="battle-motion" checked> Animate battle results</label>
+   </fieldset>
+   <button type="reset" class="secondary">Restore defaults</button>
+  </form>
+ </section>
+</main>
+</body>
+</html>

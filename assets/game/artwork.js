@@ -7,11 +7,29 @@ const iconKey=value=>String(value??'').trim().toLowerCase().replace(/[^a-z0-9]+/
 function escapeChip(value){
  return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 }
-function chipIcon(key,label,threshold='',extraClass=''){
+const combatEffectIcons={Burn:'burn',Freeze:'freeze',Paralysis:'paralyze',Sleep:'sleep',Confusion:'confuse',Poison:'poison',Trap:'trap',Flinch:'flinch'};
+const statusIconKeys=new Set(['burn','freeze','paralyze','sleep','confuse','poison']);
+const effectIconKeys=new Set(['trap','flinch','recover']);
+function chipIcon(key,label,threshold='',extraClass='',focusable=false){
  const source=chipIcons[key];
- return '<span class="chip-icon '+extraClass+'" title="'+escapeChip(label)+'" role="img" aria-label="'+escapeChip(label)+'">'+
-  (source?'<img alt="" src="'+escapeChip(source)+'">':'<span class="chip-icon-fallback">'+(key==='type-electric'?'⚡':escapeChip(String(label).slice(0,4)))+'</span>')+
+ const name=String(label??'Unknown');
+ const fallback=({'type-electric':'⚡',trap:'⛓'})[key]??name.slice(0,4);
+ const kind=key.startsWith('type-')?'type':statusIconKeys.has(key)?'status':effectIconKeys.has(key)?'effect':key.startsWith('ability-')?'ability':null;
+ const term=kind==='type'&&!name.endsWith(' type')?name+' type':name;
+ const semantic=kind?' data-symbol-kind="'+kind+'"':'';
+ return '<span class="chip-icon '+extraClass+'" data-guide-term="'+escapeChip(term)+'" role="img" aria-label="'+escapeChip(term)+'"'+semantic+(focusable?' tabindex="0"':'')+'>'+
+  (source?'<img alt="" src="'+escapeChip(source)+'">':'<span class="chip-icon-fallback">'+escapeChip(fallback)+'</span>')+
   (threshold?'<b>'+escapeChip(threshold)+'</b>':'')+'</span>';
+}
+function uiSymbol(glyph,label,extraClass=''){
+ return '<span class="ui-symbol '+extraClass+'" role="img" aria-label="'+escapeChip(label)+'" data-guide-term="'+escapeChip(label)+'" tabindex="0">'+escapeChip(glyph)+'</span>';
+}
+function effectBadge(label){
+ const key=combatEffectIcons[label];
+ return key?chipIcon(key,label+(statusIconKeys.has(key)?' status':' effect'),'','',true):'';
+}
+function typeBadges(types,focusable=false){
+ return types.filter(type=>type&&type!=='-').map(type=>chipIcon('type-'+iconKey(type),type,'','',focusable)).join('');
 }
 function chipPortrait(form){
  const local=form.slug?'assets/pokemon/'+encodeURIComponent(form.slug)+'.png':null;

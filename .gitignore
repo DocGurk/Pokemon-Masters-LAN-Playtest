@@ -2,6 +2,7 @@
 /assets/pokemon/
 /assets/trainer-art/
 /assets/chip-icons/
+/assets/gimp-assets/
 /assets/maps/
 
 # Compiled images. The LAN game loads the JSON catalogs separately.
@@ -18,3 +19,5 @@ __pycache__/
 
 # Local production deployment helper
 /deploy-prod.ps1
+
+/gimp/*

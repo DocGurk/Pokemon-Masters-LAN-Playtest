@@ -135,3 +135,14 @@ into the project's .venv so setup and compilation use the same Python.
 Run compile-assets.bat to build Pokémon chips, trainer cards, and the
 move table. The first run fetches any missing PokéAPI catalog CSVs.
 Run compile-assets.bat menu to pick individual jobs or download portraits.
+
+On a computer with GIMP 3 and 000_NewTemplate.xcf in gimp/, run:
+
+    compile-assets.bat gimp
+
+Pass a folder after gimp to use a different template location or the full
+GIMP Files archive. This exports type and ability icons, stars, and colored
+borders before compiling. It also exports the Trap symbol when the full
+archive is supplied or available as a sibling of the project. Later runs
+reuse assets/gimp-assets/. Changes in the workbooks still set the card
+stats and moves. Custom PNG overrides in assets/chip-icons/ take priority.

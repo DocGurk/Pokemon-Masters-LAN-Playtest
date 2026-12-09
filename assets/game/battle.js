@@ -16,10 +16,7 @@ function trainerCreature(card){
 function finishEncounter(message,title){
  const view=here().kind==='wild'?'wild':'battle';
  if(state.phase==='fight')heal();
- for(const member of [...state.team,...state.enemy]){
-  delete member.flinch;
-  if(member.condition?.kind==='Trap')delete member.condition;
- }
+ for(const member of [...state.team,...state.enemy])delete member.trapped;
  state.enemy=[];
  delete state.townBattle;
  state.phase=title?'battle-result':'done';
@@ -54,11 +51,12 @@ function catchWild(ball){
  if(ball)state.bag['Great Ball']--;
  const die=roll(6),total=die+(ball?2:0),wild=state.wild;
  const caught=wild.catchTarget!==null&&total>=wild.catchTarget;
+ state.lastRound={sides:[],catchRoll:{die,bonus:ball?2:0,total,target:wild.catchTarget},outcome:caught?'Caught '+wild.name+'.':wild.name+' escaped.'};
  const boxed=state.team.length>=partyLimit;
  if(caught){
   wild.hp=wild.max;
   delete wild.condition;
-  delete wild.flinch;
+  delete wild.trapped;
   (boxed?state.box:state.team).push(wild);
  }
  state.revealedWild.delete(state.location);
@@ -101,7 +99,7 @@ function gainKnockoutXP(winner,opponent){
   levelUp(winner);
  }
 }
-function heal(){for(const member of state.team){member.hp=member.max;delete member.condition;delete member.flinch}}
+function heal(){for(const member of state.team){member.hp=member.max;delete member.condition;delete member.trapped}}
 function fight(townBattle){
  if(townBattle){
   if(!canRoll()||state.cleared.has(townBattle.key))return;
@@ -118,10 +116,27 @@ function fight(townBattle){
  note(encounter.kind==='wild'?'Battling wild '+state.wild.name+'.':encounter.label+' sent out '+state.enemy[0].name+'.');
  render();
 }
-const conditionNames={burn:'Burn',poison:'Poison',sleep:'Sleep',freeze:'Freeze',paralyze:'Paralysis',confuse:'Confusion',flinch:'Flinch',trap:'Trap'};
+const conditionNames={burn:'Burn',poison:'Poison',sleep:'Sleep',freeze:'Freeze',frozen:'Freeze',par:'Paralysis',paralyze:'Paralysis',paralysis:'Paralysis',confuse:'Confusion',confusion:'Confusion',flinch:'Flinch',trap:'Trap'};
+const poisonDamageInterval=2;
+function normalizeCombatEffects(member){
+ if(member.condition?.kind==='Trap'){member.trapped=member.condition.duration||1;delete member.condition}
+ if(member.poisoned&&!member.condition)member.condition={kind:'Poison',turnsUntilDamage:poisonDamageInterval};
+ delete member.poisoned;
+ delete member.flinch;
+}
+const activeEffects=member=>[member.condition?.kind,member.trapped?'Trap':null].filter(Boolean);
+function tickPoison(member){
+ const status=member.condition;
+ if(!member.hp||status?.kind!=='Poison')return;
+ status.turnsUntilDamage=(status.turnsUntilDamage??poisonDamageInterval)-1;
+ if(status.turnsUntilDamage>0)return;
+ status.turnsUntilDamage=poisonDamageInterval;
+ member.hp--;
+ note(member.name+' lost 1 HP to Poison.');
+}
 const needsReplacement=()=>state.phase==='fight'&&!state.team[state.active]?.hp;
 function isTrapped(){
- return state.phase==='fight'&&!needsReplacement()&&state.team[state.active]?.condition?.kind==='Trap';
+ return state.phase==='fight'&&!needsReplacement()&&Boolean(state.team[state.active]?.trapped);
 }
 function switchParty(index){
  if(index===state.active||!state.team[index]?.hp||isTrapped())return;
@@ -130,46 +145,65 @@ function switchParty(index){
  render();
 }
 function parseEffect(text){
- const match=/^(burn|poison|sleep|freeze|paralyze|confuse|flinch|trap)\b/i.exec(text);
+ const match=/^(?:self\s+)?(burn|poison|sleep|freeze|frozen|par|paralyze|paralysis|confuse|confusion|flinch|trap)\b/i.exec(text);
  return {text,kind:match?conditionNames[match[1].toLowerCase()]:null,
   threshold:Number(/(\d+)\+/.exec(text)?.[1])||null,
   duration:Number(/\((\d+)\)/.exec(text)?.[1])||null,self:/\bself\b/i.test(text)};
 }
-function prepareTurn(member){
- const flinch=member.flinch;
- delete member.flinch;
+function prepareTurn(member,checks){
  const condition=member.condition;
- if(flinch)return 'flinched';
+ if(member.trapped&&--member.trapped<=0){
+  delete member.trapped;
+  note(member.name+' escaped Trap.');
+ }
  if(!condition)return '';
  const {kind}=condition;
- if((kind==='Sleep'||kind==='Freeze')&&roll(6)<4)return kind==='Sleep'?'is asleep':'is frozen';
- if(kind==='Sleep'||kind==='Freeze'){
+ const waking=kind==='Sleep'||kind==='Freeze';
+ if(waking||kind==='Paralysis'||kind==='Confusion'){
+  const die=roll(6),threshold=waking?4:3;
+  const passed=die>=threshold;
+  checks.push({kind,die,threshold,passed});
+  if(kind==='Confusion'&&--condition.duration<=0){
+   delete member.condition;
+   note(member.name+' recovered from Confusion.');
+  }
+  if(!passed){
+   if(kind==='Confusion'){member.hp--;return 'lost 1 HP to Confusion and could not attack'}
+   return {Sleep:'is asleep',Freeze:'is frozen',Paralysis:'is fully paralyzed'}[kind];
+  }
+ }
+ if(waking){
   delete member.condition;
   note(member.name+(kind==='Sleep'?' woke up.':' thawed out.'));
  }
- if(kind==='Paralysis'&&roll(6)<=2)return 'is fully paralyzed';
- if(kind==='Confusion'){
-  if(--condition.duration<=0)delete member.condition;
-  if(roll(6)<=2){member.hp--;return 'hurt itself in confusion'}
- }
- if(kind==='Trap'&&--condition.duration<=0)delete member.condition;
  return '';
 }
 function applyConditions(result,attacker,defender){
  for(const effect of result.effects){
-  if(!effect.hit||!effect.kind)continue;
+  if(!effect.hit||!effect.kind||effect.kind==='Flinch')continue;
   const target=effect.self?attacker:defender;
-  if(!target.hp)continue;
-  if(effect.kind==='Flinch')target.flinch=true;
-  else if(!target.condition)target.condition={kind:effect.kind,duration:effect.duration??(effect.kind==='Trap'?1:2)};
-  else continue;
-  note(target.name+' gained '+effect.kind+'.');
+  if(!attacker.hp||!target.hp){
+   effect.resolution=(!attacker.hp?attacker.name:target.name)+' fainted before it could apply.';
+   continue;
+  }
+  if(effect.kind==='Trap'){
+   if(target.trapped){effect.resolution=target.name+' is already trapped.';continue}
+   target.trapped=effect.duration??1;
+  }else{
+   if(target.condition){effect.resolution=target.name+' already has '+target.condition.kind+'.';continue}
+   target.condition=effect.kind==='Poison'
+    ?{kind:'Poison',turnsUntilDamage:poisonDamageInterval}
+    :{kind:effect.kind,duration:effect.duration??2};
+  }
+  effect.resolution=target.name+' gained '+effect.kind+'.';
+  note(effect.resolution);
  }
 }
 function attack(name,attacker,target){
  const [type,power,dice,bonuses]=move(name,attacker);
- const blocked=prepareTurn(attacker);
- if(blocked)return {name,pokemon:attacker.name,blocked,score:-Infinity,effects:[]};
+ const checks=[];
+ const blocked=prepareTurn(attacker,checks);
+ if(blocked)return {name,pokemon:attacker.name,blocked,score:-Infinity,effects:[],checks};
  const diceRolls=dice.split(/;\s*/).flatMap(group=>{
   const [count,sides]=group.split('D').map(Number);
   return Array.from({length:count},()=>roll(sides));
@@ -179,55 +213,127 @@ function attack(name,attacker,target){
  const parsed=bonuses.map(parseEffect);
  const red=parsed.some(effect=>effect.threshold!==null)?roll(6):null;
  const effects=parsed.map(effect=>({...effect,target:effect.threshold,
-  hit:effect.threshold===null||red>=effect.threshold,supported:Boolean(effect.kind)||/^Recover on /i.test(effect.text)}));
+  hit:effect.threshold===null||red>=effect.threshold,supported:Boolean(effect.kind)||/^Recover\s+(?:on\b|\d+\b)/i.test(effect.text)}));
  const burn=attacker.condition?.kind==='Burn'?1:0;
- return {name,pokemon:attacker.name,dice,diceRolls,diceTotal,power:power-burn,level:attacker.level,mod,red,effects,
-  score:diceTotal+power-burn+attacker.level+mod,recover:effects.some(effect=>/^Recover on /i.test(effect.text)&&effect.hit)};
+ return {name,pokemon:attacker.name,dice,diceRolls,diceTotal,power,burn,level:attacker.level,mod,red,effects,checks,
+  score:diceTotal+power-burn+attacker.level+mod};
 }
 const signed=value=>value<0?'− '+Math.abs(value):'+ '+value;
 function rollBreakdown(result){
  if(result.blocked)return result.blocked;
- return result.dice+' ['+result.diceRolls.join(', ')+'] '+signed(result.power)+' power '+signed(result.level)+' level '+signed(result.mod)+' type = '+result.score;
+ return rollTerms(result).map(([,label])=>label).join(' ');
+}
+function rollTerms(result){
+ return [
+  ['dice',result.dice+' ['+result.diceRolls.join(', ')+']'],
+  ['power',signed(result.power)+' power'],
+  ['level',signed(result.level)+' level'],
+  ['type',signed(result.mod)+' type'],
+  ...(result.burn?[['condition','− '+result.burn+' Burn']]:[]),
+  ['total','= '+result.score]
+ ];
+}
+let pendingClashAnimation=null;
+function roundSummary(round,animate=false){
+ if(!round)return '<p class="roll-line roll-result muted">No roll yet</p>';
+ const labels=terms=>terms.map(([kind,label,passed])=>'<span class="roll-'+kind+'">'+escapeChip(label)+
+  (passed?'<span class="roll-check-passed" role="img" aria-label="Threshold met" data-guide-tip="The Red d6 met this effect’s threshold. The round summary shows what actually applied.">✓</span>':'')+'</span>').join(' ');
+ const outcome='<p class="roll-line roll-result">'+escapeChip(round.outcome)+'</p>';
+ if(round.catchRoll){
+  const {die,bonus,total,target}=round.catchRoll;
+  return '<p class="roll-line roll-result">'+labels([['dice','Catch d6 ['+die+']'],...(bonus?[['power','+ '+bonus+' Great Ball']]:[]),['total','= '+total+' vs '+target+'+']])+'</p>'+outcome;
+ }
+ const sides=round.sides.map((result,index)=>{
+  const terms=result.blocked?[['condition',result.blocked]]:rollTerms(result).slice(0,-1);
+  if(!result.blocked)terms.push(['total','=']);
+  const checks=[
+   ...(result.checks??[]).map(check=>['condition',check.kind+' d6 '+check.die+' vs '+check.threshold+'+']),
+   ...(result.red!=null?[['red','Red d6 '+result.red]]:[])
+  ];
+  return '<div class="roll-side'+(index?' roll-opponent':'')+'">'+
+   '<p class="roll-line roll-name">'+escapeChip((index?'Opponent':'You')+' · '+result.pokemon+' · '+result.name)+'</p>'+
+   '<div class="roll-equation"><p class="roll-line roll-terms"'+(result.blocked?'':' aria-label="'+escapeChip(rollBreakdown(result))+'"')+'>'+labels(terms)+'</p>'+
+   '<strong class="roll-total roll-score"'+(result.blocked?' aria-label="No attack roll"':'')+'>'+escapeChip(result.blocked?'—':result.score)+'</strong></div>'+
+   '<p class="roll-line roll-checks">'+labels(checks)+'</p></div>';
+ });
+ const [ally,opponent]=round.sides;
+ if(!ally||!opponent)return '<div class="roll-clash">'+sides.join('')+'</div>'+outcome;
+ const allyScore=ally.blocked?-Infinity:ally.score, opponentScore=opponent.blocked?-Infinity:opponent.score;
+ const [symbol,result,description]=allyScore>opponentScore?['>','won','You won the attack roll']:
+  allyScore<opponentScore?['<','lost','The opponent won the attack roll']:
+  ['=','tied',ally.blocked&&opponent.blocked?'Neither side rolled an attack':'The attack rolls tied'];
+ const indicator='<span class="roll-comparison '+result+(animate?' animated':'')+
+  '" role="img" tabindex="0" aria-label="'+description+'" data-guide-tip="'+description+'">'+escapeChip(symbol)+'</span>';
+ const health=round.health?.map(({name,hp,after,max,effects},index)=>
+  '<p><strong>'+escapeChip(name)+'</strong> · '+uiSymbol('♥','HP','hp-symbol')+' '+hp+' → '+after+'/'+max+
+  (after===0?' '+uiSymbol('×','Fainted'):effects.map(effect=>effectBadge(effect)).join(''))+'</p>').join('')??'';
+ const effects=round.sides.flatMap((side,index)=>side.effects.filter(effect=>effect.hit||effect.target!=null).map(effect=>{
+  const {text,target,hit,supported,resolution}=effect;
+  const detail=resolution??(!hit?'Threshold missed.':supported?'Threshold met.':target==null?'Reference only.':'Threshold met. Effect is preview-only.');
+  const tip=(target==null?'':('Red d6 '+side.red+' against '+target+'+. '))+detail;
+  return '<li tabindex="0" data-guide-tip="'+escapeChip(tip)+'">'+
+   uiSymbol(index?'▶':'◀',(index?'Opponent':'You'),'roll-effect-side')+' '+
+   labels([['red',text,hit&&target!=null]])+' · '+escapeChip(detail)+'</li>';
+ })).join('');
+ const events=(round.events??[]).map(message=>'<li>'+escapeChip(message)+'</li>').join('');
+ return '<div class="roll-clash">'+sides[0]+indicator+sides[1]+'</div>'+outcome+
+  (health?'<div class="roll-health">'+health+'</div>':'')+
+  (effects||events?'<ul class="roll-events" aria-label="Round effects and events">'+effects+events+'</ul>':'');
 }
 function renderRound(){
  const round=state.lastRound;
  get('last-round').innerHTML=round
-  ?'<h3>Last battle roll</h3><div class="round-grid">'+round.sides.map(result=>{
+  ?'<h3>Last battle roll</h3>'+roundSummary(round)+(round.sides.length?'<div class="round-grid">'+round.sides.map(result=>{
    const effects=result.effects.map(effect=>'<small>'+escapeChip(effect.text)+' · '+(effect.target===null&&!effect.supported?'reference':effect.hit?(effect.supported?'passed':'passed · preview'):'missed')+'</small>').join('<br>');
    return '<div class="card round-card"><h3>'+escapeChip(result.pokemon)+' · '+escapeChip(result.name)+'</h3><p>'+escapeChip(rollBreakdown(result))+'</p><p class="red-die">Red d6 · '+escapeChip(result.red??'—')+'</p>'+effects+'</div>';
-  }).join('')+'</div><p class="round-outcome">'+escapeChip(round.outcome)+'</p>'
+  }).join('')+'</div>':'')
   :'';
 }
 
 function duel(name){
  if(state.phase!=='fight'||needsReplacement())return;
  const ally=state.team[state.active],enemy=state.enemy[0],reply=pick(enemy.moves);
+ const logStart=state.log.length;
+ const participants=[ally,enemy];
+ const start=participants.map(member=>({name:member.name,hp:member.hp}));
  const a=attack(name,ally,enemy),b=attack(reply,enemy,ally);
- const outcome=a.score>b.score?enemy.name+' loses 1 HP.':b.score>a.score?ally.name+' loses 1 HP.':'Tie. No damage.';
- if(a.score>b.score&&enemy.hp>0)enemy.hp--;
- if(b.score>a.score&&ally.hp>0)ally.hp--;
- state.lastRound={sides:[a,b],outcome};
- const describe=result=>result.name+' ('+rollBreakdown(result)+(result.red===null?'':'; red d6 '+result.red)+')';
- note(describe(a)+' vs '+describe(b)+'. '+outcome);
- for(const [member,result] of [[ally,a],[enemy,b]]){
-  if(result.recover&&member.hp>0&&member.hp<member.max){member.hp++;note(member.name+' recovered 1 HP.')}
- }
- for(const member of [ally,enemy]){
-  if(member.hp>0&&member.condition?.kind==='Poison'){
-   member.hp--;
-   note(member.name+' lost 1 HP to Poison.');
+ const loser=a.score>b.score?enemy:b.score>a.score?ally:null;
+ const winner=loser===ally?enemy:loser===enemy?ally:null;
+ const exchanges=[[ally,enemy,a],[enemy,ally,b]];
+ let damagePrevented=false;
+ for(const [attacker,defender,result] of exchanges){
+  for(const effect of result.effects){
+   if(!effect.hit||effect.kind!=='Flinch')continue;
+   const target=effect.self?attacker:defender;
+   const preventsDamage=target===winner&&loser?.hp>0;
+   effect.resolution=preventsDamage?target.name+'’s attack damage was prevented.':target.name+' had no attack damage to prevent.';
+   damagePrevented||=preventsDamage;
   }
  }
- if(ally.hp&&enemy.hp){
-  applyConditions(a,ally,enemy);
-  applyConditions(b,enemy,ally);
+ const outcome=damagePrevented?'Flinch prevented '+winner.name+'’s attack damage.':
+  loser?.hp>0?loser.name+' lost 1 HP to '+winner.name+'’s attack.':loser?'No HP lost from the attack.':'Tie. No HP lost from attacks.';
+ if(loser?.hp>0&&!damagePrevented)loser.hp--;
+ for(const [member,,result] of exchanges){
+  let recovered=false;
+  for(const effect of result.effects){
+   if(!effect.hit||!effect.supported||effect.kind)continue;
+   if(recovered)effect.resolution='This move already restored 1 HP.';
+   else if(!member.hp)effect.resolution=member.name+' fainted before it could recover.';
+   else if(member.hp>=member.max)effect.resolution=member.name+' was already at full HP.';
+   else{
+    member.hp++;
+    recovered=true;
+    effect.resolution=member.name+' recovered 1 HP.';
+    note(effect.resolution);
+   }
+  }
  }
+ participants.forEach(tickPoison);
+ for(const [attacker,defender,result] of exchanges)applyConditions(result,attacker,defender);
+ const health=participants.map((member,index)=>({...start[index],after:member.hp,max:member.max,effects:activeEffects(member)}));
  if(!ally.hp&&!state.team.some(member=>member.hp>0)){
   whiteout();
-  render();
-  return;
- }
- if(!enemy.hp){
+ }else if(!enemy.hp){
   const encounter=state.townBattle??here();
   const clearKey=state.townBattle?.key??state.location;
   gainKnockoutXP(ally,enemy);
@@ -236,7 +342,10 @@ function duel(name){
    state.credits++;
    note('Earned 1 shop credit.');
   }
-  if(state.enemy.length)note(encounter.label+' sent out '+state.enemy[0].name+'.');
+  if(state.enemy.length){
+   const next=state.enemy[0];
+   note(encounter.label+' sent out '+next.name+' ('+next.hp+'/'+next.max+' HP).');
+  }
   else if(encounter.kind==='gym'){
    state.cleared.add(clearKey);
    finishEncounter('Gym cleared. Badge points: '+badgePoints()+'.','Battle won');
@@ -248,6 +357,13 @@ function duel(name){
    finishEncounter(encounter.label+' defeated.','Battle won');
   }
  }
+ if(state.phase==='battle-result')note('Your party recovered to full HP.');
+ const resolutions=new Set([a,b].flatMap(result=>result.effects.map(effect=>effect.resolution)));
+ const events=state.log.slice(0,state.log.length-logStart).reverse().filter(message=>!resolutions.has(message));
+ state.lastRound={sides:[a,b],outcome,health,events};
+ pendingClashAnimation=state.lastRound;
+ const describe=result=>result.name+' ('+rollBreakdown(result)+(result.red==null?'':'; red d6 '+result.red)+')';
+ note(describe(a)+' vs '+describe(b)+'. '+outcome);
  render();
 }
 function compiledChip(member){
@@ -261,20 +377,21 @@ function hp(member,showXP=false,card=null,sidebar=false,moves=''){
  const classes=progress.map(event=>event.kind).join(' ');
  const xp=member.xp??0,cost=xpToLevel(member),fraction=Math.min(1,xp/cost);
  const from=progress.find(event=>event.kind==='xp-gain')?.xpFrom??fraction;
- const xpBar=showXP?'<div class="xp-bar" role="progressbar" aria-label="'+escapeChip(member.name)+' XP" aria-valuemin="0" aria-valuemax="'+cost+'" aria-valuenow="'+Math.min(cost,xp)+'"><span class="xp-fill" style="--xp-from:'+from+';--xp-to:'+fraction+'"></span></div><small>'+xp+' / '+cost+' XP</small>':'';
- const condition=[member.condition?.kind,member.flinch?'Flinch':null].filter(Boolean)
-  .map(label=>'<span class="condition">'+escapeChip(label)+'</span>').join('');
+ const xpBar=showXP?'<div class="xp-bar" role="progressbar" aria-label="'+escapeChip(member.name)+' XP" aria-valuemin="0" aria-valuemax="'+cost+'" aria-valuenow="'+Math.min(cost,xp)+'"><span class="xp-fill" style="--xp-from:'+from+';--xp-to:'+fraction+'"></span></div><small>'+uiSymbol('✧','XP','xp-symbol')+' '+xp+' / '+cost+'</small>':'';
+ const condition=activeEffects(member).map(effectBadge).join('');
  const item=[member.equipment?.attach??member.heldItem,member.equipment?.berry].filter(Boolean)
   .map(name=>'<span class="card">'+escapeChip(name)+'</span>').join('');
- const extras='<div class="party-card-extras">'+item+condition+'</div>';
+ const status=condition||(moves?(member.hp>0?uiSymbol('—','No active status or effects','muted'):uiSymbol('×','Fainted')):'');
+ const extras='<div class="party-card-extras">'+item+status+'</div>';
  const layout=sidebar?'<div class="party-card-layout"><div>'+visuals+(moves?extras:'')+'</div>'+(moves||extras)+'</div>':visuals;
- return '<div class="card monster-status '+classes+'">'+layout+'<div class="monster-detail"><div class="spread"><strong>'+escapeChip(member.name)+'</strong><small>Lv. '+member.level+'</small></div><meter aria-label="'+escapeChip(member.name)+' HP" min="0" max="'+member.max+'" value="'+member.hp+'"></meter><small>'+member.hp+' / '+member.max+' HP</small>'+xpBar+(sidebar?'':condition)+'</div></div>';
+ const name='<span class="pokemon-name"><strong>'+escapeChip(member.name)+'</strong>'+typeBadges([member.type,member.secondary],true)+'</span>';
+ return '<div class="card monster-status '+classes+'">'+layout+'<div class="monster-detail"><div class="spread">'+name+'<small>Lv. '+member.level+'</small></div><meter aria-label="'+escapeChip(member.name)+' HP" min="0" max="'+member.max+'" value="'+member.hp+'"></meter><small>'+uiSymbol('♥','HP','hp-symbol')+' '+member.hp+' / '+member.max+'</small>'+xpBar+(sidebar?'':condition)+'</div></div>';
 }
 function battleSide(member,heading,isAlly,card=compiledChip(member)){
  const abilities=memberForm(member)?.abilities??[];
- return '<section class="battle-side'+(isAlly?' ally':'')+'"><h3>'+heading+'</h3>'+hp(member,isAlly,card)+
-  (abilities.length?'<div class="battle-abilities" aria-label="Abilities">'+abilities.map(ability=>'<span>'+escapeChip(ability)+'</span>').join('')+'</div>':'')+
-  '</section>';
+ return '<section class="battle-side'+(isAlly?' ally':'')+'"><h3>'+heading+'</h3><div class="battle-side-content"><div class="battle-chip-panel">'+hp(member,isAlly,card)+
+  '<div class="battle-abilities"'+(abilities.length?' aria-label="Abilities"':' aria-hidden="true"')+'>'+abilities.map(ability=>chipIcon('ability-'+iconKey(ability),ability)).join('')+'</div>'+
+  '</div></div></section>';
 }
 function wildMatchup(ally,wild){
  return '<div class="battle-matchup">'+battleSide(ally,'Your active Pokémon',true)+

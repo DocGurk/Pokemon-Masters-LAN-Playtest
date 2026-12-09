@@ -15,11 +15,12 @@ function openFacility(title,build){
    element.textContent=value;
    content.append(element);
   };
-  const button=(label,run,disabled=false)=>{
+  const button=(label,run,disabled=false,icon)=>{
    const element=document.createElement('button');
    element.type='button';
    element.className='secondary';
    element.textContent=label;
+   if(icon)element.dataset.uiIcon=icon;
    element.disabled=disabled;
    if(!disabled)labelShortcut(element,actionKeys[actionIndex++]);
    element.onclick=()=>{run();render();refresh();get('facility-title').focus()};
@@ -31,6 +32,7 @@ function openFacility(title,build){
  dialog.showModal();
 }
 function openBox(){
+ get('facility-title').dataset.uiIcon='box';
  openFacility('Pokémon Box',(text,button)=>{
   const {team,box}=state;
   text('h3','Party · '+team.length+'/'+partyLimit);
@@ -39,16 +41,17 @@ function openBox(){
     box.push(...team.splice(index,1));
     if(index===state.active)state.active=0;
     else if(index<state.active)state.active--;
-   },team.length<=1);
+   },team.length<=1,'download');
   }
   text('h3','Box · '+box.length+' stored');
   if(team.length===partyLimit&&box.length)text('p','Deposit a Pokémon to make room.');
   for(const [index,member] of box.entries()){
-   button('Withdraw '+member.name,()=>team.push(...box.splice(index,1)),team.length>=partyLimit);
+   button('Withdraw '+member.name,()=>team.push(...box.splice(index,1)),team.length>=partyLimit,'upload');
   }
  });
 }
 function openShop(settlement){
+ get('facility-title').dataset.uiIcon='shop';
  const stock=settlement.celadon
   ?[['Potion',1,1,0],['Great Ball',1,2,0],['Potion',3,2,0],['Great Ball',3,3,0]]
   :[['Potion',1,1,0],['Great Ball',1,2,1],['Great Ball',3,5,2]];
@@ -63,7 +66,7 @@ function openShop(settlement){
      state.credits-=price;
      state.bag[item]=(state.bag[item]??0)+count;
      note('Bought '+count+' × '+item+'.');
-    },locked||state.credits<price);
+    },locked||state.credits<price,'shop');
   }
  });
 }
@@ -107,27 +110,39 @@ function renderTeamEquipment(){
  };
  get('equipment-card-choice').onchange=event=>setEquipment(index,equipmentSlot,event.target.value);
 }
-function moveRollStats(member,name){
- const [type,power,dice,effects]=move(name,member);
+function moveRollStats(member,name,target){
+ const entry=move(name,member);
+ if(!entry)return null;
+ const [type,power,dice,effects=[]]=entry;
+ if(!validMove({power,dice}))return null;
  const reference=moveReference[moveKey(name)];
- const matches=reference?.dice===dice&&reference.power===power&&Number.isFinite(reference.expected);
+ const matches=reference?.dice===dice&&reference.power===power&&
+  [reference.expected,reference.minimum,reference.maximum].every(Number.isFinite);
  const groups=matches?[]:dice.split(/;\s*/).map(group=>group.split('D').map(Number));
  const minimum=matches?reference.minimum:power+groups.reduce((sum,[count])=>sum+count,0);
  const maximum=matches?reference.maximum:power+groups.reduce((sum,[count,sides])=>sum+count*sides,0);
- const modifier=member.level-(member.condition?.kind==='Burn'?1:0);
+ const burn=member.condition?.kind==='Burn'?1:0;
+ const matchup=target?effectiveness(type,target):0;
+ const modifier=member.level-burn+matchup;
  const expected=(matches?reference.expected:(minimum+maximum)/2)+modifier;
- return {type,power,dice,effects,minimum:minimum+modifier,maximum:maximum+modifier,expected};
+ return {type,power,dice,effects,burn,matchup,minimum:minimum+modifier,maximum:maximum+modifier,expected};
 }
-function renderMemberMoves(member,expanded){
+function renderMemberMoves(member){
  const rows=member.moves.map(name=>{
-  const {type,power,dice,effects,minimum,maximum,expected}=moveRollStats(member,name);
-  const explanation=[dice+' · Power '+power,...effects].map(escapeChip).join('<br>');
-  return '<tr><th scope="row">'+escapeChip(name)+'<br><small>'+escapeChip(type)+'</small></th>'+
+  const stats=moveRollStats(member,name);
+  if(!stats)return '<tr><th scope="row">'+escapeChip(name)+'</th><td colspan="3">Move data unavailable</td></tr>';
+  const {type,power,dice,effects,minimum,maximum,expected}=stats;
+  const explanation='<span class="move-roll-label">'+escapeChip(dice)+' · '+chipIcon('power','Power','','',true)+' '+escapeChip(power)+'</span>'+
+   effects.map(effect=>{
+    const [key]=chipEffects[effect]??[];
+    return '<span class="move-effect-label">'+(key?chipIcon(key,effect):'')+escapeChip(effect)+'</span>';
+   }).join('');
+  return '<tr><th scope="row"><span class="move-name-label">'+chipIcon('type-'+iconKey(type),type,'','',true)+escapeChip(name)+'</span></th>'+
    '<td class="roll-number">'+escapeChip(expected)+'</td><td class="roll-number">'+escapeChip(minimum)+'–'+escapeChip(maximum)+'</td><td>'+explanation+'</td></tr>';
  }).join('');
- return '<details class="move-details"'+(expanded?' open':'')+'><summary>Moves</summary>'+
+ return '<details class="move-details" open><summary>Moves</summary>'+
   '<p class="muted">Neutral attack rolls include level and current Burn. Range is the lowest to highest roll.</p>'+
-  '<table class="move-table"><thead><tr><th scope="col">Move</th><th scope="col">EV</th><th scope="col">Damage range</th><th scope="col">Explanation</th></tr></thead><tbody>'+rows+'</tbody></table></details>';
+  '<table class="move-table"><thead><tr><th scope="col">Move</th><th scope="col" data-ui-icon="ev">EV</th><th scope="col" data-ui-icon="roll-range">Roll range</th><th scope="col">Explanation</th></tr></thead><tbody>'+rows+'</tbody></table></details>';
 }
 function renderParties(){
  const members=state.team.map((member,index)=>({member,index}));
@@ -137,8 +152,9 @@ function renderParties(){
   container.innerHTML=ordered.map(({member,index})=>{
    const current=index===state.active;
    const disabled=current||!member.hp||isTrapped();
-   const switchButton='<button class="secondary" type="button" data-party-index="'+index+'"'+(disabled?' disabled':'')+'>'+(current&&member.hp?'Active':member.hp?'Set active':'Fainted')+'</button>';
-   const moves=manage?renderMemberMoves(member,current):'';
+   const switchIcon=!member.hp?'close':current?'confirm':'switch';
+   const switchButton='<button class="secondary" type="button" data-ui-icon="'+switchIcon+'" data-party-index="'+index+'"'+(disabled?' disabled':'')+'>'+(current&&member.hp?'Active':member.hp?'Set active':'Fainted')+'</button>';
+   const moves=manage?renderMemberMoves(member):'';
    return '<div class="party-entry'+(!manage&&!current?' bench':'')+'">'+hp(member,true,null,true,moves)+switchButton+'</div>';
   }).join('')||'<p class="muted">Pick a starter to fill your first team slot.</p>';
   for(const button of container.querySelectorAll('[data-party-index]')){

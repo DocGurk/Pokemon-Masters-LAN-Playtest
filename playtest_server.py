@@ -16,6 +16,7 @@ MAX_ROOM_SAVE = 4 * MAX_REQUEST + 64 * 1024
 MAX_CREATED_ROOMS = 16
 ROOM_IDLE_SECONDS = 2 * 60 * 60
 CHALLENGE_SECONDS = 120
+PLAYER_HEARTBEAT_SECONDS = 15
 
 
 @dataclass
@@ -33,6 +34,10 @@ class Room:
     last_active: float = field(default_factory=monotonic)
     saved_states: dict = field(default_factory=dict)
     challenges: dict = field(default_factory=dict)
+
+    def connected_players(self, now):
+        return [seat for seat in self.players.values()
+                if now - seat.get("last_seen", float("-inf")) < PLAYER_HEARTBEAT_SECONDS]
 
     def finish_challenge(self, challenge, message):
         del self.challenges[challenge.sender]
@@ -129,6 +134,13 @@ def valid_saved_trainer(state):
 class PlaytestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def end_headers(self):
+        if self.command in ("GET", "HEAD"):
+            path = urlsplit(self.path).path
+            if path == "/" or path.endswith((".html", ".js", ".css")):
+                self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
 
     def reply(self, status, payload):
         body = json.dumps(payload, allow_nan=False).encode()
@@ -237,6 +249,8 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
                 room.players[token] = player
             if player is None:
                 return 403, {"error": "Join the room again."}
+            player["last_seen"] = now
+            connected = room.connected_players(now)
             room.expire_challenges(now)
             slot = player["slot"]
             challenge = room.challenge_for(slot)
@@ -254,7 +268,7 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
                     target = request.get("target")
                     if type(target) is not int or target == slot:
                         return 400, {"error": "Choose another trainer to challenge."}
-                    opponent = next((seat for seat in room.players.values() if seat["slot"] == target), None)
+                    opponent = next((seat for seat in connected if seat["slot"] == target), None)
                     if not opponent or opponent["afk"] or player["afk"]:
                         return 409, {"error": "Both trainers must be available."}
                     if challenge or room.challenge_for(target):
@@ -304,7 +318,7 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
                             for key in ("location", "phase", "movement")
                         },
                     }
-                    for seat in room.players.values()
+                    for seat in connected
                 ],
             }
 

@@ -1,20 +1,23 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokémon Masters · First Badge</title>
-<link rel="stylesheet" href="assets/game/game.css">
+<link rel="stylesheet" href="assets/game/game.css?v=20261209-4">
+<link rel="stylesheet" href="assets/game/icons.css?v=20261209-4">
 <main>
 <section class="panel pad">
-<form id="lan-form" class="spread"><label>Room code <input id="room-code" required maxlength="6" autocomplete="off"></label><button id="join-room" disabled>Join LAN room</button></form>
-<form id="create-room-form" class="spread"><label>Room size <select id="room-size">
+<button id="play-solo" data-ui-icon="solo" type="button" disabled>Play solo</button>
+<form id="lan-form" class="spread"><label>Room code <input id="room-code" required maxlength="6" autocomplete="off"></label><button id="join-room" data-ui-icon="join" disabled>Join LAN room</button></form>
+<form id="create-room-form" class="spread"><label>Room capacity <select id="room-size" aria-describedby="room-capacity-help">
  <option value="1">Solo</option><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option>
-</select></label><button id="create-room" disabled>Create room</button></form>
+</select></label><button id="create-room" data-ui-icon="add" disabled>Create room</button></form>
+<p id="room-capacity-help" class="muted">You can start playing before the room fills.</p>
 <div id="load-room-controls">
- <button id="load-room" type="button" class="secondary" disabled>Load room save</button>
+ <button id="load-room" data-ui-icon="upload" type="button" class="secondary" disabled>Load room save</button>
  <input id="room-save-file" type="file" accept=".json,application/json" hidden>
 </div>
 <p id="lan-status" role="status">Loading map…</p>
 <div id="save-room-controls" hidden>
- <button id="save-room" type="button" class="secondary">Download room save</button>
+ <button id="save-room" data-ui-icon="download" type="button" class="secondary">Download room save</button>
  <p id="room-save-status" role="status"></p>
 </div>
 </section>
@@ -24,32 +27,34 @@
 <div class="spread"><span>Room trainers</span></div>
 <div class="trainer-list" id="trainers"></div>
 <div class="room-presence">
- <button id="toggle-afk" type="button" class="secondary" aria-pressed="false">Mark AFK</button>
+ <button id="toggle-afk" data-ui-icon="afk" type="button" class="secondary" aria-pressed="false">Mark AFK</button>
  <div id="room-challenge-controls" hidden>
   <label>Challenge <select id="challenge-target"></select></label>
-  <button id="send-challenge" type="button" class="secondary">Send challenge</button>
+  <button id="send-challenge" data-ui-icon="battle" type="button" class="secondary">Send challenge</button>
  </div>
 </div>
 <p id="room-challenge-notice" role="status"></p>
 <aside id="incoming-challenge" class="panel pad" aria-labelledby="incoming-challenge-title" hidden>
  <strong id="incoming-challenge-title"></strong>
  <p id="incoming-challenge-time"></p>
- <button id="accept-challenge" type="button">Accept</button>
- <button id="decline-challenge" type="button" class="secondary">Decline</button>
+ <button id="accept-challenge" data-ui-icon="confirm" type="button">Accept</button>
+ <button id="decline-challenge" data-ui-icon="close" type="button" class="secondary">Decline</button>
 </aside>
 </section>
 <nav id="game-tabs" class="game-views" aria-label="Game view">
-<button id="overworld-tab" type="button" class="secondary" aria-controls="overworld-view" aria-pressed="true">Overworld</button>
-<button id="battle-tab" type="button" class="secondary" aria-controls="battle-view" aria-pressed="false" disabled>Battle</button>
-<button id="wild-tab" type="button" class="secondary" aria-controls="wild-view" aria-pressed="false" disabled>Wild battle</button>
-<button id="log-tab" type="button" class="secondary" aria-controls="log-view" aria-pressed="false">Log</button>
-<button id="team-tab" type="button" class="secondary" aria-controls="team-view" aria-pressed="false">Team</button>
-<button id="open-snapshots" type="button" class="secondary" aria-keyshortcuts="P">Team snapshots</button>
-<button id="open-shortcuts" type="button" class="secondary" aria-keyshortcuts="?">Hotkeys</button>
+<button id="overworld-tab" data-ui-icon="map" type="button" class="secondary" aria-controls="overworld-view" aria-pressed="true">Overworld</button>
+<button id="battle-tab" data-ui-icon="battle" type="button" class="secondary" aria-controls="battle-view" aria-pressed="false" disabled>Battle</button>
+<button id="wild-tab" data-ui-icon="wild" type="button" class="secondary" aria-controls="wild-view" aria-pressed="false" disabled>Wild battle</button>
+<button id="log-tab" data-ui-icon="log" type="button" class="secondary" aria-controls="log-view" aria-pressed="false">Log</button>
+<button id="team-tab" data-ui-icon="team" type="button" class="secondary" aria-controls="team-view" aria-pressed="false">Team</button>
+<button id="guide-tab" data-ui-icon="guide" type="button" class="secondary" aria-controls="guide-view" aria-pressed="false" aria-keyshortcuts="G">Guide</button>
+<button id="options-tab" data-ui-icon="options" type="button" class="secondary" aria-controls="options-view" aria-pressed="false">Options</button>
+<button id="open-snapshots" data-ui-icon="snapshot" type="button" class="secondary" aria-keyshortcuts="P">Team snapshots</button>
+<button id="open-shortcuts" data-ui-icon="keys" type="button" class="secondary" aria-keyshortcuts="?">Hotkeys</button>
 
-<button id="open-inventory" type="button" class="secondary">Inventory</button></nav><dialog id="inventory" class="panel pad"><form method="dialog"><div class="spread"><h2 id="inventory-title">Inventory</h2><button class="secondary">Close</button></div></form><dl id="inventory-items"></dl></dialog>
+<button id="open-inventory" data-ui-icon="inventory" type="button" class="secondary">Inventory</button></nav><dialog id="inventory" class="panel pad"><form method="dialog"><div class="spread"><h2 id="inventory-title" data-ui-icon="inventory">Inventory</h2><button class="secondary" data-ui-icon="close">Close</button></div></form><dl id="inventory-items"></dl></dialog>
 <div class="grid game-panel" id="overworld-view">
-<section class="panel map pad" aria-label="Campaign route"><div class="eyebrow">Campaign board</div><div class="spread"><h2>Road to Mt. Moon</h2><div class="map-controls"><button class="secondary map-toggle" id="map-center" type="button" aria-controls="map-viewport">Center on trainer</button><button class="secondary map-toggle" id="map-toggle" type="button" aria-controls="map-viewport">Fit full map</button></div></div><div class="battle-map-alert spread" id="battle-map-alert" hidden><strong id="battle-map-message"></strong><button id="map-return-battle" type="button">Return to battle</button></div><div class="map-viewport" id="map-viewport" role="region" aria-label="Scrollable campaign map" tabindex="0"><div class="board kanto-board" id="board" aria-label="Connected locations"></div></div><p class="muted" id="layer-status"></p><p class="muted" id="map-hint" aria-live="polite"></p></section>
+<section class="panel map pad" aria-label="Campaign route"><div class="eyebrow">Campaign board</div><div class="spread"><h2>Road to Mt. Moon</h2><div class="map-controls"><button class="secondary map-toggle" id="map-center" data-ui-icon="center" type="button" aria-controls="map-viewport">Center on trainer</button><button class="secondary map-toggle" id="map-toggle" data-ui-icon="fit" type="button" aria-controls="map-viewport">Fit full map</button></div></div><div class="battle-map-alert spread" id="battle-map-alert" hidden><strong id="battle-map-message"></strong><button id="map-return-battle" data-ui-icon="battle" type="button">Return to battle</button></div><div class="map-viewport" id="map-viewport" role="region" aria-label="Scrollable campaign map" tabindex="0"><div class="board kanto-board" id="board" aria-label="Connected locations"></div></div><p class="muted" id="layer-status"></p><p class="muted" id="map-hint" aria-live="polite"></p></section>
 <div class="overworld-sidebar">
 <div id="encounter-slot"><section class="panel pad" id="scene" aria-label="Current encounter"></section></div>
 <section class="panel pad"><div class="spread"><h3 id="team-title">Your team</h3><span class="status" id="bag"></span></div><div class="party" id="party"></div></section>
@@ -60,47 +65,55 @@
 <section id="wild-view" class="game-panel battle-screen" aria-label="Wild battle" hidden></section>
 <section id="team-view" class="game-panel team-management" aria-label="Team management" hidden>
  <section class="panel pad">
-  <div class="spread"><h2>Team</h2><button id="team-box" type="button" class="secondary" hidden>Open Pokémon Box</button></div>
+  <div class="spread"><h2>Team</h2><button id="team-box" data-ui-icon="box" type="button" class="secondary" hidden>Open Pokémon Box</button></div>
   <div class="party" id="managed-party"></div>
  </section>
  <aside class="panel pad" aria-labelledby="team-equipment-title">
-  <h2 id="team-equipment-title">Equipment</h2>
+  <h2 id="team-equipment-title" data-ui-icon="inventory">Equipment</h2>
   <div class="equipment-tabs" role="group" aria-label="Card type">
-   <button id="attach-cards-tab" class="secondary" type="button" aria-pressed="true">Attach cards</button>
-   <button id="berry-cards-tab" class="secondary" type="button" aria-pressed="false">Berry cards</button>
+   <button id="attach-cards-tab" data-ui-icon="attach" class="secondary" type="button" aria-pressed="true">Attach cards</button>
+   <button id="berry-cards-tab" data-ui-icon="berry" class="secondary" type="button" aria-pressed="false">Berry cards</button>
   </div>
   <div id="team-equipment" class="equipment-controls"></div>
  </aside>
 </section>
 <div id="log-view" class="game-panel" aria-label="Log" hidden><section class="panel pad" id="roll-panel"><div id="last-round" aria-live="polite"></div><h3 id="log-title">Roll &amp; event log</h3><ol class="log" id="log" aria-live="polite"></ol></section></div>
-<details class="bottom"><summary>Prototype rules</summary><p>Each browser controls one trainer. Trainers can move and battle independently.</p><p>Move effects use the red d6 threshold shown on the move. Burn reduces attack power by 1. Poison deals 1 HP after each round, beginning the following round. Sleep and Freeze end on a 4+ before attacking. Paralysis blocks attacks on 1–2. Confusion can deal 1 self-damage on 1–2 and lasts two turns by default. Flinch skips the next attack. Trap blocks switching, catching, and fleeing until the affected Pokémon takes its next turn. Each Pokémon can have one condition plus Flinch. Healing the party clears conditions.</p><p>Join from separate browsers with the same room code. Each trainer has their own team, bag, encounters, and badge progress. Restart the host to start a fresh room.</p><p>Each side rolls its move dice and adds Power, the attacker’s level, and the workbook’s modifier for the target’s primary type. The higher score deals 1 HP. Ties deal no damage. Every Pokémon has a maximum of 3 HP. For this prototype, a move with a numbered effect rolls one separate red d6 for those checks. Recovery changes HP. Other effects are displayed as previews.</p><p>Defeating a Pokémon of the same or higher level earns the Pokémon that landed the knockout 1 XP. Leveling up costs XP equal to the current level, capped at 5.</p><p>Roll a d6 for movement. Each connected space costs one point. You may stop early after moving at least one space. Resolve only the space where you stop. Wild encounters return when you revisit their routes. Each event and trainer clears once per run. Catch before or during a wild fight by rolling a d6 against the listed target. Great Ball adds +2. A failed throw ends the encounter as the wild Pokémon escapes. Running ends the encounter immediately. Caught Pokémon keep their remaining HP. The Pokémon Center heals the party and gives one Potion on the first visit.</p></details>
+<section id="guide-view" class="game-panel panel pad" aria-labelledby="guide-title" data-guide-src="assets/game/guide.html?v=20261209-4" hidden>
+ <h2 id="guide-title" data-ui-icon="guide">Guide</h2>
+ <p role="status">Loading guide…</p>
+</section>
+<section id="options-view" class="game-panel panel pad" aria-labelledby="options-title" data-options-src="assets/game/options.html?v=20261209-4" hidden>
+ <h2 id="options-title" data-ui-icon="options">Options</h2>
+ <p role="status">Loading options…</p>
+</section>
 </div></main>
 <dialog id="facility" class="panel pad" aria-labelledby="facility-title">
- <form method="dialog" class="spread"><h2 id="facility-title" tabindex="-1"></h2><button class="secondary">Close</button></form>
+ <form method="dialog" class="spread"><h2 id="facility-title" tabindex="-1"></h2><button class="secondary" data-ui-icon="close">Close</button></form>
  <div id="facility-content" class="actions"></div>
 </dialog>
 <dialog id="trainer-lineup-preview" class="panel pad" aria-labelledby="trainer-lineup-title">
  <form method="dialog" class="spread">
   <h2 id="trainer-lineup-title"></h2>
-  <button class="secondary" value="cancel">Close</button>
+  <button class="secondary" value="cancel" data-ui-icon="close">Close</button>
  </form>
  <div id="trainer-lineup-cards" class="trainer-lineup-grid"></div>
- <button id="confirm-trainer-battle" type="button" data-shortcut="1" aria-keyshortcuts="1">Start battle <kbd class="shortcut-key" aria-hidden="true">1</kbd></button>
+ <button id="confirm-trainer-battle" data-ui-icon="battle" type="button" data-shortcut="1" aria-keyshortcuts="1">Start battle <kbd class="shortcut-key" aria-hidden="true">1</kbd></button>
 </dialog>
 <dialog id="snapshots" class="panel pad" aria-labelledby="snapshots-title">
- <form method="dialog" class="spread"><h2 id="snapshots-title">Team snapshots</h2><button class="secondary">Close</button></form>
+ <form method="dialog" class="spread"><h2 id="snapshots-title" data-ui-icon="snapshot">Team snapshots</h2><button class="secondary" data-ui-icon="close">Close</button></form>
  <p>Team snapshots are stored in this browser. Download a JSON copy to keep it elsewhere.</p>
  <p id="snapshot-status" role="status"></p>
  <ol id="snapshot-list"></ol>
 </dialog>
 <dialog id="shortcuts" class="panel pad" aria-labelledby="shortcuts-title">
- <form method="dialog" class="spread"><h2 id="shortcuts-title">Hotkeys</h2><button class="secondary">Close</button></form>
+ <form method="dialog" class="spread"><h2 id="shortcuts-title" data-ui-icon="keys">Hotkeys</h2><button class="secondary" data-ui-icon="close">Close</button></form>
  <p>Press the key shown beside a move, route, or other action. Use Tab and Enter to reach any control.</p>
  <dl>
   <dt>R / S</dt><dd>Roll movement / Stop here</dd>
   <dt>O / B</dt><dd>Overworld / Battle</dd>
   <dt>W / L</dt><dd>Wild battle / Log</dd>
   <dt>T</dt><dd>Team management</dd>
+  <dt>G</dt><dd>Guide</dd>
   <dt>C / M</dt><dd>Center trainer / Fit map</dd>
   <dt>Shift+1–6</dt><dd>Set the corresponding party member active from Overworld or Team</dd>
   <dt>Alt</dt><dd>Hold while hovering artwork to enlarge it</dd>
@@ -136,12 +149,14 @@ const routeBends={};
 const layerMaps={};
 const roadRules=([from,to,rules])=>rules??{badgePoints:from==='pewter'&&to==='route3'?1:0};
 </script>
-<script src="assets/game/state.js"></script>
-<script src="assets/game/catalog.js"></script>
-<script src="assets/game/artwork.js"></script>
-<script src="assets/game/map.js"></script>
-<script src="assets/game/battle.js"></script>
-<script src="assets/game/team.js"></script>
-<script src="assets/game/views.js"></script>
-<script src="assets/game/session.js"></script>
+<script src="assets/game/state.js?v=20261209-4"></script>
+<script src="assets/game/catalog.js?v=20261209-4"></script>
+<script src="assets/game/artwork.js?v=20261209-4"></script>
+<script src="assets/game/map.js?v=20261209-4"></script>
+<script src="assets/game/battle.js?v=20261209-4"></script>
+<script src="assets/game/team.js?v=20261209-4"></script>
+<script src="assets/game/views.js?v=20261209-4"></script>
+<script src="assets/game/guide.js?v=20261209-4"></script>
+<script src="assets/game/options.js?v=20261209-4"></script>
+<script src="assets/game/session.js?v=20261209-4"></script>
 </html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Pokémon Masters Guide</title>
+ <link rel="stylesheet" href="game.css">
+ <script src="guide.js" defer></script>
+<link rel="stylesheet" href="icons.css">
+</head>
+<body>
+<main>
+ <p><a class="guide-return" href="/">Return to Pokémon Masters</a></p>
+<section id="guide-view" class="game-panel panel pad" aria-labelledby="guide-title">
+ <div class="guide-header"><h2 id="guide-title" data-ui-icon="guide">Guide</h2><nav aria-label="Guide sections"><a href="#guide-icons">Icon key</a><a href="#guide-anatomy">Chip and card anatomy</a><a href="#guide-reference">Terminology reference</a></nav></div>
+ <div class="guide-topics">
+  <section><h3>Rooms and trainers</h3><p>Choose Play solo or share your Room Code with friends. A room runs solo whenever only one trainer is connected. Play continues as trainers join or leave. Each trainer has separate progress. Download a Room Save to resume later. Use Challenge to invite another connected trainer and AFK when you step away.</p></section>
+  <section><h3>Movement and map spaces</h3><p>Roll movement, then hover or focus a reachable space to preview the route. Click to travel there. You can stop early after moving at least one space. A Portal can take you to another layer with your remaining movement. Stop Movement ends travel on arrival.</p></section>
+  <section><h3>Encounters</h3><p>During a Wild Encounter, use a Catch Roll or Great Ball before or during a fight. A failed throw ends the encounter. Preview Trainer, Rocket Grunt, Special Trainer, Gym, and Rival lineups before fighting. Follow the instructions on a Special Event and mark it resolved.</p></section>
+  <section><h3>Combat</h3><p>Compare move dice, Power, Level, and type modifiers before choosing a move. The higher Attack Roll takes 1 HP off the opponent. Ties deal no attack damage. The Red d6 checks move effects separately. Some effects appear as previews in the Log. Send out another party member when the active Pokémon faints.</p></section>
+  <section><h3>Statuses and effects</h3><p>A Pokémon can have only one Status at a time. Independent Effects can coexist with it. For example, Burn reduces your attack roll, Poison drains HP every second turn, and Trap can affect a Pokémon that already has either status.</p></section>
+  <section><h3>Party and equipment</h3><p>Use Team to change your active Pokémon, check EV and Roll Range, and equip one Attach Card and one Berry Card per Pokémon outside a fight. Keep up to six Pokémon in your party. Extra catches go to the Pokémon Box.</p></section>
+  <section><h3>Towns and progress</h3><p>Camps and towns can offer healing, a Pokémon Box, and a shop. Earn Shop Credits from battle wins and Badge Points from gyms. Celadon carries special bundles. After a Whiteout, your party recovers at the last Pokémon Center you visited, or at camp.</p></section>
+ </div>
+ <h2 id="guide-icons">Icon key</h2>
+ <p>Round badges show types, solid frames show statuses, and dashed frames show independent effects. Compare <strong>Poison type</strong> with <strong>Poison status</strong>.</p>
+ <dl class="guide-icon-key" data-guide-skip>
+  <div><dt aria-label="House">⌂</dt><dd>Camp</dd></div>
+  <div><dt aria-label="Cross">✚</dt><dd>Town</dd></div>
+  <div><dt aria-label="Flag">⚑</dt><dd>Goal</dd></div>
+  <div><dt aria-label="Up and down arrows">↕</dt><dd>Portal</dd></div>
+  <div><dt>W</dt><dd>Wild encounter</dd></div>
+  <div><dt>T</dt><dd>Trainer</dd></div>
+  <div><dt>G</dt><dd>Rocket Grunt</dd></div>
+  <div><dt aria-label="Star">★</dt><dd>Special Trainer</dd></div>
+  <div><dt aria-label="Diamond">◆</dt><dd>Gym</dd></div>
+  <div><dt>R</dt><dd>Rival</dd></div>
+  <div><dt>E</dt><dd>Event draw</dd></div>
+  <div><dt aria-label="Four-point star">✦</dt><dd>Special node</dd></div>
+  <div><dt>!</dt><dd>Special Event node</dd></div>
+  <div><dt aria-label="Heart">♥</dt><dd>HP</dd></div>
+  <div><dt aria-label="Four-point outline star">✧</dt><dd>XP</dd></div>
+  <div><dt aria-label="Left and right arrows">◀ / ▶</dt><dd>Your effect / opponent’s effect</dd></div>
+  <div><dt aria-label="Checkmark">✓</dt><dd>Cleared map space or passed roll threshold</dd></div>
+  <div><dt data-ui-icon="dice" aria-label="Die"></dt><dd>Roll movement</dd></div>
+  <div><dt data-ui-icon="stop" aria-label="Filled square"></dt><dd>Stop moving</dd></div>
+  <div><dt data-ui-icon="box" aria-label="Outlined square"></dt><dd>Pokémon Box</dd></div>
+  <div><dt data-ui-icon="shop" aria-label="Currency symbol"></dt><dd>Shop</dd></div>
+ </dl>
+ <h2 id="guide-anatomy">Chip and card anatomy</h2>
+ <p>Select a number on the artwork to jump to its explanation.</p>
+ <div id="guide-anatomy-examples" class="guide-anatomy">
+<section class="guide-anatomy-example">
+<h3>Pokémon chip</h3>
+<figure><div class="guide-anatomy-art" style="--art-ratio:780/780"><img src="/assets/chips/0001-bulbasaur.png" alt="Bulbasaur pokémon chip" width="780" height="780" loading="lazy"><a class="guide-anatomy-pin" href="#anatomy-chip-1" style="--pin-x:50%;--pin-y:5%" aria-label="1. Encounter tier">1</a><a class="guide-anatomy-pin" href="#anatomy-chip-2" style="--pin-x:66%;--pin-y:12%" aria-label="2. Evolution stage">2</a><a class="guide-anatomy-pin" href="#anatomy-chip-3" style="--pin-x:20%;--pin-y:30%" aria-label="3. Ability badges">3</a><a class="guide-anatomy-pin" href="#anatomy-chip-4" style="--pin-x:14%;--pin-y:53%" aria-label="4. Pokémon types">4</a><a class="guide-anatomy-pin" href="#anatomy-chip-5" style="--pin-x:85%;--pin-y:46%" aria-label="5. Evolution panel">5</a><a class="guide-anatomy-pin" href="#anatomy-chip-6" style="--pin-x:88%;--pin-y:65%" aria-label="6. Catch target">6</a><a class="guide-anatomy-pin" href="#anatomy-chip-7" style="--pin-x:37%;--pin-y:79%" aria-label="7. Move rows">7</a><a class="guide-anatomy-pin" href="#anatomy-chip-8" style="--pin-x:57%;--pin-y:95%" aria-label="8. Base level">8</a></div>
+<figcaption>Bulbasaur</figcaption>
+</figure>
+<ol class="guide-anatomy-parts">
+<li id="anatomy-chip-1" tabindex="-1"><strong>Encounter tier</strong>
+<p>The outer ring color identifies the chip’s encounter tier. The round type badges identify its Pokémon types.</p>
+</li>
+<li id="anatomy-chip-2" tabindex="-1"><strong>Evolution stage</strong>
+<p>Filled stars show the current stage. All the stars together show the number of stages in the evolutionary line.</p>
+</li>
+<li id="anatomy-chip-3" tabindex="-1"><strong>Ability badges</strong>
+<p>The small badges above the type badges mark the printed abilities.</p>
+</li>
+<li id="anatomy-chip-4" tabindex="-1"><strong>Pokémon types</strong>
+<p>The larger badge next to the name is the primary type. A second badge above it shows the secondary type. The name strip also shows the Pokédex number.</p>
+</li>
+<li id="anatomy-chip-5" tabindex="-1"><strong>Evolution panel</strong>
+<p>Look here for the next form and the printed evolution requirement, when the chip has one.</p>
+</li>
+<li id="anatomy-chip-6" tabindex="-1"><strong>Catch target</strong>
+<p>The yellow circle shows the minimum Catch Roll. A chip marked 3+ is caught on a total of 3 or higher.</p>
+</li>
+<li id="anatomy-chip-7" tabindex="-1"><strong>Move rows</strong>
+<p>Read across for the dice, move type, name, Power, and any effect icons. A blank dice spot means 1D6. A small red number by an effect icon is its Red d6 threshold.</p>
+</li>
+<li id="anatomy-chip-8" tabindex="-1"><strong>Base level</strong>
+<p>The number at the bottom is the chip’s printed Level. Check the team or battle panel for the Pokémon’s current Level.</p>
+</li>
+</ol>
+</section>
+<section class="guide-anatomy-example">
+<h3>Trainer card</h3>
+<figure><div class="guide-anatomy-art" style="--art-ratio:612/844"><img src="/assets/trainers/gym/rank-03/gym-leaders-gym-leaders-lt-surge-1-chinchou.png" alt="Lt. Surge / Chinchou trainer card" width="612" height="844" loading="lazy"><a class="guide-anatomy-pin" href="#anatomy-trainer-1" style="--pin-x:17%;--pin-y:9%" aria-label="1. Trainer and Pokémon">1</a><a class="guide-anatomy-pin" href="#anatomy-trainer-2" style="--pin-x:77%;--pin-y:15%" aria-label="2. Trainer status">2</a><a class="guide-anatomy-pin" href="#anatomy-trainer-3" style="--pin-x:14%;--pin-y:61%" aria-label="3. Lineup slots">3</a><a class="guide-anatomy-pin" href="#anatomy-trainer-4" style="--pin-x:61%;--pin-y:61%" aria-label="4. Pokémon types">4</a><a class="guide-anatomy-pin" href="#anatomy-trainer-5" style="--pin-x:87%;--pin-y:61%" aria-label="5. Level">5</a><a class="guide-anatomy-pin" href="#anatomy-trainer-6" style="--pin-x:15%;--pin-y:78%" aria-label="6. Move rows">6</a></div>
+<figcaption>Lt. Surge / Chinchou</figcaption>
+</figure>
+<ol class="guide-anatomy-parts">
+<li id="anatomy-trainer-1" tabindex="-1"><strong>Trainer and Pokémon</strong>
+<p>The header names the trainer and the Pokémon on this card. One card represents one lineup slot.</p>
+</li>
+<li id="anatomy-trainer-2" tabindex="-1"><strong>Trainer status</strong>
+<p>The second line shows the trainer’s status. Gym cards can show a rank, and Rival cards can show a color tier.</p>
+</li>
+<li id="anatomy-trainer-3" tabindex="-1"><strong>Lineup slots</strong>
+<p>Poké Balls with a white lower half show occupied lineup slots. The red Poké Ball marks this card’s slot.</p>
+</li>
+<li id="anatomy-trainer-4" tabindex="-1"><strong>Pokémon types</strong>
+<p>The round badges in the stat strip show the Pokémon’s primary and, when present, secondary type. Move types appear on the individual move rows.</p>
+</li>
+<li id="anatomy-trainer-5" tabindex="-1"><strong>Level</strong>
+<p>The large yellow number at the right of the stat strip is the Pokémon’s Level.</p>
+</li>
+<li id="anatomy-trainer-6" tabindex="-1"><strong>Move rows</strong>
+<p>Read these like chip moves. The dice and type are on the left, the yellow number is Power, and effect icons with any Red d6 thresholds are on the right. A dash marks an unused row.</p>
+</li>
+</ol>
+</section>
+ </div>
+ <h2 id="guide-reference">Terminology reference</h2>
+ <p>Hover or focus a bold, underlined keyword for its definition.</p>
+ <div id="guide-glossary" class="guide-topics" data-guide-skip>
+  <section>
+   <h3>Movement and map</h3>
+   <dl>
+    <dt>Movement</dt><dd>Roll one six-sided die for your travel budget. Each connected space costs one point.</dd>
+    <dt>One-way road</dt><dd>A road you can only travel in the direction of its arrow.</dd>
+    <dt data-symbol="↕" data-aliases="portals">Portal</dt><dd>A link to another map tile, including tiles on another layer. Using it mid-move preserves your remaining movement.</dd>
+    <dt data-aliases="layers">Layer</dt><dd>A separate map area, such as a dungeon. Portals can connect different layers.</dd>
+    <dt>Stop Movement</dt><dd>A map setting that ends movement automatically when you reach that space.</dd>
+    <dt data-aliases="wild encounters">Wild encounter</dt><dd>A chance to catch or battle a wild Pokémon. Wild encounters can return when you revisit their routes.</dd>
+    <dt>Event draw</dt><dd>Draw an event card and resolve its effect. The event space can be cleared once per run.</dd>
+    <dt data-aliases="special events">Special Event</dt><dd>Instructions set by the map maker. Read them when you stop on the space, then mark the event resolved.</dd>
+    <dt data-aliases="rocket grunts">Rocket Grunt</dt><dd>A trainer encounter drawn from the compiled evil-team pool for the space’s color.</dd>
+    <dt data-aliases="special trainers">Special Trainer</dt><dd>A VIP trainer encounter with either a fixed lineup or a draw from the space’s color pool.</dd>
+    <dt data-aliases="gyms">Gym</dt><dd>A trainer battle that awards a Badge Point when cleared.</dd>
+    <dt data-aliases="rivals">Rival</dt><dd>A trainer you choose for the run, with different lineups at different color tiers.</dd>
+    <dt>Color pool</dt><dd>The group of compiled encounters eligible to appear on a tile of that color.</dd>
+   </dl>
+  </section>
+  <section>
+   <h3>Combat</h3>
+   <dl>
+    <dt>Attack Roll</dt><dd>The sum of your move dice, Power, Level, type modifier, and any active penalty. The higher score wins the exchange.</dd>
+    <dt>Move dice</dt><dd>Dice used to score an attack. For example, 2D6 means roll two six-sided dice and add them.</dd>
+    <dt data-icon="power">Power</dt><dd>The move’s listed number added to its dice before Level, type modifiers, and penalties.</dd>
+    <dt>Level</dt><dd>The Pokémon’s current level, added to its Attack Roll.</dd>
+    <dt data-aliases="type modifiers|type mod">Type modifier</dt><dd>The matchup adjustment from the workbook. The move type is compared against both of the target’s types.</dd>
+    <dt data-icon="type-poison" data-aliases="poison-type">Poison type</dt><dd>A type on a Pokémon or move. It affects matchups. A Poison-type move can inflict Poison status when the move lists Poison and meets its requirements.</dd>
+    <dt>Red d6</dt><dd>A separate six-sided die used to check numbered move effects. It is not added to the Attack Roll. A checkmark means the die met that effect’s threshold.</dd>
+    <dt data-aliases="catch target">Threshold</dt><dd>The minimum roll required for an effect or catch. A 5+ threshold passes on 5 or 6 on a d6.</dd>
+    <dt data-symbol="♥">HP</dt><dd>Hit points. Pokémon have up to 3 HP and faint at 0. Completing a fight heals your party.</dd>
+    <dt data-ui-icon="ev">EV</dt><dd>Expected value. The average Attack Roll after Level and active penalties. The Team tab uses a neutral target. Combat tooltips include the current target’s type modifier.</dd>
+    <dt data-ui-icon="roll-range" data-aliases="damage range">Roll Range</dt><dd>The lowest and highest possible Attack Roll. The Team tab uses a neutral target, and combat tooltips include the current matchup. Red d6 checks are separate. A winning attack normally deals 1 HP.</dd>
+    <dt>Catch Roll</dt><dd>Roll a d6 and meet or exceed the wild Pokémon’s catch target. A failed throw ends the encounter.</dd>
+    <dt>Great Ball</dt><dd>Adds 2 to your Catch Roll and is spent when you throw it.</dd>
+    <dt>Potion</dt><dd>Restores 1 HP to the active Pokémon.</dd>
+    <dt data-icon="recover">Recover</dt><dd>When a supported Recover effect meets its Red d6 threshold, the user restores 1 HP if it is still standing and below full HP.</dd>
+   </dl>
+  </section>
+  <section>
+   <h3>Statuses and independent effects</h3>
+   <dl>
+    <dt data-aliases="statuses">Status</dt><dd>A persistent condition. Each Pokémon has one slot shared by Burn, Poison, Sleep, Freeze, Paralysis, and Confusion. A new status only applies when that slot is empty.</dd>
+    <dt data-aliases="independent effects">Independent Effect</dt><dd>A move effect that uses its own rules rather than the status slot. Trap can coexist with a status, and Flinch applies only on the turn it passes.</dd>
+    <dt data-icon="burn" data-aliases="burn|burned">Burn status</dt><dd>Subtracts 1 from the affected Pokémon’s Attack Roll.</dd>
+    <dt data-icon="poison" data-aliases="poison|poisoned">Poison status</dt><dd>Deals 1 HP at the end of every second turn the affected Pokémon spends in battle. Counting starts on the following turn and pauses while the Pokémon is benched.</dd>
+    <dt data-icon="sleep" data-aliases="sleep|asleep">Sleep status</dt><dd>Roll a d6 before attacking. On 4+, the Pokémon wakes and attacks.</dd>
+    <dt data-icon="freeze" data-aliases="freeze|frozen">Freeze status</dt><dd>Roll a d6 before attacking. On 4+, the Pokémon thaws and attacks.</dd>
+    <dt data-icon="paralyze" data-aliases="paralysis|paralyze|paralyzed">Paralysis status</dt><dd>Roll a d6 before attacking. On 1 or 2, the Pokémon skips its attack.</dd>
+    <dt data-icon="confuse" data-aliases="confusion|confuse">Confusion status</dt><dd>Roll a d6 before attacking. On 1 or 2, the Pokémon loses 1 HP and skips its attack. The default duration is two turns.</dd>
+    <dt data-icon="flinch" data-aliases="flinch|flinched">Flinch effect</dt><dd>Prevents the affected Pokémon from dealing attack damage in the same round the effect passes. It neither takes up the status slot nor carries into the next round.</dd>
+    <dt data-icon="trap" data-symbol="⛓" data-aliases="trap|trapped">Trap effect</dt><dd>Blocks switching, catching, and fleeing while active. It normally wears off on the affected Pokémon’s next turn and can coexist with a status.</dd>
+   </dl>
+  </section>
+  <section>
+   <h3>Team and towns</h3>
+   <dl>
+    <dt>Active Pokémon</dt><dd>The party member currently sent into battle. Choose a replacement if it faints.</dd>
+    <dt data-symbol="✧">XP</dt><dd>Experience. Defeat a Pokémon of the same or higher level to earn 1 XP. Leveling costs XP equal to your current level, up to 5.</dd>
+    <dt>Evolution</dt><dd>An eligible Pokémon changes form when it reaches the level required by its compiled chip.</dd>
+    <dt data-aliases="attach cards">Attach Card</dt><dd>An equipment card assigned to a Pokémon. Each Pokémon has one slot for an Attach Card.</dd>
+    <dt data-aliases="berry cards">Berry Card</dt><dd>A separate equipment slot. Each Pokémon can have one Berry Card alongside its Attach Card.</dd>
+    <dt>Pokémon Box</dt><dd>Storage for extra Pokémon. Deposit or withdraw them at camps and towns with box access. Your party holds up to six.</dd>
+    <dt>Pokémon Center</dt><dd>A town with healing. Your last visited center is your return point after a Whiteout.</dd>
+    <dt data-aliases="badge points">Badge Point</dt><dd>Earned for clearing a Gym. Badge Points unlock certain roads and shop stock.</dd>
+    <dt data-aliases="shop credits">Shop Credit</dt><dd>Currency for the shop. Earn one credit for winning a battle.</dd>
+    <dt>Whiteout</dt><dd>When your whole party faints, you return to your last Pokémon Center or camp and recover.</dd>
+   </dl>
+  </section>
+  <section>
+   <h3>Rooms</h3>
+   <dl>
+    <dt>Room Code</dt><dd>Share this code so other players can join your LAN room.</dd>
+    <dt>Room Save</dt><dd>A downloadable JSON file containing room progress. Load it to restore that progress in a room.</dd>
+    <dt data-aliases="team snapshots">Team Snapshot</dt><dd>A stored record of a team at a point in the run. Open Team Snapshots to view available records.</dd>
+    <dt>Challenge</dt><dd>A request sent to another available trainer. They have 120 seconds to respond.</dd>
+    <dt>AFK</dt><dd>Away from keyboard. Mark yourself AFK to pause incoming challenges. An unanswered challenge also marks its recipient AFK after 120 seconds.</dd>
+   </dl>
+  </section>
+ </div>
+</section>
+</main>
+</body>
+</html>
