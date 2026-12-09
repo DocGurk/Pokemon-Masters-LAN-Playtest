@@ -1,5 +1,6 @@
 const lanRevisions=new Map();
 let lanRoom,lanToken,sentSnapshot,syncing=false;
+let roomAfk=new Set(),pendingChallenge=null,challengeTargets='',presenceBusy=false;
 
 async function roomPost(path,payload){
  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},
@@ -12,7 +13,6 @@ function restoreTrainer(snapshot){
  const trainer={...newTrainer(),...snapshot};
  trainer.location=settlementPoint(trainer.location);
  trainer.lastCenter=settlementPoint(trainer.lastCenter);
- if(trainer.team.length)assignRival(trainer);
  if(trainer.movement?.previous)trainer.movement.previous=settlementPoint(trainer.movement.previous);
  trainer.cleared=new Set(snapshot.cleared);
  trainer.revealedWild=new Map(snapshot.revealedWild);
@@ -44,15 +44,52 @@ function updateRoom(result){
   lanRevisions.set(player.slot,player.revision);
   changed=true;
  }
- if(changed){renderTrainers();renderMap()}
+ const previousAfk=roomAfk;
+ roomAfk=new Set(result.players.filter(player=>player.afk).map(player=>player.slot));
+ if(changed||previousAfk.size!==roomAfk.size||[...roomAfk].some(slot=>!previousAfk.has(slot)))renderTrainers();
+ if(changed)renderMap();
+ updatePresence(result);
  const roomStatus=result.seats===1?'Solo room':result.players.length+'/'+result.seats+' joined';
  get('lan-status').textContent='Room '+lanRoom+' · Trainer '+(currentTrainer+1)+' · '+roomStatus;
+}
+function updatePresence(result){
+ pendingChallenge=result.challenge??null;
+ const afk=roomAfk.has(currentTrainer),toggle=get('toggle-afk');
+ toggle.textContent=afk?'Back from AFK':'Mark AFK';
+ toggle.setAttribute('aria-pressed',String(afk));
+ get('room-challenge-controls').hidden=result.seats===1;
+ const available=result.players.filter(player=>player.slot!==currentTrainer&&!player.afk);
+ const target=get('challenge-target'),signature=available.map(player=>player.slot).join(',');
+ if(signature!==challengeTargets){
+  const selected=target.value;
+  target.replaceChildren(...available.map(player=>new Option('Trainer '+(player.slot+1),player.slot)));
+  if(available.some(player=>String(player.slot)===selected))target.value=selected;
+  challengeTargets=signature;
+ }
+ target.disabled=get('send-challenge').disabled=afk||!available.length||Boolean(pendingChallenge);
+ const incoming=pendingChallenge?.recipient===currentTrainer;
+ get('incoming-challenge').hidden=!incoming;
+ if(incoming){
+  get('incoming-challenge-title').textContent='Challenge from Trainer '+(pendingChallenge.sender+1);
+  get('incoming-challenge-time').textContent=pendingChallenge.seconds+' seconds left';
+ }
+ const notice=get('room-challenge-notice');
+ const message=pendingChallenge&&!incoming?'Waiting for Trainer '+(pendingChallenge.recipient+1)+' to respond.':result.notice??'';
+ if(notice.textContent!==message)notice.textContent=message;
+}
+async function sendRoomAction(path,data){
+ if(presenceBusy)return;
+ presenceBusy=true;
+ try{
+  updateRoom(await roomPost(path,{room:lanRoom,token:lanToken,...data}));
+ }catch(error){get('room-challenge-notice').textContent=error.message}
+ finally{presenceBusy=false}
 }
 function trainerSnapshot(){
  return {...state,log:state.log.slice(0,100),cleared:[...state.cleared],revealedWild:[...state.revealedWild]};
 }
 async function syncRoom(){
- if(syncing)return;
+ if(syncing||presenceBusy)return;
  syncing=true;
  try{
   const snapshot=trainerSnapshot();
@@ -150,5 +187,10 @@ async function startGame(){
   }catch(error){status.textContent=error.message}
  };
  get('save-room').onclick=downloadRoomSave;
+ get('toggle-afk').onclick=()=>sendRoomAction('/presence',{afk:!roomAfk.has(currentTrainer)});
+ get('send-challenge').onclick=()=>sendRoomAction('/challenge',{action:'send',target:Number(get('challenge-target').value)});
+ for(const action of ['accept','decline'])get(action+'-challenge').onclick=()=>{
+  if(pendingChallenge?.recipient===currentTrainer)void sendRoomAction('/challenge',{action,challenge:pendingChallenge.id});
+ };
 }
 startGame();

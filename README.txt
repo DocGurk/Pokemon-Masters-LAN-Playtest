@@ -75,11 +75,15 @@ The map's existing team values 0 and 1 select Bugcatcher and Falkner.
 A custom map can also use a team string in the form
 sheet / category / trainer, using the fields from the trainer catalog.
 
-Each trainer is assigned one rival when choosing a starter. A Rival
-encounter node uses its tier color to choose that rival's compiled lineup.
+Each trainer chooses their rival at the first colored rival encounter.
+A Rival Battle node uses its color to choose that rival's compiled lineup.
 Connect it to a town or camp with an unrestricted two-way road to put
 the challenge in the town menu. You can also set an assigned rival tier
 directly in the map editor's Towns tab.
+
+The map editor also supports color-based Rocket Grunt and Special Trainer
+nodes, fixed VIP lineups, and Special Event nodes with custom instructions.
+A Stop Movement node ends the current roll when reached.
 
 Regenerate trainer cards from the workbooks with:
 

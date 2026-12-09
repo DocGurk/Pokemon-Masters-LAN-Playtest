@@ -10,6 +10,9 @@ aside [role="tab"][aria-selected="true"]{background:#e8c886;color:#152019;border
 aside [role="tabpanel"]{padding:10px}
 #town-form fieldset label{display:flex;align-items:center;gap:6px}
 #town-form input[type="checkbox"]{width:auto}
+.stop-movement-field{display:flex;align-items:center;gap:6px}
+.stop-movement-field input{width:auto}
+#special-event-text{width:100%;font:inherit;color:inherit;background:#25382e;border:1px solid #546c5c;border-radius:6px;padding:7px;resize:vertical}
 </style>
 <header><h1>Pokémon Masters Map Editor</h1><div class="buttons"><button id="import">Import layout</button><button id="json">Download layout JSON</button><button id="game" class="primary">Build playable HTML</button><input id="import-file" type="file" accept=".json" hidden><input id="game-file" type="file" accept=".html,.htm" hidden></div></header>
 <main>
@@ -37,6 +40,10 @@ aside [role="tabpanel"]{padding:10px}
 <div class="coords"><label>X<input id="x" type="number" min="0" max="2048" required></label><label>Y<input id="y" type="number" min="0" max="1448" required></label></div>
 <label id="pool-field">Wild Pokémon <input id="pool" placeholder="Pidgey, Caterpie"></label>
 <label id="team-field">Trainer lineup<select id="team"></select></label>
+<label id="special-team-field">Fixed VIP lineup<input id="special-team" list="special-trainer-options" placeholder="Leave empty to draw from the color pool"></label>
+<datalist id="special-trainer-options"><option value="VIP Trainers / Blue / Dawn"></option><option value="VIP Trainers / Blue / Eusine"></option><option value="VIP Trainers / Blue / Kiawe"></option><option value="VIP Trainers / Blue / Serena"></option><option value="VIP Trainers / Blue / Viola"></option><option value="VIP Trainers / Green / Ethan"></option><option value="VIP Trainers / Green / Ilima"></option><option value="VIP Trainers / Green / Lyra"></option><option value="VIP Trainers / Green / Mira"></option><option value="VIP Trainers / Green / Roxanne"></option><option value="VIP Trainers / Pink / Hau"></option><option value="VIP Trainers / Pink / Hop"></option><option value="VIP Trainers / Pink / Joey"></option><option value="VIP Trainers / Pink / Shauna"></option><option value="VIP Trainers / Pink / Trevor"></option><option value="VIP Trainers / Yellow / Buck"></option><option value="VIP Trainers / Yellow / Clemont"></option><option value="VIP Trainers / Yellow / Gladion"></option></datalist>
+<label id="special-event-field">Special event instructions<textarea id="special-event-text" rows="3" maxlength="1000"></textarea></label>
+<label class="stop-movement-field"><input id="stop-movement" type="checkbox"> Stop Movement</label>
 <div id="portal-field">
  <label>Search destinations<input id="portal-search" type="search" placeholder="Layer, node name, or ID" autocomplete="off"></label>
  <label>Portal destination<select id="portal-target"></select></label>
@@ -95,11 +102,13 @@ const mapURL='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQIBAQI
 const [width,height]=baseLayout.size;
 const $=id=>document.getElementById(id);
 const viewport=$('viewport'),stage=$('stage'),canvas=$('canvas'),ctx=canvas.getContext('2d');
-const kinds={portal:'#c2aaff',camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d',trainer:'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
+const kinds={portal:'#c2aaff',camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d','special-event':'#a9ce8d',trainer:'#ffc578','rocket-grunt':'#de8181','special-trainer':'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
+const nodeMarkers={wild:'W',trainer:'T','rocket-grunt':'G','special-trainer':'★',event:'E','special-event':'!',gym:'◆',portal:'↕',rival:'R'};
 const poolColors={"Pink": "#ea829b", "Green": "#73b78a", "Blue": "#6486ed", "Yellow": "#ebc558", "Red": "#e55d65", "Mega": "#b799ed", "Legendary": "#e1bd6b"};
 const poolRoster={"Pink": ["Bulbasaur", "Charmander", "Squirtle", "Caterpie", "Weedle", "Pidgey"], "Green": [], "Blue": ["Pidgeotto"], "Yellow": [], "Red": [], "Mega": [], "Legendary": []};
 const required={camp:'camp',gym:'gym',pewter:'town',route3:'wild',moon:'goal'};
-const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw',trainer:'Trainer encounter',town:'Pokémon Center',gym:'Gym battle',goal:'Destination',rival:'Rival encounter'};
+const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw','special-event':'Special event',trainer:'Trainer encounter','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',town:'Pokémon Center',gym:'Gym battle',goal:'Destination',rival:'Rival battle'};
+const nodeTypeLabels={wild:'Pokémon encounter',trainer:'Trainer battle','rocket-grunt':'Rocket Grunt','special-trainer':'Special Trainer','special-event':'Special Event',rival:'Rival Battle'};
 const rivalColors=['Pink','Green','Blue','Yellow','Red','Purple'];
 poolColors.Purple='#a477cd';
 const tips={select:'Drag nodes and bend handles to move them. Click a road to select it.',node:'Click the map to add a node. Set its encounter in the inspector.',road:'Click two nodes to connect them. Start from a portal to link to another layer.', 'select-road':'Click a road to edit its direction, badge requirement, or bends.',bend:'Click a road segment to insert a bend, then drag the handle into place.',pan:'Drag to pan. Ctrl + wheel zooms around the pointer.'};
@@ -151,6 +160,9 @@ function validate(value){
   if(node.facilities!==undefined&&(!['camp','town'].includes(node.kind)||!Array.isArray(node.facilities)||node.facilities.some(facility=>!['heal','box','shop'].includes(facility))))throw Error('Invalid town facilities on '+id+'.');
   if((node.rivalColor!==undefined&&(!['camp','town'].includes(node.kind)||!rivalColors.includes(node.rivalColor)))||
    (node.kind==='rival'&&!rivalColors.includes(node.poolColor)))throw Error('Choose a rival tier on '+id+'.');
+  if(node.stopMovement!==undefined&&typeof node.stopMovement!=='boolean')throw Error('Invalid Stop Movement flag on '+id+'.');
+  if(node.eventText!==undefined&&(node.kind!=='special-event'||typeof node.eventText!=='string'))throw Error('Invalid special event text on '+id+'.');
+  if(node.kind==='special-trainer'&&node.team!==undefined&&(typeof node.team!=='string'||!/^VIP Trainers \/ [^/]+ \/ .+$/.test(node.team)))throw Error('Choose a VIP trainer lineup on '+id+'.');
   if(node.poolColor!==undefined&&!Object.hasOwn(poolColors,node.poolColor))throw Error('Unknown color pool on '+id+'.');
   if(node.kind==='wild'&&node.poolColor===undefined&&(!Array.isArray(node.pool)||!node.pool.length||node.pool.some(name=>!catalog.pokemon.includes(name))))throw Error('Choose a color pool or enter valid wild Pokémon on '+id+'.');
   if(['gym','trainer'].includes(node.kind)&&(!Number.isInteger(node.team)||!catalog.teams[node.team]))throw Error('Check the trainer lineup on '+id+'.');
@@ -306,10 +318,12 @@ function refresh(){
  if(node){
   for(const [key,value] of Object.entries({'node-id':id,name:node.name??'',label:node.label,kind:node.alpha?'alpha':node.kind,x:node.point[0],y:node.point[1],pool:node.pool?.join(', ')??'',team:node.team??0}))$(key).value=value;
   refreshPortalTargets(id);
-  $('pool-color').value=node.poolColor??'';
+  $('special-team').value=node.kind==='special-trainer'?node.team??'':'';
+  $('special-event-text').value=node.eventText??'';
+  $('stop-movement').checked=node.stopMovement===true;
   $('kind').disabled=Object.hasOwn(required,id);
   $('delete-node').disabled=Object.hasOwn(required,id);
-  encounterFields();
+  encounterFields(node.poolColor??'');
  }
  if(bend){$('bend-x').value=bend[0];$('bend-y').value=bend[1]}
  $('undo').disabled=!past.length;
@@ -318,22 +332,24 @@ function refresh(){
  $('checks').textContent=issues.join('\n')||nodeKeys().length+' nodes · '+layout.roads.length+' roads · all reachable';
  draw();
 }
-function encounterFields(){
+function encounterFields(selected=$('pool-color').value){
  $('portal-field').hidden=$('kind').value!=='portal';
  const kind=$('kind').value;
  const wild=kind==='wild'||kind==='alpha',rival=kind==='rival';
+ const pooled=['rocket-grunt','special-trainer'].includes(kind);
  const field=$('pool-color');
- const colors=rival?rivalColors:Object.keys(poolColors);
- const selected=field.value;
- optionList(field,colors.map(color=>[color,color]),rival&&!rivalColors.includes(selected)?'Pink':selected,rival?undefined:wild?'Custom Pokémon list':'Default color');
+ const colors=rival||pooled?rivalColors:Object.keys(poolColors);
+ optionList(field,colors.map(color=>[color,color]),(rival||pooled)&&!colors.includes(selected)?'Pink':selected,rival||pooled?undefined:wild?'Custom Pokémon list':'Default color');
  const color=field.value;
- $('color-label').textContent=rival?'Rival tier':wild?'Pokémon pool color':kind==='event'?'Event color':['trainer','gym'].includes(kind)?'Trainer color':'Node color';
+ $('color-label').textContent=rival?'Rival tier':pooled?'Trainer pool color':wild?'Pokémon pool color':kind==='event'?'Event color':['trainer','gym'].includes(kind)?'Trainer color':'Node color';
  $('pool-field').hidden=!wild||Boolean(color);
  $('pool-summary').textContent=wild&&color
   ?poolRoster[color]?.join(', ')||'This pool has no playable Pokémon yet.'
   :'';
 
  $('team-field').hidden=!['gym','trainer'].includes($('kind').value);
+ $('special-team-field').hidden=kind!=='special-trainer';
+ $('special-event-field').hidden=kind!=='special-event';
 }
 function draw(){
  ctx.setTransform(scale,0,0,scale,0,0);
@@ -401,15 +417,18 @@ function draw(){
    dot([x,y-24/scale],10,'#172820bb','#fff0bb');
    ctx.setLineDash([]);
   }
-  dot([x,y],selected?10:7,poolColors[node.poolColor]??kinds[node.kind],selected?'#fff':'#172820');
-  if(node.alpha||node.kind==='event'){
-   const marker=node.alpha?'α':'E';
+  const fill=poolColors[node.poolColor]??kinds[node.kind];
+  if(node.stopMovement)dot([x,y],selected?13:10,fill,'#ff746d');
+  dot([x,y],selected?10:7,fill,selected?'#fff':'#172820');
+  const marker=node.alpha?'α':nodeMarkers[node.kind];
+  if(marker){
    ctx.font='700 '+10/scale+'px system-ui';
    ctx.fillStyle='#13241e';
    ctx.strokeStyle='#fff';
    ctx.lineWidth=2/scale;
-   ctx.strokeText(marker,x-3/scale,y+3/scale);
-   ctx.fillText(marker,x-3/scale,y+3/scale);
+   const left=x-ctx.measureText(marker).width/2;
+   ctx.strokeText(marker,left,y+3/scale);
+   ctx.fillText(marker,left,y+3/scale);
   }
   if(node.name||selected){
    ctx.font='600 '+12/scale+'px system-ui';
@@ -808,11 +827,16 @@ function saveNode(event){
  delete node.poolColor;
  delete node.pool;
  delete node.team;
+ delete node.eventText;
+ delete node.stopMovement;
  if(kind==='portal'&&$('portal-target').value)node.target=$('portal-target').value;
  if($('name').value.trim())node.name=$('name').value.trim();
  if($('pool-color').value)node.poolColor=$('pool-color').value;
  if(kind==='wild'&&!node.poolColor)node.pool=$('pool').value.split(',').map(name=>name.trim()).filter(Boolean);
  if(['gym','trainer'].includes(kind))node.team=Number($('team').value);
+ if(kind==='special-trainer'&&$('special-team').value.trim())node.team=$('special-team').value.trim();
+ if(kind==='special-event'&&$('special-event-text').value.trim())node.eventText=$('special-event-text').value.trim();
+ if($('stop-movement').checked)node.stopMovement=true;
  const draft={...layout,locations:{...layout.locations,[selection.node]:node}};
  try{
   validate(draft);
@@ -928,7 +952,7 @@ $('game-file').onchange=async event=>{
  }catch(error){say(error.message)}
  finally{event.target.value=''}
 };
-optionList($('kind'),[...Object.keys(kinds).map(kind=>[kind,kind]),['alpha','Alpha spot']]);
+optionList($('kind'),[...Object.keys(kinds).map(kind=>[kind,nodeTypeLabels[kind]??kind]),['alpha','Alpha spot']]);
 optionList($('pool-color'),Object.keys(poolColors).map(color=>[color,color]),'','Default / custom wild list');
 optionList($('town-rival-color'),rivalColors.map(color=>[color,color]),'','No assigned rival encounter');
 optionList($('team'),catalog.teams.map((team,index)=>[index,team.join(' / ')]));

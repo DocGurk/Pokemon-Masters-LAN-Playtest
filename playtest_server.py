@@ -4,6 +4,7 @@ import json
 import secrets
 from dataclasses import dataclass, field
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from math import ceil
 from pathlib import Path
 from threading import Lock
 from time import monotonic
@@ -14,6 +15,15 @@ MAX_REQUEST = 1024 * 1024
 MAX_ROOM_SAVE = 4 * MAX_REQUEST + 64 * 1024
 MAX_CREATED_ROOMS = 16
 ROOM_IDLE_SECONDS = 2 * 60 * 60
+CHALLENGE_SECONDS = 120
+
+
+@dataclass
+class Challenge:
+    sender: int
+    recipient: int
+    deadline: float
+    identifier: str = field(default_factory=lambda: secrets.token_urlsafe(12))
 
 
 @dataclass
@@ -22,6 +32,25 @@ class Room:
     players: dict = field(default_factory=dict)
     last_active: float = field(default_factory=monotonic)
     saved_states: dict = field(default_factory=dict)
+    challenges: dict = field(default_factory=dict)
+
+    def finish_challenge(self, challenge, message):
+        del self.challenges[challenge.sender]
+        for seat in self.players.values():
+            if seat["slot"] in (challenge.sender, challenge.recipient):
+                seat["notice"] = message
+
+    def expire_challenges(self, now):
+        for challenge in list(self.challenges.values()):
+            if now < challenge.deadline:
+                continue
+            recipient = next(seat for seat in self.players.values() if seat["slot"] == challenge.recipient)
+            recipient["afk"] = True
+            self.finish_challenge(challenge, f"Trainer {challenge.recipient + 1} timed out and is now AFK.")
+
+    def challenge_for(self, slot):
+        return next((challenge for challenge in self.challenges.values()
+                     if slot in (challenge.sender, challenge.recipient)), None)
 
 
 def valid_saved_trainer(state):
@@ -56,7 +85,7 @@ def valid_saved_trainer(state):
         return False
     encounter = state.get("townBattle")
     if encounter is not None and (
-        not isinstance(encounter, dict) or encounter.get("kind") not in ("gym", "rival")
+        not isinstance(encounter, dict) or encounter.get("kind") not in ("gym", "rival", "trainer")
         or type(encounter.get("team")) not in (int, str)
         or not isinstance(encounter.get("key"), str)
     ):
@@ -128,7 +157,7 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
         self.serve_asset(super().do_HEAD)
 
     def do_POST(self):
-        if self.path not in {"/create-room", "/load-room", "/save-room", "/join", "/sync"}:
+        if self.path not in {"/create-room", "/load-room", "/save-room", "/join", "/sync", "/presence", "/challenge"}:
             self.reply(404, {"error": "Unknown endpoint."})
             return
         if self.headers.get("Sec-Fetch-Site") not in {None, "same-origin", "none"}:
@@ -203,10 +232,43 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
                     return 409, {"error": "The room is full."}
                 token = secrets.token_urlsafe(24)
                 slot = len(room.players)
-                player = {"slot": slot, "state": room.saved_states.pop(slot, None), "revision": 0}
+                player = {"slot": slot, "state": room.saved_states.pop(slot, None), "revision": 0,
+                          "afk": False, "notice": ""}
                 room.players[token] = player
             if player is None:
                 return 403, {"error": "Join the room again."}
+            room.expire_challenges(now)
+            slot = player["slot"]
+            challenge = room.challenge_for(slot)
+            if self.path == "/presence":
+                afk = request.get("afk")
+                if type(afk) is not bool:
+                    return 400, {"error": "Choose whether you're AFK."}
+                player["afk"] = afk
+                player["notice"] = ""
+                if afk and challenge:
+                    room.finish_challenge(challenge, f"Challenge canceled. Trainer {slot + 1} went AFK.")
+            if self.path == "/challenge":
+                action = request.get("action")
+                if action == "send":
+                    target = request.get("target")
+                    if type(target) is not int or target == slot:
+                        return 400, {"error": "Choose another trainer to challenge."}
+                    opponent = next((seat for seat in room.players.values() if seat["slot"] == target), None)
+                    if not opponent or opponent["afk"] or player["afk"]:
+                        return 409, {"error": "Both trainers must be available."}
+                    if challenge or room.challenge_for(target):
+                        return 409, {"error": "One of these trainers already has a pending challenge."}
+                    room.challenges[slot] = Challenge(slot, target, now + CHALLENGE_SECONDS)
+                    player["notice"] = opponent["notice"] = ""
+                elif action in ("accept", "decline"):
+                    if not challenge or challenge.recipient != slot or request.get("challenge") != challenge.identifier:
+                        return 409, {"error": "That challenge is no longer available."}
+                    verb = "accepted" if action == "accept" else "declined"
+                    room.finish_challenge(challenge, f"Trainer {slot + 1} {verb} the challenge.")
+                else:
+                    return 400, {"error": "Choose a challenge action."}
+            challenge = room.challenge_for(slot)
             saving = self.path == "/save-room"
             if saving and player["slot"] != 0:
                 return 403, {"error": "Only Trainer 1 can save the room."}
@@ -227,10 +289,16 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
                 "token": token,
                 "slot": player["slot"],
                 "seats": room.seats,
+                "notice": player["notice"],
+                "challenge": {
+                    "id": challenge.identifier, "sender": challenge.sender, "recipient": challenge.recipient,
+                    "seconds": max(0, ceil(challenge.deadline - now)),
+                } if challenge else None,
                 "players": [
                     {
                         "slot": seat["slot"],
                         "revision": seat["revision"],
+                        "afk": seat["afk"],
                         "state": seat["state"] if seat is player else {
                             key: (seat["state"] or {}).get(key)
                             for key in ("location", "phase", "movement")

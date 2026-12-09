@@ -54,6 +54,9 @@
 #lan-form[hidden],#create-room-form[hidden]{display:none}
 #create-room-form{margin-top:8px}
 #load-room-controls,#save-room-controls{margin-top:8px}
+.room-presence{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+#incoming-challenge{position:fixed;right:16px;bottom:16px;z-index:90;width:min(330px,calc(100vw - 32px))}
+#incoming-challenge[hidden],#room-challenge-controls[hidden],#room-challenge-notice:empty{display:none}
 #trainer-lineup-preview{width:min(920px,94vw);max-height:88dvh;overflow:auto}
 .trainer-lineup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-block:12px}
 .trainer-lineup-grid figure{margin:0;text-align:center}
@@ -85,6 +88,8 @@
 .kanto-board .map-link.move-preview{z-index:1;opacity:1;height:5px;background:#74e9ff;box-shadow:0 0 0 1px #164c60,0 0 8px #74e9ff}
 .kanto-board .map-link.move-preview.one-way::after{border-left-color:#74e9ff}
 .kanto-board .map-node.move-preview{outline:3px solid #74e9ff;outline-offset:6px}
+.kanto-board .map-node:is([data-node-kind="trainer"],[data-node-kind="rocket-grunt"],[data-node-kind="special-trainer"],[data-node-kind="rival"]){border-radius:4px}
+.kanto-board .map-node.stop-movement{border:3px double #6f110b}
 .asset-preview img{max-width:88vw;max-height:88dvh;width:min(78vw,720px);height:min(78dvh,720px);object-fit:contain;filter:drop-shadow(0 10px 24px #000b)}
 .monster-detail{min-width:0}
 .xp-bar{height:6px;border-radius:5px;background:#233931;overflow:hidden;margin-top:6px}

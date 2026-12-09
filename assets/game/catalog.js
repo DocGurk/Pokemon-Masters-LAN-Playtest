@@ -2,12 +2,11 @@ const data =
 {"pokemon":{},"moves":{},"mods":{"Bug":{"Bug":null,"Dark":2.0,"Dragon":null,"Electric":null,"Fairy":-2.0,"Fighting":-2.0,"Fire":-2.0,"Flying":-2.0,"Ghost":-2.0,"Grass":2.0,"Ground":null,"Ice":null,"Normal":null,"Poison":-2.0,"Psychic":2.0,"Rock":null,"Steel":-2.0,"Water":null},"Dark":{"Bug":null,"Dark":-2.0,"Dragon":null,"Electric":null,"Fairy":-2.0,"Fighting":-2.0,"Fire":null,"Flying":null,"Ghost":2.0,"Grass":null,"Ground":null,"Ice":null,"Normal":null,"Poison":null,"Psychic":2.0,"Rock":null,"Steel":null,"Water":null},"Dragon":{"Bug":null,"Dark":null,"Dragon":2.0,"Electric":null,"Fairy":-4.0,"Fighting":null,"Fire":null,"Flying":null,"Ghost":null,"Grass":null,"Ground":null,"Ice":null,"Normal":null,"Poison":null,"Psychic":null,"Rock":null,"Steel":-2.0,"Water":null},"Electric":{"Bug":null,"Dark":null,"Dragon":-2.0,"Electric":-2.0,"Fairy":null,"Fighting":null,"Fire":null,"Flying":2.0,"Ghost":null,"Grass":-2.0,"Ground":-4.0,"Ice":null,"Normal":null,"Poison":null,"Psychic":null,"Rock":null,"Steel":2.0,"Water":2.0},"Fairy":{"Bug":null,"Dark":2.0,"Dragon":2.0,"Electric":null,"Fairy":null,"Fighting":2.0,"Fire":-2.0,"Flying":null,"Ghost":null,"Grass":null,"Ground":null,"Ice":null,"Normal":null,"Poison":-2.0,"Psychic":null,"Rock":null,"Steel":-2.0,"Water":null},"Fighting":{"Bug":-2.0,"Dark":2.0,"Dragon":null,"Electric":null,"Fairy":-2.0,"Fighting":null,"Fire":null,"Flying":-2.0,"Ghost":-4.0,"Grass":null,"Ground":null,"Ice":2.0,"Normal":2.0,"Poison":-2.0,"Psychic":-2.0,"Rock":2.0,"Steel":2.0,"Water":null},"Fire":{"Bug":2.0,"Dark":null,"Dragon":-2.0,"Electric":null,"Fairy":null,"Fighting":null,"Fire":-2.0,"Flying":null,"Ghost":null,"Grass":2.0,"Ground":null,"Ice":2.0,"Normal":null,"Poison":null,"Psychic":null,"Rock":-2.0,"Steel":2.0,"Water":-2.0},"Flying":{"Bug":2.0,"Dark":null,"Dragon":null,"Electric":-2.0,"Fairy":null,"Fighting":2.0,"Fire":null,"Flying":null,"Ghost":null,"Grass":2.0,"Ground":null,"Ice":null,"Normal":null,"Poison":null,"Psychic":null,"Rock":-2.0,"Steel":-2.0,"Water":null},"Ghost":{"Bug":null,"Dark":-2.0,"Dragon":null,"Electric":null,"Fairy":null,"Fighting":null,"Fire":null,"Flying":null,"Ghost":2.0,"Grass":null,"Ground":null,"Ice":null,"Normal":-4.0,"Poison":null,"Psychic":2.0,"Rock":null,"Steel":null,"Water":null},"Grass":{"Bug":-2.0,"Dark":null,"Dragon":-2.0,"Electric":null,"Fairy":null,"Fighting":null,"Fire":-2.0,"Flying":-2.0,"Ghost":null,"Grass":-2.0,"Ground":2.0,"Ice":null,"Normal":null,"Poison":-2.0,"Psychic":null,"Rock":2.0,"Steel":-2.0,"Water":2.0},"Ground":{"Bug":-2.0,"Dark":null,"Dragon":null,"Electric":2.0,"Fairy":null,"Fighting":null,"Fire":2.0,"Flying":-4.0,"Ghost":null,"Grass":-2.0,"Ground":null,"Ice":null,"Normal":null,"Poison":2.0,"Psychic":null,"Rock":2.0,"Steel":2.0,"Water":null},"Ice":{"Bug":null,"Dark":null,"Dragon":2.0,"Electric":null,"Fairy":null,"Fighting":null,"Fire":-2.0,"Flying":2.0,"Ghost":null,"Grass":2.0,"Ground":2.0,"Ice":-2.0,"Normal":null,"Poison":null,"Psychic":null,"Rock":null,"Steel":-2.0,"Water":-2.0},"Normal":{"Bug":null,"Dark":null,"Dragon":null,"Electric":null,"Fairy":null,"Fighting":null,"Fire":null,"Flying":null,"Ghost":-4.0,"Grass":null,"Ground":null,"Ice":null,"Normal":null,"Poison":null,"Psychic":null,"Rock":-2.0,"Steel":-2.0,"Water":null},"Poison":{"Bug":null,"Dark":null,"Dragon":null,"Electric":null,"Fairy":2.0,"Fighting":null,"Fire":null,"Flying":null,"Ghost":-2.0,"Grass":2.0,"Ground":-2.0,"Ice":null,"Normal":null,"Poison":-2.0,"Psychic":null,"Rock":-2.0,"Steel":-4.0,"Water":null},"Psychic":{"Bug":null,"Dark":-4.0,"Dragon":null,"Electric":null,"Fairy":null,"Fighting":2.0,"Fire":null,"Flying":null,"Ghost":null,"Grass":null,"Ground":null,"Ice":null,"Normal":null,"Poison":2.0,"Psychic":-2.0,"Rock":null,"Steel":null,"Water":null},"Rock":{"Bug":2.0,"Dark":null,"Dragon":null,"Electric":null,"Fairy":null,"Fighting":-2.0,"Fire":2.0,"Flying":2.0,"Ghost":null,"Grass":null,"Ground":-2.0,"Ice":2.0,"Normal":null,"Poison":null,"Psychic":null,"Rock":null,"Steel":-2.0,"Water":null},"Steel":{"Bug":null,"Dark":null,"Dragon":null,"Electric":-2.0,"Fairy":2.0,"Fighting":null,"Fire":-2.0,"Flying":null,"Ghost":null,"Grass":null,"Ground":null,"Ice":2.0,"Normal":null,"Poison":null,"Psychic":null,"Rock":2.0,"Steel":-2.0,"Water":-2.0},"Water":{"Bug":null,"Dark":null,"Dragon":-2.0,"Electric":null,"Fairy":null,"Fighting":null,"Fire":2.0,"Flying":null,"Ghost":null,"Grass":-2.0,"Ground":2.0,"Ice":null,"Normal":null,"Poison":null,"Psychic":null,"Rock":2.0,"Steel":null,"Water":-2.0}},"events":{"Intense Training":"Increase the level of one of your Pokémon with the lowest level in your team by 1.","Lucky Find":"Draw 1 card from the Found Item deck.","Traveling Nurse":"Any time during your turn, outside of battle, you can discard this card to take a Pokemon Center Action."},"gear":{"Potion":"Heal the active Pokemon by 1 HP.","Great Ball":"Before rolling to catch a Pokémon, play this card to add 2 to your catch roll."}}
 ;
 const rivalColor=node=>node.kind==='rival'?node.poolColor:node.rivalColor;
-function assignRival(trainer){
- if(trainer.rival||!rivalLineups.size)return;
+function rivalOptions(color){
  const colors=new Set(Object.values(locations).map(rivalColor).filter(Boolean));
  const coverage=tiers=>[...colors].filter(color=>tiers.has(color)).length;
- const best=Math.max(...[...rivalLineups.values()].map(coverage));
- trainer.rival=pick([...rivalLineups].filter(([,tiers])=>coverage(tiers)===best).map(([name])=>name));
+ const candidates=[...rivalLineups].filter(([,tiers])=>tiers.has(color));
+ return candidates.sort(([,a],[,b])=>coverage(b)-coverage(a)).map(([name])=>name);
 }
 function resolveRival(encounter){
  if(!encounter.color)return encounter;
@@ -29,6 +28,22 @@ const validMove=({power,dice})=>Number.isFinite(power)&&/^\d+D\d+(?:;\s*\d+D\d+)
 function trainerLineup(location){
  const team=typeof location.team==='number'?['Generic Trainers / Pink / Bugcatcher','Gym Leaders / Gym Leaders / Falkner'][location.team]:location.team;
  return trainerCatalog.get(team);
+}
+function trainerPool(kind,color){
+ const sheet=kind==='rocket-grunt'?'Evil Team':'VIP Trainers';
+ return [...trainerCatalog].filter(([,lineup])=>{
+  const card=lineup[0];
+  return card.sheet===sheet&&(!color||card.category===color)&&
+   (kind!=='rocket-grunt'||/^Rocket Grunt\b/i.test(card.trainer));
+ }).map(([key])=>key);
+}
+function pooledTrainerEncounter(location){
+ const assignments=state.trainerAssignments??={};
+ const pool=trainerPool(location.kind,location.poolColor);
+ const team=location.team??(pool.includes(assignments[state.location])?assignments[state.location]:pool.length?pick(pool):null);
+ if(!team)return null;
+ assignments[state.location]=team;
+ return {kind:'trainer',team,label:trainerLineup({team})[0].trainer,key:state.location};
 }
 function loadCompiledCatalog(chips,trainers){
  function registerMove(entry){

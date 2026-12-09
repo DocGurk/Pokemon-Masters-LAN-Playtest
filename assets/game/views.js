@@ -20,7 +20,7 @@ function renderTrainers(){
   const status=trainer.phase==='won'?' · Badge earned':trainer.phase==='lost'?' · Fainted':trainer.phase==='fight'?' · In battle':'';
   button.textContent='Trainer '+(index+1);
   const detail=document.createElement('small');
-  detail.textContent=spaceLabel(locations[trainer.location])+status+(trainer.phase==='moving'?' · '+trainer.movement.remaining+' moves left':'');
+  detail.textContent=spaceLabel(locations[trainer.location])+status+(trainer.phase==='moving'?' · '+trainer.movement.remaining+' moves left':'')+(roomAfk.has(index)?' · AFK':'');
   button.append(detail);
   button.disabled=index!==currentTrainer;
   roster.append(button);
@@ -35,8 +35,6 @@ function starterPool(){
 function start(name){
  if(state.phase!=='choose'||!starterPool().includes(name))return;
  state.team.push(creature(name));
- assignRival(state);
- if(state.rival)note(state.rival+' is your rival.');
  note(name+' joined your team.');
  state.phase='ready';
  render();
@@ -172,6 +170,16 @@ function render(){
   };
   get('actions').append(button);
  }
+ function offerRival(color){
+  if(state.rival)return;
+  for(const name of rivalOptions(color)){
+   action('Choose '+name+' as rival',()=>{
+    state.rival=name;
+    note(name+' is your rival.');
+    render();
+   },{detail:[...rivalLineups.get(name).keys()].join(' · ')});
+  }
+ }
  if(settlement&&canRoll()){
   get('title').textContent=settlement.name;
   body.textContent=[state.result,'Party '+team.length+'/'+partyLimit+' · '+state.box.length+' Pokémon in the Box'].filter(Boolean).join(' ');
@@ -190,6 +198,8 @@ function render(){
   if(settlement.facilities.has('box'))action('Open Pokémon Box',openBox);
   if(settlement.facilities.has('shop'))action('Shop',()=>openShop(settlement),{detail:state.credits+' credits'});
   const shown=new Set();
+  const firstRival=!state.rival&&settlement.encounters.find(encounter=>encounter.color&&!state.cleared.has(encounter.key)&&rivalOptions(encounter.color).length);
+  if(firstRival)offerRival(firstRival.color);
   for(const assignment of settlement.encounters){
    const encounter=resolveRival(assignment);
    if(!encounter)continue;
@@ -223,7 +233,8 @@ function render(){
   if(kind==='event'){
    const name=state.events[state.location];
    body.innerHTML='<div class="card"><h3>'+escapeChip(name)+'</h3><p>'+escapeChip(data.events[name])+'</p></div>';
-  }else body.textContent=state.result||'You have already cleared this stop.';
+  }else if(kind==='special-event')body.textContent=location.eventText||'Special event resolved.';
+  else body.textContent=state.result||'You have already cleared this stop.';
  }else if(kind==='wild'&&phase==='ready'){
   body.innerHTML=wildMatchup(team[state.active],state.wild)+(state.wild.catchTarget===null?'':'<p>Roll '+state.wild.catchTarget+' or higher to catch this Pokémon, or start a battle.</p>');
   if(state.wild.catchTarget!==null){
@@ -235,14 +246,28 @@ function render(){
  }else if(kind==='event'){
   body.innerHTML='<p>Draw a card and resolve its effect.</p>';
   action('Draw event',event);
+ }else if(kind==='special-event'){
+  body.textContent=location.eventText||'Resolve the special event for this space.';
+  action('Mark event resolved',()=>{
+   state.cleared.add(state.location);
+   state.phase='done';
+   note(location.label+' resolved.');
+   render();
+  });
  }else if(kind==='portal'){
   const target=locations[here().target];
   body.textContent=target?'Destination: '+layerOf(target)+' · '+(target.name||target.label):'This portal has no destination.';
   action('Use portal',transferPortal,{disabled:!target});
  }else if(kind==='rival'&&phase==='ready'){
   const encounter=resolveRival({kind,color:location.poolColor,key:state.location});
-  body.textContent=encounter?encounter.label+' is here for a '+encounter.color+' tier battle.':'Your rival has no lineup for this color.';
+  body.textContent=encounter?encounter.label+' is here for a '+encounter.color+' tier battle.':
+   state.rival?'Your rival has no lineup for this color.':'Choose your rival for this run.';
+  offerRival(location.poolColor);
   if(encounter)action('Preview '+encounter.label,()=>openTrainerPreview(encounter,encounter));
+ }else if(['rocket-grunt','special-trainer'].includes(kind)&&phase==='ready'){
+  const encounter=pooledTrainerEncounter(location);
+  body.textContent=encounter?encounter.label+' is ready to battle.':'No compiled trainers match this color.';
+  if(encounter)action('Preview lineup',()=>openTrainerPreview(encounter,encounter));
  }else if(phase==='ready'){
   const lineup=trainerLineup(location);
   body.innerHTML='<div class="trainer-preview">'+renderTrainerCard(location,trainerCreature(lineup[0]),0,lineup.length)+

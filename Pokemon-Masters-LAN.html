@@ -23,6 +23,20 @@
 <section class="panel pad trainer-bar" aria-label="Journey trainers">
 <div class="spread"><span>Room trainers</span></div>
 <div class="trainer-list" id="trainers"></div>
+<div class="room-presence">
+ <button id="toggle-afk" type="button" class="secondary" aria-pressed="false">Mark AFK</button>
+ <div id="room-challenge-controls" hidden>
+  <label>Challenge <select id="challenge-target"></select></label>
+  <button id="send-challenge" type="button" class="secondary">Send challenge</button>
+ </div>
+</div>
+<p id="room-challenge-notice" role="status"></p>
+<aside id="incoming-challenge" class="panel pad" aria-labelledby="incoming-challenge-title" hidden>
+ <strong id="incoming-challenge-title"></strong>
+ <p id="incoming-challenge-time"></p>
+ <button id="accept-challenge" type="button">Accept</button>
+ <button id="decline-challenge" type="button" class="secondary">Decline</button>
+</aside>
 </section>
 <nav id="game-tabs" class="game-views" aria-label="Game view">
 <button id="overworld-tab" type="button" class="secondary" aria-controls="overworld-view" aria-pressed="true">Overworld</button>
