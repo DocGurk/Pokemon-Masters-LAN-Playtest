@@ -41,8 +41,17 @@ function start(name){
  render();
  get('actions').querySelector('[data-shortcut="r"]')?.scrollIntoView({block:'nearest',behavior:'instant'});
 }
+// Floor names match the map layers. Floors without a card list use the standard event pool.
+const floorEventCards={};
 function event(){
- const name=pick(Object.keys(data.events));
+ if(state.phase!=='ready'||here().kind!=='event')return;
+ const layer=layerOf(here());
+ const remaining=Object.hasOwn(state.eventDecks,layer)?state.eventDecks[layer]:[];
+ const pile=remaining.length?remaining:
+  (Object.hasOwn(floorEventCards,layer)?floorEventCards[layer]:Object.keys(data.events)).slice();
+ if(!pile.length)return;
+ const [name]=pile.splice(roll(pile.length)-1,1);
+ if(pile!==remaining)state.eventDecks={...state.eventDecks,[layer]:pile};
  state.events[state.location]=name;
  if(name==='Intense Training'){
   const member=state.team.reduce((a,b)=>a.level<=b.level?a:b);
@@ -73,10 +82,10 @@ function updateGameView(){
  get('encounter-slot').hidden=Boolean(encounter);
  get('battle-map-alert').hidden=!encounter;
  if(encounter){
-  get('battle-map-message').textContent=state.battleResult?.title??(state.phase==='fight'?'Battle in progress · '+state.enemy[0].name:'Wild encounter · '+state.wild.name);
+  get('battle-map-message').textContent=state.battleResult?.title??(state.phase==='fight'?'Battle in progress · '+state.enemy[0].name:(here().alpha?'Alpha encounter':'Wild encounter')+' · '+state.wild.name);
   get('map-return-battle').textContent=state.phase==='battle-result'?'View result':'Open encounter';
  }
- for(const view of ['overworld','battle','wild','log','team','guide','options']){
+ for(const view of ['overworld','battle','wild','log','team','guide','options','credits']){
   get(view+'-view').hidden=gameView!==view;
   get(view+'-tab').setAttribute('aria-pressed',String(gameView===view));
  }
@@ -92,7 +101,7 @@ function showGameView(view){
  }else if(gameView==='overworld'){
   if(lastMapPosition!==state.location)revealTrainer();
   scrollToGameTabs();
- }else if(['guide','options'].includes(gameView))scrollToGameTabs();
+ }else if(['guide','options','credits'].includes(gameView))scrollToGameTabs();
 }
 function scrollToGameTabs(actionOffset){
  const view=gameView;
@@ -102,9 +111,7 @@ function scrollToGameTabs(actionOffset){
    const offset=battleActionAnchor().getBoundingClientRect().top-actionOffset;
    window.scrollBy({top:offset,behavior:'instant'});
   }else{
-   const showBattleHeading=view===encounterView()&&
-    (get('scene').querySelector('.chip-duel')||window.matchMedia('(max-width:760px)').matches);
-   const target=showBattleHeading?'scene':'game-tabs';
+   const target=view===encounterView()?'scene':'game-tabs';
    get(target).scrollIntoView({block:'start',behavior:'instant'});
   }
  });
@@ -301,10 +308,6 @@ function renderEncounter(){
   get('title').textContent='Movement';
   const {rolled,remaining}=state.movement;
   body.textContent='Rolled '+rolled+' · '+remaining+' movement remaining.';
-  if(kind==='portal'){
-   const target=locations[location.target];
-   action('Use portal',transferPortal,{icon:'portal',disabled:!target,detail:target?'To '+layerOf(target)+' · Keep '+remaining+' movement':''});
-  }
   action(settlement?'Stop at '+settlement.name:'Stop here',land,{icon:'stop',disabled:!canStopMovement(),key:'s'});
  }else if(phase==='choose'){
   body.innerHTML='<p>Pick a partner and set out for Mt. Moon.</p>';
@@ -318,7 +321,19 @@ function renderEncounter(){
  }else if(phase==='battle-result'){
   get('title').textContent=state.battleResult.title;
   body.textContent=state.battleResult.message;
-  action('Continue to overworld',continueBattleResult,{icon:'map'});
+  const caught=pendingCatch();
+  if(caught){
+   const prompt=document.createElement('p');
+   prompt.textContent='Choose a party member to send to the Box and make room for '+caught.name+'.';
+   body.append(prompt);
+   for(const [index,member] of team.entries()){
+    const details=['Slot '+(index+1),'Lv. '+member.level,member.hp+'/'+member.max+' HP'];
+    if(index===state.active)details.push('Active');
+    if(member.favorite)details.push('★ Favorite');
+    action('Replace '+member.name,()=>replacePartyWithCatch(index),{icon:'switch',detail:details.join(' · ')});
+   }
+   action('Keep '+caught.name+' in the Box',continueBattleResult,{icon:'box',secondary:true});
+  }else action('Continue to overworld',continueBattleResult,{icon:'map'});
  }else if(phase==='done'){
   if(kind==='event'){
    const name=state.events[state.location];
@@ -328,8 +343,8 @@ function renderEncounter(){
  }else if(kind==='wild'&&phase==='ready'){
   body.innerHTML=wildMatchup(team[state.active],state.wild)+(state.wild.catchTarget===null?'':'<p>Roll '+state.wild.catchTarget+' or higher to catch this Pokémon, or start a battle.</p>');
   if(state.wild.catchTarget!==null){
-   action('Catch · roll d6',()=>catchWild(false),{icon:'catch'});
-   action('Use Great Ball',()=>catchWild(true),{icon:'catch',detail:'+2 to the catch roll',disabled:bag['Great Ball']===0});
+   action('Catch · roll d6',()=>catchWild(false),{icon:'catch',detail:catchRollHint(false)});
+   action('Use Great Ball',()=>catchWild(true),{icon:'catch',detail:catchRollHint(true),disabled:bag['Great Ball']===0});
   }
   action('Fight '+state.wild.name,fight,{icon:'battle'});
   action('Pass',()=>leaveWild('You left the wild Pokémon alone.'),{icon:'run',secondary:true});
@@ -346,8 +361,7 @@ function renderEncounter(){
   },{icon:'confirm'});
  }else if(kind==='portal'){
   const target=locations[here().target];
-  body.textContent=target?'Destination: '+layerOf(target)+' · '+(target.name||target.label):'This portal has no destination.';
-  action('Use portal',transferPortal,{icon:'portal',disabled:!target});
+  body.textContent=target?'Steps onto this portal lead to '+layerOf(target)+' · '+(target.name||target.label):'This portal has no destination.';
  }else if(kind==='rival'&&phase==='ready'){
   const encounter=resolveRival({kind,color:location.poolColor,key:state.location});
   body.textContent=encounter?encounter.label+' is here for a '+encounter.color+' tier battle.':
@@ -374,7 +388,7 @@ function renderEncounter(){
   }
  }else{
   const ally=team[state.active],enemy=state.enemy[0];
-  if(kind==='wild')get('title').textContent='Wild '+enemy.name;
+  if(kind==='wild')get('title').textContent=(location.alpha?'Alpha ':'Wild ')+enemy.name;
   body.innerHTML=(kind==='wild'?wildMatchup(ally,enemy):
    trainerMatchup(location,ally,enemy,state.enemy.length))+'<h3>Choose a move</h3>';
   for(const name of ally.moves){
@@ -383,8 +397,8 @@ function renderEncounter(){
   }
   if(kind==='wild'){
    if(enemy.catchTarget!==null){
-    action('Catch · roll d6',()=>catchWild(false),{icon:'catch',detail:enemy.catchTarget+'+ to catch',disabled:isTrapped()});
-    action('Use Great Ball',()=>catchWild(true),{icon:'catch',detail:'+2 to the catch roll',disabled:bag['Great Ball']===0||isTrapped()});
+    action('Catch · roll d6',()=>catchWild(false),{icon:'catch',detail:catchRollHint(false),disabled:isTrapped()});
+    action('Use Great Ball',()=>catchWild(true),{icon:'catch',detail:catchRollHint(true),disabled:bag['Great Ball']===0||isTrapped()});
    }
    action('Run away',()=>leaveWild('You ran away from wild '+enemy.name+'.'),{icon:'run',secondary:true,disabled:isTrapped()});
   }
@@ -414,7 +428,9 @@ function renderEncounter(){
    },{icon:'confirm',secondary:true,disabled:resolved,detail:eventNodes.length>1?node.name||node.label:''});
   }
  }
- if(canRoll())action('Roll movement d6',rollMovement,{icon:'dice',secondary:get('actions').children.length>0,key:'r'});
+ if((canRoll()||phase==='moving')&&strandedPortalDestination()!==null){
+  action('Return through portal',returnThroughPortal,{icon:'portal'});
+ }else if(canRoll())action('Roll movement d6',rollMovement,{icon:'dice',secondary:get('actions').children.length>0,key:'r'});
  const matchup=body.querySelector('.battle-matchup');
  if(matchup){
   const [ally,opponent]=matchup.children;
@@ -428,22 +444,16 @@ function renderEncounter(){
   controls.append(body,actions);
   const active=team[state.active],enemy=state.enemy[0]??state.wild;
   const opponentMoves=battleMoves(enemy,active);
-  if(!opponent.querySelector('.compiled-trainer-card')){
-   layout.classList.add('chip-duel');
-   const moveButtons=[...actions.querySelectorAll('button.combat-move')];
-   if(moveButtons.length)body.querySelector('h3')?.remove();
+  const moveButtons=[...actions.querySelectorAll('button.combat-move')];
+  if(moveButtons.length)body.querySelector('h3')?.remove();
+  if(moveButtons.length||!opponent.querySelector('.compiled-trainer-card')){
    const playerMoves=battleMoves(active,enemy,{player:true,buttons:moveButtons});
    if(playerMoves)ally.querySelector('.battle-side-content').append(playerMoves);
-   if(opponentMoves)opponent.querySelector('.battle-side-content').append(opponentMoves);
-   layout.append(ally,opponent,controls);
-  }else{
-   const opponentColumn=document.createElement('div');
-   opponentColumn.className='battle-opponent-column';
-   opponentColumn.append(opponent);
-   if(opponentMoves)opponentColumn.append(opponentMoves);
-   layout.append(ally,controls,opponentColumn);
   }
+  if(opponentMoves)opponent.querySelector('.battle-side-content').append(opponentMoves);
+  layout.append(ally,opponent,controls);
   scene.append(layout);
+  bindPartyPortrait(ally,state.active);
  }
 }
 get('overworld-tab').onclick=()=>showGameView('overworld');
@@ -453,6 +463,7 @@ get('log-tab').onclick=()=>showGameView('log');
 get('team-tab').onclick=()=>showGameView('team');
 get('guide-tab').onclick=()=>showGameView('guide');
 get('options-tab').onclick=()=>showGameView('options');
+get('credits-tab').onclick=()=>showGameView('credits');
 get('map-return-battle').onclick=()=>showGameView(encounterView());
 get('open-shortcuts').onclick=()=>get('shortcuts').showModal();
 document.addEventListener('keydown',event=>{

@@ -14,7 +14,10 @@ function exits(id){
  }
  return result;
 }
-const badgePoints=()=>[...state.cleared].filter(id=>locations[id]?.kind==='gym'||id.startsWith('town-gym:')).length;
+function badgePoints(){
+ const count=[...state.cleared].filter(id=>locations[id]?.kind==='gym'||id.startsWith('town-gym:')).length;
+ return count*(count+3)/2;
+}
 const here=()=>locations[state.location];
 const layerOf=node=>node.layer||'Overworld';
 const settlements=new Map();
@@ -56,39 +59,39 @@ function groupSettlements(){
   for(const id of tiles)settlements.set(id,settlement);
  }
 }
-function transferPortal(){
- const target=locations[here().target];
- if(!['ready','moving'].includes(state.phase)||here().kind!=='portal'||!target)return;
- const origin=state.location;
- state.location=settlementPoint(here().target);
- if(state.phase==='moving'){
-  state.movement.previous=origin;
-  note('Used a portal to '+layerOf(here())+' · '+spaceLabel(here())+'.');
-  if(stopsMovement(state.location))land();
-  else render();
-  return;
- }
- state.phase='done';
- state.result='Arrived at '+(target.name||target.label)+'.';
- if(target.kind==='portal')state.phase='ready';
- else{
-  arrive();
-  return;
- }
- render();
-}
 function spaceLabel(location){
+ if(location.alpha)return 'Alpha encounter'+(location.name?' · '+location.name:'');
  return location.name??({portal:'Portal',camp:'Start',wild:'Wild',event:'Event',special:'Special','special-event':'Special event',trainer:'Trainer','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',gym:'Gym',rival:'Rival',goal:'Goal'})[location.kind];
 }
 const canRoll=()=>['ready','done'].includes(state.phase);
 const stopsMovement=id=>Boolean(settlements.get(id)?.stopMovement||locations[id]?.stopMovement);
+const portalDestination=id=>locations[id]?.kind==='portal'&&locations[locations[id].target]
+ ?settlementPoint(locations[id].target):null;
+function strandedPortalDestination(){
+ const destination=portalDestination(state.location);
+ if(destination===null||[...exits(state.location).values()].some(({minimum})=>minimum<=badgePoints()))return null;
+ return destination;
+}
+function returnThroughPortal(){
+ if(!canRoll()&&state.phase!=='moving')return;
+ const destination=strandedPortalDestination();
+ if(destination===null)return;
+ const origin=state.location;
+ state.location=destination;
+ note('Returned through the portal to '+layerOf(here())+' · '+spaceLabel(here())+'.');
+ if(state.phase==='moving'){
+  state.movement.previous=origin;
+  if(stopsMovement(destination))land();
+  else render();
+ }else arrive();
+}
 function movementRoutes(){
  const routes=new Map();
  if(state.phase!=='moving'||state.movement.remaining<=0)return routes;
  const origin=state.location,points=badgePoints();
  const queue=[{id:origin,steps:[]}];
  for(const {id,steps} of queue){
-  if(steps.length>=state.movement.remaining||(id!==origin&&stopsMovement(id)))continue;
+  if(steps.length>=state.movement.remaining||(id!==origin&&(stopsMovement(id)||portalDestination(id)!==null)))continue;
   for(const [destination,{minimum,road}] of exits(id)){
    if(destination===origin||routes.has(destination)||minimum>points)continue;
    const next=[...steps,{from:id,road}];
@@ -117,9 +120,14 @@ function travel(id){
  const steps=movementRoutes().get(id);
  if(!steps)return;
  state.movement.previous=steps.at(-1).from;
- state.location=id;
+ const destination=portalDestination(id);
+ state.location=destination??id;
  state.movement.remaining-=steps.length;
- if(state.movement.remaining===0||stopsMovement(id))land();
+ if(destination!==null){
+  state.movement.previous=id;
+  note('Used a portal to '+layerOf(here())+' · '+spaceLabel(here())+'.');
+ }
+ if(state.movement.remaining===0||stopsMovement(id)||stopsMovement(state.location))land();
  else render();
 }
 const canStopMovement=()=>state.phase==='moving'&&(state.movement.remaining<state.movement.rolled||state.movement.previous!==undefined);
@@ -129,6 +137,10 @@ function land(){
 }
 function arrive(){
  state.movement=null;
+ if(here().kind==='event'){
+  state.cleared.delete(state.location);
+  delete state.events[state.location];
+ }
  state.phase=here().kind==='goal'?'won':state.cleared.has(state.location)?'done':'ready';
  state.result='';
  state.enemy=[];
@@ -162,6 +174,7 @@ function validateMap(value){
  for(const [id,node] of Object.entries(value.locations)){
   if(!/^[a-z][a-z0-9-]*$/.test(id)||Object.hasOwn(Object.prototype,id)||!kinds.includes(node?.kind)||!inMap(node.point)||typeof node.label!=='string'||!node.label.trim()||(node.name!==undefined&&typeof node.name!=='string'))throw Error('Invalid node '+id+'.');
   if(node.layer!==undefined&&(typeof node.layer!=='string'||!node.layer.trim()))throw Error('Invalid map layer on '+id+'.');
+  if(node.alpha!==undefined&&(typeof node.alpha!=='boolean'||(node.alpha&&node.kind!=='wild')))throw Error('Invalid Alpha encounter on '+id+'.');
   if(node.kind==='portal'&&node.target!==undefined&&(!Object.hasOwn(value.locations,node.target)||node.target===id))throw Error('Invalid portal destination on '+id+'.');
   if(node.facilities!==undefined&&(!isSettlement(node)||!Array.isArray(node.facilities)||node.facilities.some(facility=>!['heal','box','shop'].includes(facility))))throw Error('Invalid town facilities on '+id+'.');
   for(const field of ['gymTeam','rivalTeam']){
@@ -300,7 +313,9 @@ function renderMap(){
   const revealed=state.revealedWild.get(id);
   const settlement=settlements.get(id);
   const distance=routes.get(id)?.length;
-  const label=(settlement?.name??spaceLabel(location))+(distance?' · '+distance+' movement':locked?' · Requires '+minimum+' badge '+(minimum===1?'point':'points'):'')+(stopsMovement(id)?' · Stops movement':'')+(revealed?' · '+revealed.name:'');
+  const destination=portalDestination(id);
+  const portalLabel=destination!==null?' · Automatically travels to '+layerOf(locations[destination])+' · '+spaceLabel(locations[destination]):'';
+  const label=(settlement?.name??spaceLabel(location))+(distance?' · '+distance+' movement':locked?' · Requires '+minimum+' badge '+(minimum===1?'point':'points'):'')+(stopsMovement(id)?' · Stops movement':'')+(revealed?' · '+revealed.name:'')+portalLabel;
   button.className='map-node'+(trainers.some(trainer=>trainer?.location===id&&trainer.phase==='fight')?' battling':'')+(location.kind==='event'?' event-node':'')+(current?' current':available?' available':'');
   button.dataset.nodeKind=location.kind;
   button.style.left=x(px);
@@ -310,9 +325,17 @@ function renderMap(){
   button.dataset.guideTip=label;
   button.setAttribute('aria-label',label);
   if(current)button.setAttribute('aria-current','location');
-  const marker=state.cleared.has(id)?'✓':locked?'×':mapMarkers[location.kind]??'';
+  const statusMarker=state.cleared.has(id)?'✓':locked?'×':'';
+  const marker=location.alpha?'α':statusMarker||mapMarkers[location.kind]||'';
   button.textContent=marker;
   button.dataset.guideSymbol=marker;
+  if(location.alpha&&statusMarker){
+   const status=document.createElement('span');
+   status.className='map-node-status';
+   status.setAttribute('aria-hidden','true');
+   status.textContent=statusMarker;
+   button.append(status);
+  }
   if(stopsMovement(id))button.classList.add('stop-movement');
   if(revealed){
    const form=memberForm(revealed);
@@ -338,6 +361,7 @@ function renderMap(){
  }
  get('map-hint').textContent=state.phase==='fight'?'Finish the encounter to travel.':
   state.phase==='choose'?'Choose a starter in Pallet Town.':
+  (canRoll()||state.phase==='moving')&&strandedPortalDestination()!==null?'Use Return through portal to leave this tile.':
   state.phase==='moving'?'Hover or focus a reachable tile to preview the route. Click to travel there. '+state.movement.remaining+' movement remaining.':
   state.phase==='won'?'You reached the Mt. Moon entrance.':
   state.phase==='lost'?'Choose another trainer or retry the journey.':

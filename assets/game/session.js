@@ -1,4 +1,5 @@
 const lanRevisions=new Map();
+const lastRoomKey='pokemon-masters-lan:last-room';
 let lanRoom,lanToken,sentSnapshot,syncing=false;
 let syncTimer,roomDisconnected=false;
 let roomAfk=new Set(),pendingChallenge=null,challengeTargets='',presenceBusy=false;
@@ -183,11 +184,15 @@ async function startGame(){
  async function enterRoom(path,payload){
   if(join.disabled||create.disabled)return;
   join.disabled=create.disabled=load.disabled=solo.disabled=true;
+  if(path==='/sync')status.textContent='Reconnecting to room '+payload.room+'...';
   try{
    const result=await roomPost(path,payload);
    lanRoom=result.room;
    lanToken=result.token;
-   try{sessionStorage.setItem('pokemon-masters-lan:'+lanRoom,lanToken)}catch{}
+   try{
+    sessionStorage.setItem('pokemon-masters-lan:'+lanRoom,lanToken);
+    sessionStorage.setItem(lastRoomKey,lanRoom);
+   }catch{}
    trainers=new Array(result.seats);
    const own=result.players.find(player=>player.slot===result.slot);
    trainers[result.slot]=own.state?restoreTrainer(own.state):newTrainer();
@@ -211,6 +216,12 @@ async function startGame(){
    get('load-room-controls').hidden=false;
    solo.hidden=false;
    if(lanRoom)code.value=lanRoom;
+   if(path==='/sync'&&[403,404].includes(error.status)){
+    try{
+     sessionStorage.removeItem(lastRoomKey);
+     sessionStorage.removeItem('pokemon-masters-lan:'+payload.room);
+    }catch{}
+   }
    status.textContent=error.message;
    join.disabled=create.disabled=load.disabled=solo.disabled=false;
   }
@@ -247,5 +258,14 @@ async function startGame(){
  for(const action of ['accept','decline'])get(action+'-challenge').onclick=()=>{
   if(pendingChallenge?.recipient===currentTrainer)void sendRoomAction('/challenge',{action,challenge:pendingChallenge.id});
  };
+ let room,token;
+ try{
+  room=sessionStorage.getItem(lastRoomKey);
+  if(room)token=sessionStorage.getItem('pokemon-masters-lan:'+room);
+ }catch{}
+ if(room&&token){
+  code.value=room;
+  await enterRoom('/sync',{room,token});
+ }
 }
 startGame();

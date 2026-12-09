@@ -15,11 +15,11 @@
  <div class="guide-header"><h2 id="guide-title" data-ui-icon="guide">Guide</h2><nav aria-label="Guide sections"><a href="#guide-icons">Icon key</a><a href="#guide-anatomy">Chip and card anatomy</a><a href="#guide-reference">Terminology reference</a></nav></div>
  <div class="guide-topics">
   <section><h3>Rooms and trainers</h3><p>Choose Play solo or share your Room Code with friends. A room runs solo whenever only one trainer is connected. Play continues as trainers join or leave. Each trainer has separate progress. Download a Room Save to resume later. Use Challenge to invite another connected trainer and AFK when you step away.</p></section>
-  <section><h3>Movement and map spaces</h3><p>Scroll the mouse wheel over the map to zoom. Roll movement, then hover or focus a reachable space to preview the route. Click to travel there. You can stop early after moving at least one space. A Portal can take you to another layer with your remaining movement. Stop Movement ends travel on arrival.</p></section>
+  <section><h3>Movement and map spaces</h3><p>Scroll the mouse wheel over the map to zoom. Roll movement, then hover or focus a reachable space to preview the route. Click to travel there. You can stop early after moving at least one space. Step onto a Portal to travel automatically to its destination. You can spend any remaining movement from there. Stop Movement ends travel on arrival.</p></section>
   <section><h3>Encounters</h3><p>During a Wild Encounter, use a Catch Roll or Great Ball before or during a fight. A failed throw ends the encounter. Preview Trainer, Rocket Grunt, Special Trainer, Gym, and Rival lineups before fighting. Follow the instructions on a Special Event and mark it resolved.</p></section>
-  <section><h3>Combat</h3><p>Compare move dice, Power, Level, and type modifiers before choosing a move. The higher Attack Roll takes 1 HP off the opponent. Ties deal no attack damage. The Red d6 checks move effects separately. Some effects appear as previews in the Log. Send out another party member when the active Pokémon faints.</p></section>
+  <section><h3>Combat</h3><p>Compare move dice, Power, Level, and type modifiers before choosing a move. The higher Attack Roll takes 1 HP off the opponent. Ties deal no attack damage. The Red d6 checks move effects separately. Status and Trap can apply even if the user or target faints that round. They stay with the affected Pokémon when a replacement enters. Some effects appear as previews in the Log. When the active Pokémon faints, send out another party member. Click a teammate’s portrait to set it active, or right-click your active portrait to open the party picker.</p></section>
   <section><h3>Statuses and effects</h3><p>A Pokémon can have only one Status at a time. Independent Effects can coexist with it. For example, Burn reduces your attack roll, Poison drains HP every second turn, and Trap can affect a Pokémon that already has either status.</p></section>
-  <section><h3>Party and equipment</h3><p>Use Team to change your active Pokémon, check EV and Roll Range, and equip one Attach Card and one Berry Card per Pokémon outside a fight. Keep up to six Pokémon in your party. Extra catches go to the Pokémon Box.</p></section>
+  <section><h3>Party and equipment</h3><p>Use Team to change your active Pokémon, check EV and Roll Range, and equip one Attach Card and one Berry Card per Pokémon outside a fight. Keep up to six Pokémon in your party. When you catch a Pokémon with a full party, you can keep it in the Pokémon Box or send a party member to the Box to make room. Use the star to mark a favorite. The Box lists favorites first and can show only favorites.</p></section>
   <section><h3>Towns and progress</h3><p>Camps and towns can offer healing, a Pokémon Box, and a shop. Earn Shop Credits from battle wins and Badge Points from gyms. Celadon carries special bundles. After a Whiteout, your party recovers at the last Pokémon Center you visited, or at camp.</p></section>
  </div>
  <h2 id="guide-icons">Icon key</h2>
@@ -35,6 +35,8 @@
   <div><dt aria-label="Star">★</dt><dd>Special Trainer</dd></div>
   <div><dt aria-label="Diamond">◆</dt><dd>Gym</dd></div>
   <div><dt>R</dt><dd>Rival</dd></div>
+  <div><dt data-ui-icon="favorite" aria-pressed="true" aria-label="Star"></dt><dd>Favorite Pokémon</dd></div>
+  <div><dt aria-label="Alpha">α</dt><dd>Alpha encounter</dd></div>
   <div><dt>E</dt><dd>Event draw</dd></div>
   <div><dt aria-label="Four-point star">✦</dt><dd>Special node</dd></div>
   <div><dt>!</dt><dd>Special Event node</dd></div>
@@ -123,16 +125,17 @@
    <h3>Movement and map</h3>
    <dl>
     <dt>Movement</dt><dd>Roll one six-sided die for your travel budget. Each connected space costs one point.</dd>
-    <dt data-symbol="›">One-way road</dt><dd>Amber chevrons point in the only direction you can travel.</dd>
-    <dt data-symbol="↕" data-aliases="portals">Portal</dt><dd>A link to another map tile, including tiles on another layer. Using it mid-move preserves your remaining movement.</dd>
+    <dt data-symbol="›">One-way road</dt><dd>Purple chevrons point in the only direction you can travel.</dd>
+    <dt data-symbol="↕" data-aliases="portals">Portal</dt><dd>Stepping onto a Portal takes you to its destination, even across layers. Arriving on another Portal lets you continue from that tile. A Portal activates when entered by road. If the destination has no usable road out, use Return through portal.</dd>
     <dt data-aliases="layers">Layer</dt><dd>A separate map area, such as a dungeon. Portals can connect different layers.</dd>
     <dt>Stop Movement</dt><dd>A map setting that ends movement automatically when you reach that space.</dd>
     <dt data-aliases="wild encounters">Wild encounter</dt><dd>A chance to catch or battle a wild Pokémon. Wild encounters can return when you revisit their routes.</dd>
-    <dt>Event draw</dt><dd>Draw an event card and resolve its effect. The event space can be cleared once per run.</dd>
+    <dt data-symbol="α" data-aliases="alpha encounters|alpha spot">Alpha encounter</dt><dd>A wild encounter slot marked α. Its fill color shows the encounter pool.</dd>
+    <dt>Event draw</dt><dd>Draw an event card and resolve its effect. Draw again on your next visit. The Overworld and each dungeon floor have separate draw piles that refill after all their cards are drawn.</dd>
     <dt data-aliases="special events">Special Event</dt><dd>Instructions set by the map maker. Read them when you stop on the space, then mark the event resolved.</dd>
     <dt data-aliases="rocket grunts">Rocket Grunt</dt><dd>A trainer encounter drawn from the compiled evil-team pool for the space’s color.</dd>
     <dt data-aliases="special trainers">Special Trainer</dt><dd>A VIP trainer encounter with either a fixed lineup or a draw from the space’s color pool.</dd>
-    <dt data-aliases="gyms">Gym</dt><dd>A trainer battle that awards a Badge Point when cleared.</dd>
+    <dt data-aliases="gyms">Gym</dt><dd>A trainer battle that awards Badge Points when cleared.</dd>
     <dt data-aliases="rivals">Rival</dt><dd>A trainer you choose for the run, with different lineups at different color tiers.</dd>
     <dt>Color pool</dt><dd>The group of compiled encounters eligible to appear on a tile of that color.</dd>
    </dl>
@@ -147,11 +150,11 @@
     <dt data-ui-icon="type-modifier" data-aliases="type modifiers|type mod">Type modifier</dt><dd>The matchup adjustment from the workbook. The move type is compared against both of the target’s types.</dd>
     <dt data-icon="type-poison" data-aliases="poison-type">Poison type</dt><dd>A type on a Pokémon or move. It affects matchups. A Poison-type move can inflict Poison status when the move lists Poison and meets its requirements.</dd>
     <dt data-ui-icon="dice" class="roll-red">Red d6</dt><dd>A separate six-sided die used to check numbered move effects. It is not added to the Attack Roll. ✓ means the die met the threshold. × means it missed.</dd>
-    <dt data-aliases="catch target">Threshold</dt><dd>The minimum roll required for an effect or catch. A 5+ threshold passes on 5 or 6 on a d6.</dd>
-    <dt data-symbol="♥">HP</dt><dd>Hit points. Pokémon have up to 3 HP and faint at 0. Completing a fight heals your party.</dd>
+    <dt data-aliases="catch target">Threshold</dt><dd>The minimum total required for an effect or catch.</dd>
+    <dt data-symbol="♥">HP</dt><dd>Hit points. Pokémon have up to 3 HP and faint at 0. Completing a fight heals Pokémon that are still standing. A Pokémon Center can revive fainted party members.</dd>
     <dt data-ui-icon="ev">EV</dt><dd>Expected value. The average Attack Roll after Level and active penalties. The Team tab uses a neutral target. Battle move rows and tooltips include the current target’s type modifier.</dd>
     <dt data-ui-icon="roll-range" data-aliases="damage range">Roll Range</dt><dd>The lowest and highest possible Attack Roll. The Team tab uses a neutral target. Battle move rows and tooltips include the current matchup. Red d6 checks are separate. A winning attack normally deals 1 HP.</dd>
-    <dt>Catch Roll</dt><dd>Roll a d6 and meet or exceed the wild Pokémon’s catch target. A failed throw ends the encounter.</dd>
+    <dt>Catch Roll</dt><dd>Roll a d6, add 1 per HP the wild Pokémon is missing, and add 1 if it has a Status. Meet or exceed its catch target. A failed throw ends the encounter.</dd>
     <dt>Great Ball</dt><dd>Adds 2 to your Catch Roll and is spent when you throw it.</dd>
     <dt>Potion</dt><dd>Restores 1 HP to the active Pokémon.</dd>
     <dt data-icon="recover">Recover</dt><dd>When a supported Recover effect meets its Red d6 threshold, the user restores 1 HP if it is still standing and below full HP.</dd>
@@ -182,7 +185,7 @@
     <dt data-aliases="berry cards">Berry Card</dt><dd>A separate equipment slot. Each Pokémon can have one Berry Card alongside its Attach Card.</dd>
     <dt>Pokémon Box</dt><dd>Storage for extra Pokémon. Deposit or withdraw them at camps and towns with box access. Your party holds up to six.</dd>
     <dt>Pokémon Center</dt><dd>A town with healing. Your last visited center is your return point after a Whiteout.</dd>
-    <dt data-aliases="badge points">Badge Point</dt><dd>Earned for clearing a Gym. Badge Points unlock certain roads and shop stock.</dd>
+    <dt data-aliases="badge points">Badge Point</dt><dd>Your first Gym clear awards 2 points, your second awards 3, and your third awards 4. Each later Gym clear adds one more point than the previous clear. Badge Points unlock certain roads and shop stock.</dd>
     <dt data-aliases="shop credits">Shop Credit</dt><dd>Currency for the shop. Earn one credit for winning a battle.</dd>
     <dt>Whiteout</dt><dd>When your whole party faints, you return to your last Pokémon Center or camp and recover.</dd>
    </dl>

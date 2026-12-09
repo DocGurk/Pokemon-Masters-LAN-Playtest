@@ -426,7 +426,8 @@ function draw(){
   const selected=i===selection.road;
   stroke(route,'#101d18',selected?8:5);
   const {oneWay,badgePoints}=roadRules(road);
-  const color=selected?'#7ce4ff':badgePoints?'#ff8b67':oneWay?'#ffb567':'#fff0bb';
+  if(selected||oneWay&&badgePoints)stroke(route,selected?'#7ce4ff':'#ff8b67',8);
+  const color=oneWay?'#dc95ff':selected?'#7ce4ff':badgePoints?'#ff8b67':'#fff2b7';
   stroke(route,color,selected?5:oneWay?4:2);
   if(oneWay){
    for(let j=1;j<route.length;j++){

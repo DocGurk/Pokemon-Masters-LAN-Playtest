@@ -10,6 +10,8 @@
 }
 [data-ui-icon="map"]{--ui-icon:"▧"}
 [data-ui-icon="battle"]{--ui-icon:"⚔"}
+[data-ui-icon="favorite"]{--ui-icon:"☆"}
+[data-ui-icon="favorite"][aria-pressed=true]{--ui-icon:"★"}
 [data-ui-icon="wild"]{--ui-icon:"W"}
 [data-ui-icon="log"]{--ui-icon:"▤"}
 [data-ui-icon="team"]{--ui-icon:"♟"}

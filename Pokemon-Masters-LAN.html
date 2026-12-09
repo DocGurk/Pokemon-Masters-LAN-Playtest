@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokémon Masters · First Badge</title>
-<link rel="stylesheet" href="assets/game/game.css?v=20261209-11">
-<link rel="stylesheet" href="assets/game/icons.css?v=20261209-11">
+<link rel="stylesheet" href="assets/game/game.css?v=20261210-06">
+<link rel="stylesheet" href="assets/game/icons.css?v=20261210-06">
 <main>
 <section class="panel pad">
 <button id="play-solo" data-ui-icon="solo" type="button" disabled>Play solo</button>
@@ -45,10 +45,11 @@
 <button id="overworld-tab" data-ui-icon="map" type="button" class="secondary" aria-controls="overworld-view" aria-pressed="true">Overworld</button>
 <button id="battle-tab" data-ui-icon="battle" type="button" class="secondary" aria-controls="battle-view" aria-pressed="false" disabled>Battle</button>
 <button id="wild-tab" data-ui-icon="wild" type="button" class="secondary" aria-controls="wild-view" aria-pressed="false" disabled>Wild battle</button>
-<button id="log-tab" data-ui-icon="log" type="button" class="secondary" aria-controls="log-view" aria-pressed="false">Log</button>
 <button id="team-tab" data-ui-icon="team" type="button" class="secondary" aria-controls="team-view" aria-pressed="false">Team</button>
+<button id="log-tab" data-ui-icon="log" type="button" class="secondary" aria-controls="log-view" aria-pressed="false">Log</button>
 <button id="guide-tab" data-ui-icon="guide" type="button" class="secondary" aria-controls="guide-view" aria-pressed="false" aria-keyshortcuts="G">Guide</button>
 <button id="options-tab" data-ui-icon="options" type="button" class="secondary" aria-controls="options-view" aria-pressed="false">Options</button>
+<button id="credits-tab" type="button" class="secondary" aria-controls="credits-view" aria-pressed="false">Credits</button>
 <button id="open-snapshots" data-ui-icon="snapshot" type="button" class="secondary" aria-keyshortcuts="P">Team snapshots</button>
 <button id="open-shortcuts" data-ui-icon="keys" type="button" class="secondary" aria-keyshortcuts="?">Hotkeys</button>
 
@@ -78,18 +79,33 @@
  </aside>
 </section>
 <div id="log-view" class="game-panel" aria-label="Log" hidden><section class="panel pad" id="roll-panel"><div id="last-round" aria-live="polite"></div><h3 id="log-title">Roll &amp; event log</h3><ol class="log" id="log" aria-live="polite"></ol></section></div>
-<section id="guide-view" class="game-panel panel pad" aria-labelledby="guide-title" data-guide-src="assets/game/guide.html?v=20261209-11" hidden>
+<section id="guide-view" class="game-panel panel pad" aria-labelledby="guide-title" data-guide-src="assets/game/guide.html?v=20261210-06" hidden>
  <h2 id="guide-title" data-ui-icon="guide">Guide</h2>
  <p role="status">Loading guide…</p>
 </section>
-<section id="options-view" class="game-panel panel pad" aria-labelledby="options-title" data-options-src="assets/game/options.html?v=20261209-11" hidden>
+<section id="options-view" class="game-panel panel pad" aria-labelledby="options-title" data-options-src="assets/game/options.html?v=20261210-06" hidden>
  <h2 id="options-title" data-ui-icon="options">Options</h2>
  <p role="status">Loading options…</p>
+</section>
+<section id="credits-view" class="game-panel panel pad" aria-labelledby="credits-title" hidden>
+ <h2 id="credits-title">Credits</h2>
+ <ul>
+  <li><strong>Dr.Gurk</strong> &mdash; Vibecoding, Balancing, Playtesting</li>
+  <li><strong>Raketenralf</strong> &mdash; Balancing, Asset Design, Asset Generation</li>
+  <li><strong>Abs</strong> &mdash; Balancing, Playtesting</li>
+  <li><strong>ColdChaos1236</strong> &mdash; Asset Design, Playtesting</li>
+  <li><strong>ExNihilo</strong> &mdash; Playtesting</li>
+  <li><strong>Lorentzen</strong> &mdash; Playtesting</li>
+ </ul>
 </section>
 </div></main>
 <dialog id="facility" class="panel pad" aria-labelledby="facility-title">
  <form method="dialog" class="spread"><h2 id="facility-title" tabindex="-1"></h2><button class="secondary" data-ui-icon="close">Close</button></form>
  <div id="facility-content" class="actions"></div>
+</dialog>
+<dialog id="party-picker" class="panel pad" aria-labelledby="party-picker-title">
+ <form method="dialog" class="spread"><h2 id="party-picker-title">Set active Pokémon</h2><button class="secondary" data-ui-icon="close">Close</button></form>
+ <div id="party-picker-choices" class="actions"></div>
 </dialog>
 <dialog id="trainer-lineup-preview" class="panel pad" aria-labelledby="trainer-lineup-title">
  <form method="dialog" class="spread">
@@ -149,14 +165,14 @@ const routeBends={};
 const layerMaps={};
 const roadRules=([from,to,rules])=>rules??{badgePoints:from==='pewter'&&to==='route3'?1:0};
 </script>
-<script src="assets/game/state.js?v=20261209-11"></script>
-<script src="assets/game/catalog.js?v=20261209-11"></script>
-<script src="assets/game/artwork.js?v=20261209-11"></script>
-<script src="assets/game/map.js?v=20261209-11"></script>
-<script src="assets/game/battle.js?v=20261209-11"></script>
-<script src="assets/game/team.js?v=20261209-11"></script>
-<script src="assets/game/views.js?v=20261209-11"></script>
-<script src="assets/game/guide.js?v=20261209-11"></script>
-<script src="assets/game/options.js?v=20261209-11"></script>
-<script src="assets/game/session.js?v=20261209-11"></script>
+<script src="assets/game/state.js?v=20261210-06"></script>
+<script src="assets/game/catalog.js?v=20261210-06"></script>
+<script src="assets/game/artwork.js?v=20261210-06"></script>
+<script src="assets/game/map.js?v=20261210-06"></script>
+<script src="assets/game/battle.js?v=20261210-06"></script>
+<script src="assets/game/team.js?v=20261210-06"></script>
+<script src="assets/game/views.js?v=20261210-06"></script>
+<script src="assets/game/guide.js?v=20261210-06"></script>
+<script src="assets/game/options.js?v=20261210-06"></script>
+<script src="assets/game/session.js?v=20261210-06"></script>
 </html>

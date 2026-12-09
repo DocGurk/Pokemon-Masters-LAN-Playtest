@@ -25,28 +25,76 @@ function openFacility(title,build){
    if(!disabled)labelShortcut(element,actionKeys[actionIndex++]);
    element.onclick=()=>{run();render();refresh();get('facility-title').focus()};
    content.append(element);
+   return element;
   };
-  build(text,button);
+  build(text,button,content,refresh);
  }
  refresh();
  dialog.showModal();
 }
+function favoriteButton(member,afterToggle){
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='secondary favorite-toggle';
+ button.dataset.uiIcon='favorite';
+ button.setAttribute('aria-label','Favorite '+member.name);
+ button.setAttribute('aria-pressed',String(member.favorite===true));
+ button.title=member.favorite?'Remove from favorites':'Add to favorites';
+ button.onclick=()=>{
+  if(member.favorite)delete member.favorite;
+  else member.favorite=true;
+  afterToggle();
+ };
+ return button;
+}
 function openBox(){
+ let favoritesOnly=false;
  get('facility-title').dataset.uiIcon='box';
- openFacility('Pokémon Box',(text,button)=>{
+ openFacility('Pokémon Box',(text,button,content,refresh)=>{
   const {team,box}=state;
+  function memberRow(member,action,key){
+   const row=document.createElement('div');
+   row.className='box-member';
+   const favorite=favoriteButton(member,()=>{
+    render();
+    refresh();
+    (get(key)??get('box-favorites-only')).focus();
+   });
+   favorite.id=key;
+   row.append(action,favorite);
+   content.append(row);
+  }
   text('h3','Party · '+team.length+'/'+partyLimit);
   for(const [index,member] of team.entries()){
-   button('Deposit '+member.name,()=>{
+   const deposit=button('Deposit '+member.name+' · Lv. '+member.level,()=>{
     box.push(...team.splice(index,1));
     if(index===state.active)state.active=0;
     else if(index<state.active)state.active--;
    },team.length<=1,'download');
+   memberRow(member,deposit,'box-party-favorite-'+index);
   }
   text('h3','Box · '+box.length+' stored');
-  if(team.length===partyLimit&&box.length)text('p','Deposit a Pokémon to make room.');
-  for(const [index,member] of box.entries()){
-   button('Withdraw '+member.name,()=>team.push(...box.splice(index,1)),team.length>=partyLimit,'upload');
+  const filter=document.createElement('label');
+  filter.className='box-filter';
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';
+  checkbox.id='box-favorites-only';
+  checkbox.checked=favoritesOnly;
+  checkbox.onchange=()=>{
+   favoritesOnly=checkbox.checked;
+   refresh();
+   get(checkbox.id).focus();
+  };
+  filter.append(checkbox,'Favorites only');
+  content.append(filter);
+  const stored=[...box.entries()].filter(([,member])=>!favoritesOnly||member.favorite);
+  stored.sort(([,a],[,b])=>Number(Boolean(b.favorite))-Number(Boolean(a.favorite)));
+  if(!stored.length)text('p',favoritesOnly?'No favorites in the Box.':'The Box is empty.');
+  else if(team.length===partyLimit)text('p','Deposit a Pokémon to make room.');
+  for(const [index,member] of stored){
+   const withdraw=button('Withdraw '+member.name+' · Lv. '+member.level,
+    ()=>team.push(...box.splice(index,1)),team.length>=partyLimit,'upload');
+   memberRow(member,withdraw,'box-stored-favorite-'+index);
   }
  });
 }
@@ -142,6 +190,50 @@ function renderMemberMoves(member){
   '<p class="muted">Neutral attack rolls include level and current Burn. Range is the lowest to highest roll.</p>'+
   '<table class="move-table"><thead><tr><th scope="col">Move</th><th scope="col" data-ui-icon="ev">EV</th><th scope="col" data-ui-icon="roll-range">Roll range</th><th scope="col">Explanation</th></tr></thead><tbody>'+rows+'</tbody></table></details>';
 }
+function bindPartyPortrait(root,index){
+ const portrait=root.querySelector('.compiled-chip-image');
+ if(!portrait||isTrapped())return;
+ const member=state.team[index],current=index===state.active;
+ if(current?!state.team.some((candidate,slot)=>slot!==index&&candidate.hp):!member.hp)return;
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='party-portrait';
+ button.setAttribute('aria-label',current?'Choose another active Pokémon':'Set '+member.name+' active');
+ portrait.replaceWith(button);
+ button.append(portrait);
+ if(current){
+  button.setAttribute('aria-haspopup','dialog');
+  button.title='Choose another active Pokémon';
+  button.onclick=openPartyPicker;
+  button.oncontextmenu=event=>{
+   event.preventDefault();
+   openPartyPicker();
+  };
+ }else button.onclick=()=>switchParty(index);
+}
+function openPartyPicker(){
+ if(isTrapped())return;
+ const dialog=get('party-picker'),choices=get('party-picker-choices');
+ choices.replaceChildren();
+ for(const [index,member] of state.team.entries()){
+  if(index===state.active||!member.hp)continue;
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=member.name+' · Lv. '+member.level;
+  button.dataset.uiIcon='switch';
+  const detail=document.createElement('small');
+  detail.textContent=member.hp+'/'+member.max+' HP · Slot '+(index+1);
+  button.append(detail);
+  button.onclick=()=>{
+   dialog.close();
+   switchParty(index);
+   const view=get(gameView+'-view');
+   (view.querySelector('.party-portrait[aria-haspopup]')??view.querySelector('#title'))?.focus({preventScroll:true});
+  };
+  choices.append(button);
+ }
+ if(choices.children.length)dialog.showModal();
+}
 function renderParties(){
  const members=state.team.map((member,index)=>({member,index}));
  const active=members[state.active];
@@ -155,6 +247,17 @@ function renderParties(){
    const moves=manage?renderMemberMoves(member):'';
    return '<div class="party-entry'+(!manage&&!current?' bench':'')+'">'+hp(member,true,null,true,moves)+switchButton+'</div>';
   }).join('')||'<p class="muted">Pick a starter to fill your first team slot.</p>';
+  for(const entry of container.querySelectorAll('.party-entry')){
+   const index=Number(entry.querySelector('[data-party-index]').dataset.partyIndex);
+   bindPartyPortrait(entry,index);
+   const id=container.id+'-favorite-'+index;
+   const favorite=favoriteButton(state.team[index],()=>{
+    render();
+    get(id)?.focus();
+   });
+   favorite.id=id;
+   entry.append(favorite);
+  }
   for(const button of container.querySelectorAll('[data-party-index]')){
    const index=Number(button.dataset.partyIndex);
    button.onclick=()=>switchParty(index);
