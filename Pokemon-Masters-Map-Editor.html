@@ -12,7 +12,7 @@ aside [role="tabpanel"]{padding:10px}
 #town-form input[type="checkbox"]{width:auto}
 .stop-movement-field{display:flex;align-items:center;gap:6px}
 .stop-movement-field input{width:auto}
-#special-event-text{width:100%;font:inherit;color:inherit;background:#25382e;border:1px solid #546c5c;border-radius:6px;padding:7px;resize:vertical}
+#special-event-text,#batch-node-text{width:100%;font:inherit;color:inherit;background:#25382e;border:1px solid #546c5c;border-radius:6px;padding:7px;resize:vertical}
 </style>
 <header><h1>Pokémon Masters Map Editor</h1><div class="buttons"><button id="import">Import layout</button><button id="json">Download layout JSON</button><button id="game" class="primary">Build playable HTML</button><input id="import-file" type="file" accept=".json" hidden><input id="game-file" type="file" accept=".html,.htm" hidden></div></header>
 <main>
@@ -25,7 +25,7 @@ aside [role="tabpanel"]{padding:10px}
 <div class="viewport" id="viewport" tabindex="0" aria-label="Scrollable map">
 <div class="stage" id="stage"><img id="art" alt="" draggable="false"><canvas id="canvas" aria-label="Campaign map. Select nodes and roads using the inspector."></canvas></div>
 </div>
-<p class="hint" id="tip"></p><p class="hint">+ / − Zoom · F Fit map · G Center selection · Ctrl+Z Undo · Ctrl+Shift+Z Redo</p><p id="status" role="status"></p>
+<p class="hint" id="tip"></p><p class="hint">Shift-click nodes to edit shared properties · + / − Zoom · F Fit map · G Center selection · Ctrl+Z Undo · Ctrl+Shift+Z Redo</p><p id="status" role="status"></p>
 </section>
 <aside aria-label="Map inspector">
 <label>Map layer<select id="layer"></select></label>
@@ -50,6 +50,18 @@ aside [role="tabpanel"]{padding:10px}
  <p id="portal-search-status" class="hint" role="status"></p>
 </div>
 <div class="buttons"><button id="delete-node" type="button" class="danger">Delete node</button></div>
+</form>
+<form id="batch-node-form" hidden>
+ <p id="batch-node-count" class="hint"></p>
+ <label>Property<select id="batch-node-property">
+  <option value="poolColor">Encounter color</option><option value="stopMovement">Stop Movement</option>
+  <option value="kind">Node type</option><option value="label">Encounter heading</option>
+  <option value="pool">Custom Pokémon pool</option><option value="team">Trainer lineup</option>
+  <option value="vip">Special Trainer lineup</option><option value="eventText">Special Event instructions</option>
+ </select></label>
+ <label id="batch-node-choice-field">Value<select id="batch-node-choice"></select></label>
+ <label id="batch-node-text-field" hidden>Value<textarea id="batch-node-text" rows="2" maxlength="1000"></textarea></label>
+ <button type="submit">Apply to selected nodes</button>
 </form>
 </section>
 <section id="tab-roads" role="tabpanel" aria-labelledby="inspector-roads" hidden>
@@ -109,6 +121,7 @@ const poolRoster={"Pink": ["Bulbasaur", "Charmander", "Squirtle", "Caterpie", "W
 const required={camp:'camp',gym:'gym',pewter:'town',route3:'wild',moon:'goal'};
 const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw','special-event':'Special event',trainer:'Trainer encounter','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',town:'Pokémon Center',gym:'Gym battle',goal:'Destination',rival:'Rival battle'};
 const nodeTypeLabels={wild:'Pokémon encounter',trainer:'Trainer battle','rocket-grunt':'Rocket Grunt','special-trainer':'Special Trainer','special-event':'Special Event',rival:'Rival Battle'};
+const nodeTypeOptions=[...Object.keys(kinds).map(kind=>[kind,nodeTypeLabels[kind]??kind]),['alpha','Alpha spot']];
 const rivalColors=['Pink','Green','Blue','Yellow','Red','Purple'];
 poolColors.Purple='#a477cd';
 const tips={select:'Drag nodes and bend handles to move them. Click a road to select it.',node:'Click the map to add a node. Set its encounter in the inspector.',road:'Click two nodes to connect them. Start from a portal to link to another layer.', 'select-road':'Click a road to edit its direction, badge requirement, or bends.',bend:'Click a road segment to insert a bend, then drag the handle into place.',pan:'Drag to pan. Ctrl + wheel zooms around the pointer.'};
@@ -234,6 +247,30 @@ function optionList(element,options,value,placeholder){
  element.replaceChildren(...(placeholder?[new Option(placeholder,'')]:[]),...options.map(([key,label])=>new Option(label,key)));
  if(value!==undefined)element.value=value;
 }
+const selectedNodeIds=()=>selection.nodes??(selection.node?[selection.node]:[]);
+function toggleNodeSelection(id){
+ const ids=new Set(selectedNodeIds());
+ if(ids.has(id))ids.delete(id);
+ else ids.add(id);
+ const nodes=[...ids];
+ selection=nodes.length>1?{node:nodes.at(-1),nodes}:nodes.length?{node:nodes[0]}:{};
+ showInspector('nodes');
+ refresh();
+}
+function refreshBatchNodeField(){
+ const field=$('batch-node-property').value;
+ const options={
+  kind:nodeTypeOptions,
+  poolColor:[['','Default color'],...Object.keys(poolColors).map(color=>[color,color])],
+  stopMovement:[['true','Stop on arrival'],['false','Allow continued movement']],
+  team:catalog.teams.map((team,index)=>[String(index),team.join(' / ')]),
+  vip:[['','Random from color pool'],...[...$('special-trainer-options').options].map(option=>[option.value,option.value])],
+ }[field];
+ $('batch-node-choice-field').hidden=!options;
+ $('batch-node-text-field').hidden=Boolean(options);
+ if(options)optionList($('batch-node-choice'),options,options[0][0]);
+ else $('batch-node-text').value='';
+}
 function refreshPortalTargets(id){
  const search=$('portal-search');
  if(search.dataset.nodeId!==id){
@@ -305,7 +342,10 @@ function refresh(){
  optionList($('bends'),(road&&(layout.bends[edgeKey(road)]||[])||[]).map(([x,y],i)=>[i,'Bend '+(i+1)+' · '+x+', '+y]),selection.bend??'','Select a bend');
  optionList($('from'),nodes,id??road?.[0]??'','Choose departure node');
  optionList($('to'),nodes,road?.[1]??'','Choose arrival node');
- $('node-form').hidden=!node;
+ const selectedCount=selectedNodeIds().length;
+ $('node-form').hidden=!node||selectedCount>1;
+ $('batch-node-form').hidden=selectedCount<2;
+ $('batch-node-count').textContent=selectedCount+' nodes selected';
  $('bend-form').hidden=!bend;
  $('delete-road').disabled=!road;
  $('road-rules').hidden=!road;
@@ -315,7 +355,7 @@ function refresh(){
   $('badge-points').value=badgePoints;
   $('road-travel').textContent='From: '+title(road[0])+' · To: '+title(road[1])+' · '+(oneWay?'Travel from departure to arrival only':'Travel in either direction');
  }
- if(node){
+ if(node&&selectedCount===1){
   for(const [key,value] of Object.entries({'node-id':id,name:node.name??'',label:node.label,kind:node.alpha?'alpha':node.kind,x:node.point[0],y:node.point[1],pool:node.pool?.join(', ')??'',team:node.team??0}))$(key).value=value;
   refreshPortalTargets(id);
   $('special-team').value=node.kind==='special-trainer'?node.team??'':'';
@@ -408,10 +448,11 @@ function draw(){
   }
   if(selected)route.slice(1,-1).forEach((point,j)=>dot(point,6,j===selection.bend?'#fff':'#7ce4ff','#112c30'));
  }
+ const selectedNodes=new Set(selectedNodeIds());
  for(const id of visibleNodes()){
   const node=layout.locations[id];
   const [x,y]=displayPoint(node.point);
-  const selected=id===selection.node||id===origin;
+  const selected=selectedNodes.has(id)||id===origin;
   if(node.kind==='wild'){
    ctx.setLineDash([3/scale,3/scale]);
    dot([x,y-24/scale],10,'#172820bb','#fff0bb');
@@ -589,6 +630,10 @@ canvas.onpointerdown=event=>{
  }
  const node=visibleNodes().findLast(id=>distance(displayPoint(point),displayPoint(layout.locations[id].point))*scale<=12);
  const road=closestRoad(point);
+ if(tool==='select'&&event.shiftKey){
+  if(node)toggleNodeSelection(node);
+  return;
+ }
  if(tool==='node'){
   addNode(point);
  }else if(tool==='road'&&node){
@@ -706,7 +751,11 @@ document.addEventListener('keydown',event=>{
   return;
  }
  if(event.defaultPrevented||event.target.closest('input,select,textarea,[contenteditable]')||gesture)return;
- if(event.key==='Escape'){setTool('select');return}
+ if(event.key==='Escape'){
+  if(selection.nodes){selection={};refresh()}
+  setTool('select');
+  return;
+ }
  const key=event.key.toLowerCase();
  const modifier=event.ctrlKey||event.metaKey;
  const command=modifier
@@ -801,6 +850,73 @@ $('add-layer').onclick=()=>{
 $('nodes').onchange=event=>{selection=event.target.value?{node:event.target.value}:{};refresh();if(selection.node)$('center').click()};
 $('roads').onchange=event=>{selection=event.target.value===''?{}:{road:Number(event.target.value)};refresh()};
 $('bends').onchange=event=>{selection.bend=event.target.value===''?undefined:Number(event.target.value);refresh()};
+function changeBatchNode(id,field,value){
+ const current=layout.locations[id];
+ const node={...current};
+ if(field==='kind'){
+  if(Object.hasOwn(required,id))return current;
+  const kind=value==='alpha'?'wild':value;
+  if(kind===current.kind&&Boolean(current.alpha)===(value==='alpha'))return current;
+  node.kind=kind;
+  if(current.label===(current.alpha?'Alpha encounter':descriptions[current.kind])){
+   node.label=value==='alpha'?'Alpha encounter':descriptions[kind];
+  }
+  if(value==='alpha')node.alpha=true;
+  else delete node.alpha;
+  if(kind!=='portal')delete node.target;
+  if(kind!=='wild')delete node.pool;
+  else if(!node.pool?.length&&!node.poolColor)node.poolColor='Pink';
+  if(['rival','rocket-grunt','special-trainer'].includes(kind)&&!rivalColors.includes(node.poolColor))node.poolColor='Pink';
+  if(kind!=='special-event')delete node.eventText;
+  if(!['camp','town'].includes(kind)){
+   for(const key of ['facilities','gymTeam','rivalTeam','rivalColor'])delete node[key];
+  }
+  if(['trainer','gym'].includes(kind))node.team=Number.isInteger(node.team)?node.team:kind==='gym'?1:0;
+  else if(kind!=='special-trainer'||typeof node.team!=='string')delete node.team;
+ }else if(field==='label')node.label=value;
+ else if(field==='poolColor'){
+  if(value)node.poolColor=value;
+  else delete node.poolColor;
+ }else if(field==='stopMovement'){
+  if(value==='true')node.stopMovement=true;
+  else delete node.stopMovement;
+ }else if(field==='pool'&&node.kind==='wild'){
+  node.pool=value.split(',').map(name=>name.trim()).filter(Boolean);
+  delete node.poolColor;
+ }else if(field==='team'&&['gym','trainer'].includes(node.kind))node.team=Number(value);
+ else if(field==='vip'&&node.kind==='special-trainer'){
+  if(value)node.team=value;
+  else delete node.team;
+ }else if(field==='eventText'&&node.kind==='special-event'){
+  if(value)node.eventText=value;
+  else delete node.eventText;
+ }
+ return node;
+}
+$('batch-node-property').onchange=refreshBatchNodeField;
+$('batch-node-form').onsubmit=event=>{
+ event.preventDefault();
+ const ids=selectedNodeIds();
+ if(ids.length<2)return;
+ const field=$('batch-node-property').value;
+ const value=($('batch-node-choice-field').hidden?$('batch-node-text').value:$('batch-node-choice').value).trim();
+ if(field==='label'&&(!value||value.length>100)){say('Enter an encounter heading up to 100 characters.');return}
+ const updated={...layout.locations};
+ let changed=0;
+ for(const id of ids){
+  const next=changeBatchNode(id,field,value);
+  if(JSON.stringify(next)===JSON.stringify(updated[id]))continue;
+  updated[id]=next;
+  changed++;
+ }
+ if(!changed){say('None of the selected nodes need this change or support this property.');return}
+ const draft={...layout,locations:updated};
+ try{
+  validate(draft);
+  edit(()=>{layout=draft});
+  say(changed===1?'Updated 1 selected node.':'Updated '+changed+' selected nodes.');
+ }catch(error){say(error.message)}
+};
 function saveNode(event){
  const current=layout.locations[selection.node];
  if(!current)return;
@@ -952,7 +1068,8 @@ $('game-file').onchange=async event=>{
  }catch(error){say(error.message)}
  finally{event.target.value=''}
 };
-optionList($('kind'),[...Object.keys(kinds).map(kind=>[kind,nodeTypeLabels[kind]??kind]),['alpha','Alpha spot']]);
+optionList($('kind'),nodeTypeOptions);
+refreshBatchNodeField();
 optionList($('pool-color'),Object.keys(poolColors).map(color=>[color,color]),'','Default / custom wild list');
 optionList($('town-rival-color'),rivalColors.map(color=>[color,color]),'','No assigned rival encounter');
 optionList($('team'),catalog.teams.map((team,index)=>[index,team.join(' / ')]));
