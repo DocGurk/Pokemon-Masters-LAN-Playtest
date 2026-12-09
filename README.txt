@@ -125,3 +125,13 @@ used by the map editor's HTML export. The game code lives in assets/game/.
   map.js and battle.js      Map movement, encounters, and combat rules
   team.js and views.js      Team, inventory, facilities, and screen controls
   game.css                  Game styles
+
+Compile assets on Windows
+
+Run setup-compiler.bat once. It uses Python 3.10 or newer if available,
+or installs Python 3.13 with WinGet. It installs Pillow and openpyxl
+into the project's .venv so setup and compilation use the same Python.
+
+Run compile-assets.bat to build Pokémon chips, trainer cards, and the
+move table. The first run fetches any missing PokéAPI catalog CSVs.
+Run compile-assets.bat menu to pick individual jobs or download portraits.

@@ -14,6 +14,7 @@
 
 __pycache__/
 *.py[cod]
+/.venv/
 
 # Local production deployment helper
 /deploy-prod.ps1
