@@ -132,11 +132,9 @@ function renderMemberMoves(member){
   const stats=moveRollStats(member,name);
   if(!stats)return '<tr><th scope="row">'+escapeChip(name)+'</th><td colspan="3">Move data unavailable</td></tr>';
   const {type,power,dice,effects,minimum,maximum,expected}=stats;
-  const explanation='<span class="move-roll-label">'+escapeChip(dice)+' · '+chipIcon('power','Power','','',true)+' '+escapeChip(power)+'</span>'+
-   effects.map(effect=>{
-    const [key]=chipEffects[effect]??[];
-    return '<span class="move-effect-label">'+(key?chipIcon(key,effect):'')+escapeChip(effect)+'</span>';
-   }).join('');
+  const explanation='<span class="move-roll-label">'+infoBadge('dice','Move dice',dice,{focusable:true})+' '+
+   infoBadge('power','Power',power,{focusable:true})+'</span>'+
+   effects.map(effect=>'<span class="move-effect-label">'+moveEffectSymbols(effect,true)+'</span>').join('');
   return '<tr><th scope="row"><span class="move-name-label">'+chipIcon('type-'+iconKey(type),type,'','',true)+escapeChip(name)+'</span></th>'+
    '<td class="roll-number">'+escapeChip(expected)+'</td><td class="roll-number">'+escapeChip(minimum)+'–'+escapeChip(maximum)+'</td><td>'+explanation+'</td></tr>';
  }).join('');

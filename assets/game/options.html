@@ -16,15 +16,15 @@
   <form class="game-options">
    <fieldset>
     <legend>Help and display</legend>
-    <label><input type="checkbox" name="tooltips" checked> Show keyword and effect tooltips</label>
-    <label><input type="checkbox" name="shortcuts" checked> Show keyboard shortcut labels</label>
+    <label data-guide-tip="Show explanations when you hover or focus a keyword, symbol, or move."><input type="checkbox" name="tooltips" checked><span data-ui-icon="tooltip">Tooltips</span></label>
+    <label data-guide-tip="Show the key assigned to each action. Shortcuts still work when their labels are hidden."><input type="checkbox" name="shortcuts" checked><span data-ui-icon="keys">Shortcut labels</span></label>
    </fieldset>
    <fieldset>
     <legend>Battle</legend>
-    <label><input type="checkbox" name="roll-math" checked> Show dice and modifiers beside the totals</label>
-    <label><input type="checkbox" name="battle-motion" checked> Animate battle results</label>
+    <label data-guide-tip="Show dice and modifiers beside the battle totals."><input type="checkbox" name="roll-math" checked><span data-ui-icon="dice">Roll breakdown</span></label>
+    <label data-guide-tip="Animate the battle comparison and team progress. Your reduced-motion preference still applies."><input type="checkbox" name="battle-motion" checked><span data-ui-icon="motion">Animations</span></label>
    </fieldset>
-   <button type="reset" class="secondary">Restore defaults</button>
+   <button type="reset" class="secondary" data-ui-icon="undo">Restore defaults</button>
   </form>
  </section>
 </main>

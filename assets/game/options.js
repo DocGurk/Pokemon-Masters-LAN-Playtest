@@ -29,6 +29,9 @@ async function loadGameOptions(){
   }
  }
  const form=view.querySelector('form');
+ if(!view.dataset.optionsSrc){
+  for(const label of form.querySelectorAll('[data-guide-tip]'))label.title=label.dataset.guideTip;
+ }
  const fields=[...form.querySelectorAll('input[type="checkbox"][name]')];
  const defaults=Object.fromEntries(fields.map(field=>[field.name,field.defaultChecked]));
  gameOptions=Object.fromEntries(fields.map(field=>[

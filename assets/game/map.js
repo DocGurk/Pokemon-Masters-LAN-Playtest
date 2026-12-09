@@ -271,12 +271,21 @@ function renderMap(){
    const [startX,startY]=route[i-1],[endX,endY]=route[i];
    const dx=endX-startX,dy=endY-startY;
    const road=document.createElement('span');
-   road.className='map-link'+(badgePoints()<minimum?' locked':'')+(oneWay&&i===route.length-1?' one-way':'');
+   road.className='map-link'+(badgePoints()<minimum?' locked':'')+(oneWay?' one-way':'');
    road.style.left=x(startX);
    road.style.top=y(startY);
    road.style.width=Math.hypot(dx,dy)/width*100+'%';
    road.style.transform='translateY(-50%) rotate('+Math.atan2(dy,dx)+'rad)';
    road.setAttribute('aria-hidden','true');
+   if(oneWay){
+    const count=Math.max(1,Math.floor(Math.hypot(dx,dy)/135));
+    for(let marker=1;marker<=count;marker++){
+     const arrow=document.createElement('span');
+     arrow.className='road-chevron';
+     arrow.style.left=marker/(count+1)*100+'%';
+     road.append(arrow);
+    }
+   }
    parts.push(road);
    board.append(road);
   }
@@ -336,6 +345,25 @@ function renderMap(){
 }
 const mapViewport=get('map-viewport');
 let lastMapPosition;
+mapViewport.addEventListener('wheel',event=>{
+ if(!state||!event.deltaY||mapDrag)return;
+ event.preventDefault();
+ const board=get('board'), bounds=board.getBoundingClientRect();
+ if(!bounds.width||!bounds.height)return;
+ const fitWidth=Math.min(mapViewport.clientWidth,mapViewport.clientHeight*mapSize[0]/mapSize[1]);
+ const next=Math.min(Math.max(mapSize[0]*4,fitWidth),bounds.width*(event.deltaY<0?1.14:1/1.14));
+ if(next<=fitWidth){
+  if(!fullMap){fullMap=true;renderMap()}
+  return;
+ }
+ const x=(event.clientX-bounds.left)/bounds.width;
+ const y=(event.clientY-bounds.top)/bounds.height;
+ board.style.setProperty('--map-width',next+'px');
+ if(fullMap){fullMap=false;renderMap()}
+ const updated=board.getBoundingClientRect();
+ mapViewport.scrollLeft+=updated.left+x*updated.width-event.clientX;
+ mapViewport.scrollTop+=updated.top+y*updated.height-event.clientY;
+},{passive:false});
 function revealTrainer(force=false){
  if(fullMap||get('overworld-view').hidden)return;
  const [px,py]=here().point;

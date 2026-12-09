@@ -24,6 +24,11 @@ function chipIcon(key,label,threshold='',extraClass='',focusable=false){
 function uiSymbol(glyph,label,extraClass=''){
  return '<span class="ui-symbol '+extraClass+'" role="img" aria-label="'+escapeChip(label)+'" data-guide-term="'+escapeChip(label)+'" tabindex="0">'+escapeChip(glyph)+'</span>';
 }
+function infoBadge(icon,term,value='',{focusable=false,tip}={}){
+ return '<span class="info-badge" data-ui-icon="'+escapeChip(icon)+'" data-guide-term="'+escapeChip(term)+
+  '" role="img" aria-label="'+escapeChip([term,value].filter(part=>part!=='').join(' '))+'"'+
+  (tip?' data-guide-tip="'+escapeChip(tip)+'"':'')+(focusable?' tabindex="0"':'')+'>'+escapeChip(value)+'</span>';
+}
 function effectBadge(label){
  const key=combatEffectIcons[label];
  return key?chipIcon(key,label+(statusIconKeys.has(key)?' status':' effect'),'','',true):'';

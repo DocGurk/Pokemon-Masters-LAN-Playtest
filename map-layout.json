@@ -6,20 +6,21 @@
   ],
   "locations": {
     "camp": {
-      "name": "Pallet Town",
       "label": "Starter camp",
       "kind": "camp",
       "point": [
         491,
         943
-      ]
+      ],
+      "name": "Pallet Town",
+      "poolColor": "Pink"
     },
     "meadow": {
       "label": "Wild encounter",
       "kind": "wild",
       "point": [
-        521,
-        821
+        491,
+        882
       ],
       "pool": [
         "Pidgey",
@@ -30,8 +31,8 @@
       "label": "Wild encounter",
       "kind": "wild",
       "point": [
-        499,
-        753
+        496,
+        736
       ],
       "pool": [
         "Pidgey",
@@ -40,20 +41,19 @@
     },
     "town": {
       "name": "Viridian City",
-      "rivalColor": "Pink",
       "label": "Pokémon Center",
       "kind": "town",
       "point": [
-        511,
-        686
+        495,
+        671
       ]
     },
     "route2": {
       "label": "Wild encounter",
       "kind": "wild",
       "point": [
-        483,
-        598
+        487,
+        617
       ],
       "pool": [
         "Pidgey",
@@ -62,48 +62,48 @@
       ]
     },
     "woods": {
-      "label": "Event draw",
-      "kind": "event",
+      "label": "Wild encounter",
+      "kind": "wild",
       "point": [
-        466,
-        549
-      ]
+        469,
+        563
+      ],
+      "poolColor": "Pink"
     },
     "crossing": {
-      "label": "Bugcatcher",
+      "label": "Trainer encounter",
       "kind": "trainer",
       "point": [
-        545,
-        464
+        544,
+        450
       ],
+      "poolColor": "Blue",
       "team": 0
     },
     "forest": {
       "label": "Wild encounter",
       "kind": "wild",
       "point": [
-        545,
-        421
+        553,
+        433
       ],
       "poolColor": "Blue"
     },
     "pewter": {
       "name": "Pewter City",
-      "gymTeam": 1,
-      "rivalColor": "Green",
       "label": "Pokémon Center",
       "kind": "town",
       "point": [
-        512,
-        318
+        516,
+        315
       ]
     },
     "gym": {
       "label": "Falkner · Pewter Gym",
       "kind": "gym",
       "point": [
-        490,
-        257
+        489,
+        291
       ],
       "team": 1
     },
@@ -111,8 +111,8 @@
       "label": "Wild encounter",
       "kind": "wild",
       "point": [
-        620,
-        316
+        601,
+        320
       ],
       "pool": [
         "Pidgey",
@@ -123,50 +123,35 @@
       "label": "Event draw",
       "kind": "event",
       "point": [
-        673,
+        640,
         320
-      ]
+      ],
+      "poolColor": "Pink"
     },
     "foothills": {
       "label": "Event draw",
       "kind": "event",
       "point": [
-        823,
-        298
-      ]
+        784,
+        303
+      ],
+      "poolColor": "Pink"
     },
     "moon": {
       "name": "Mt. Moon",
       "label": "Mt. Moon entrance",
       "kind": "goal",
       "point": [
-        869,
-        235
-      ]
-    },
-    "node-1": {
-      "kind": "wild",
-      "label": "Wild encounter",
-      "point": [
-        514,
-        872
-      ],
-      "poolColor": "Pink"
-    },
-    "node-2": {
-      "label": "Event draw",
-      "kind": "event",
-      "point": [
-        493,
-        789
+        873,
+        240
       ]
     },
     "node-3": {
       "kind": "wild",
       "label": "Wild encounter",
       "point": [
-        466,
-        765
+        479,
+        830
       ],
       "poolColor": "Pink"
     },
@@ -174,8 +159,8 @@
       "kind": "wild",
       "label": "Wild encounter",
       "point": [
-        467,
-        812
+        510,
+        849
       ],
       "poolColor": "Pink"
     },
@@ -183,8 +168,8 @@
       "kind": "wild",
       "label": "Wild encounter",
       "point": [
-        415,
-        663
+        393,
+        662
       ],
       "poolColor": "Pink"
     },
@@ -192,8 +177,8 @@
       "kind": "wild",
       "label": "Wild encounter",
       "point": [
-        349,
-        659
+        346,
+        656
       ],
       "poolColor": "Pink"
     },
@@ -201,17 +186,17 @@
       "kind": "event",
       "label": "Event draw",
       "point": [
-        304,
-        664
+        300,
+        658
       ],
-      "poolColor": "Green"
+      "poolColor": "Pink"
     },
     "node-8": {
       "kind": "wild",
       "label": "Wild encounter",
       "point": [
-        256,
-        662
+        300,
+        675
       ],
       "poolColor": "Green"
     },
@@ -219,8 +204,8 @@
       "kind": "wild",
       "label": "Wild encounter",
       "point": [
-        257,
-        707
+        255,
+        699
       ],
       "poolColor": "Pink"
     },
@@ -228,8 +213,8 @@
       "kind": "wild",
       "label": "Wild encounter",
       "point": [
-        369,
-        703
+        368,
+        698
       ],
       "poolColor": "Pink"
     },
@@ -238,37 +223,40 @@
       "kind": "portal",
       "layer": "Overworld",
       "point": [
-        480,
-        520
+        477,
+        514
       ],
-      "target": "node-26"
+      "target": "node-25",
+      "name": "Viridian Forest"
     },
     "node-12": {
       "label": "Wild encounter",
       "kind": "wild",
       "layer": "Overworld",
       "point": [
-        501,
-        549
+        504,
+        564
       ],
       "poolColor": "Pink"
     },
     "node-13": {
-      "label": "Event draw",
-      "kind": "event",
+      "label": "Alpha encounter",
+      "kind": "wild",
       "layer": "Overworld",
       "point": [
-        548,
-        531
-      ]
+        542,
+        564
+      ],
+      "alpha": true,
+      "poolColor": "Yellow"
     },
     "node-14": {
       "label": "Wild encounter",
       "kind": "wild",
       "layer": "Overworld",
       "point": [
-        511,
-        394
+        515,
+        398
       ],
       "poolColor": "Pink"
     },
@@ -277,27 +265,29 @@
       "kind": "event",
       "layer": "Overworld",
       "point": [
-        480,
-        397
-      ]
+        483,
+        399
+      ],
+      "poolColor": "Pink"
     },
     "node-16": {
       "label": "Dungeon portal",
       "kind": "portal",
       "layer": "Overworld",
       "point": [
-        482,
-        423
+        483,
+        415
       ],
-      "target": "node-49"
+      "target": "node-60",
+      "name": "Viridian Forest"
     },
     "node-17": {
       "label": "Wild encounter",
       "kind": "wild",
       "layer": "Overworld",
       "point": [
-        710,
-        320
+        712,
+        323
       ],
       "poolColor": "Green"
     },
@@ -307,17 +297,7 @@
       "layer": "Overworld",
       "point": [
         672,
-        292
-      ],
-      "poolColor": "Pink"
-    },
-    "node-19": {
-      "label": "Wild encounter",
-      "kind": "wild",
-      "layer": "Overworld",
-      "point": [
-        715,
-        292
+        320
       ],
       "poolColor": "Pink"
     },
@@ -326,337 +306,5163 @@
       "kind": "wild",
       "layer": "Overworld",
       "point": [
-        750,
-        317
+        776,
+        330
       ],
       "poolColor": "Pink"
     },
     "node-21": {
-      "label": "Event draw",
-      "kind": "event",
+      "label": "Wild encounter",
+      "kind": "wild",
       "layer": "Overworld",
       "point": [
-        832,
-        329
-      ]
-    },
-    "node-22": {
-      "label": "Event draw",
-      "kind": "event",
-      "layer": "Overworld",
-      "point": [
-        884,
-        327
-      ]
+        822,
+        303
+      ],
+      "poolColor": "Pink"
     },
     "node-23": {
       "label": "Event draw",
       "kind": "event",
       "layer": "Overworld",
       "point": [
-        879,
-        273
-      ]
+        904,
+        259
+      ],
+      "poolColor": "Pink"
     },
     "node-24": {
       "label": "Dungeon portal",
       "kind": "portal",
       "layer": "Overworld",
       "point": [
-        909,
-        238
-      ]
-    },
-    "node-25": {
-      "label": "Event draw",
-      "kind": "event",
-      "layer": "Viridian Forest",
-      "point": [
-        1043,
-        879
-      ]
+        908,
+        236
+      ],
+      "target": "node-61",
+      "name": "Mt.Moon"
     },
     "node-26": {
-      "label": "Dungeon portal",
-      "kind": "portal",
-      "layer": "Viridian Forest",
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
       "point": [
-        1043,
-        916
+        1116,
+        1232
       ],
-      "target": "node-11"
+      "poolColor": "Pink"
     },
     "node-27": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        959,
-        874
+        777,
+        1195
       ],
       "poolColor": "Pink"
     },
     "node-28": {
-      "label": "Wild encounter",
-      "kind": "wild",
-      "layer": "Viridian Forest",
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
       "point": [
-        957,
-        790
+        535,
+        1229
       ],
-      "poolColor": "Green"
+      "poolColor": "Pink"
     },
     "node-29": {
-      "label": "Trainer encounter",
-      "kind": "trainer",
-      "layer": "Viridian Forest",
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
       "point": [
-        1023,
-        794
+        248,
+        1232
       ],
-      "team": 0
+      "poolColor": "Pink"
     },
     "node-30": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        889,
-        773
+        539,
+        931
       ],
-      "poolColor": "Green"
+      "poolColor": "Pink"
     },
     "node-31": {
-      "label": "Event draw",
-      "kind": "event",
-      "layer": "Viridian Forest",
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "1 Viridian Forest",
       "point": [
-        887,
-        873
-      ]
+        300,
+        860
+      ],
+      "poolColor": "Pink",
+      "team": 0
     },
     "node-32": {
-      "label": "Event draw",
-      "kind": "event",
-      "layer": "Viridian Forest",
-      "point": [
-        1121,
-        876
-      ]
-    },
-    "node-33": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        1120,
-        795
+        1122,
+        938
+      ],
+      "poolColor": "Pink"
+    },
+    "node-33": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
+      "point": [
+        1582,
+        1232
       ],
       "poolColor": "Pink"
     },
     "node-34": {
-      "label": "Event draw",
-      "kind": "event",
-      "layer": "Viridian Forest",
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
       "point": [
-        1168,
-        793
-      ]
+        1585,
+        940
+      ],
+      "poolColor": "Pink"
     },
     "node-35": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        1174,
-        739
+        1870,
+        935
       ],
       "poolColor": "Pink"
     },
     "node-36": {
       "label": "Event draw",
       "kind": "event",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        1172,
-        682
-      ]
+        1868,
+        762
+      ],
+      "poolColor": "Pink"
     },
     "node-37": {
-      "label": "Trainer encounter",
-      "kind": "trainer",
-      "layer": "Viridian Forest",
-      "point": [
-        1119,
-        733
-      ],
-      "team": 0
-    },
-    "node-38": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        1117,
-        681
+        1849,
+        576
+      ],
+      "poolColor": "Pink"
+    },
+    "node-38": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
+      "point": [
+        1564,
+        563
       ],
       "poolColor": "Pink"
     },
     "node-39": {
-      "label": "Wild encounter",
-      "kind": "wild",
-      "layer": "Viridian Forest",
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "1 Viridian Forest",
       "point": [
-        1121,
-        606
+        1574,
+        763
       ],
-      "poolColor": "Pink"
+      "poolColor": "Pink",
+      "team": 0
     },
     "node-40": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        1043,
-        607
+        1849,
+        1237
       ],
       "poolColor": "Pink"
     },
     "node-41": {
-      "label": "Wild encounter",
-      "kind": "wild",
-      "layer": "Viridian Forest",
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
       "point": [
-        1042,
-        657
+        1566,
+        360
       ],
       "poolColor": "Pink"
     },
     "node-42": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        988,
-        650
+        1868,
+        348
       ],
       "poolColor": "Pink"
     },
     "node-43": {
       "label": "Event draw",
       "kind": "event",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        984,
-        556
-      ]
+        1857,
+        138
+      ],
+      "poolColor": "Pink"
     },
     "node-44": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        934,
-        560
+        1461,
+        139
       ],
       "poolColor": "Pink"
     },
     "node-45": {
-      "label": "Wild encounter",
+      "label": "Alpha encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        935,
-        622
+        1122,
+        140
       ],
+      "alpha": true,
       "poolColor": "Pink"
     },
     "node-46": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        934,
-        701
+        1190,
+        391
       ],
       "poolColor": "Pink"
     },
     "node-47": {
       "label": "Wild encounter",
       "kind": "wild",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        878,
-        700
+        1122,
+        296
       ],
       "poolColor": "Pink"
     },
     "node-48": {
-      "label": "Wild encounter",
-      "kind": "wild",
-      "layer": "Viridian Forest",
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
       "point": [
-        881,
-        638
+        979,
+        518
       ],
       "poolColor": "Pink"
     },
     "node-49": {
-      "label": "Dungeon portal",
-      "kind": "portal",
-      "layer": "Viridian Forest",
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
       "point": [
-        888,
-        577
+        814,
+        430
       ],
-      "target": "node-16"
+      "poolColor": "Pink"
     },
     "node-50": {
-      "label": "Event draw",
-      "kind": "event",
-      "layer": "Viridian Forest",
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
       "point": [
-        1168,
-        600
-      ]
+        824,
+        287
+      ],
+      "poolColor": "Pink"
     },
     "node-51": {
       "label": "Event draw",
       "kind": "event",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        1163,
-        541
-      ]
+        657,
+        157
+      ],
+      "poolColor": "Pink"
     },
     "node-52": {
-      "label": "Event draw",
-      "kind": "event",
-      "layer": "Viridian Forest",
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
       "point": [
-        1043,
-        543
-      ]
+        514,
+        293
+      ],
+      "poolColor": "Pink"
     },
     "node-53": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
+      "point": [
+        516,
+        434
+      ],
+      "poolColor": "Pink"
+    },
+    "node-54": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
+      "point": [
+        508,
+        669
+      ],
+      "poolColor": "Pink"
+    },
+    "node-55": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
+      "point": [
+        194,
+        673
+      ],
+      "poolColor": "Pink"
+    },
+    "node-56": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
+      "point": [
+        202,
+        538
+      ],
+      "poolColor": "Pink"
+    },
+    "node-57": {
       "label": "Trainer encounter",
       "kind": "trainer",
-      "layer": "Viridian Forest",
+      "layer": "1 Viridian Forest",
       "point": [
-        1087,
-        608
+        202,
+        424
+      ],
+      "poolColor": "Pink",
+      "team": 0
+    },
+    "node-58": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "1 Viridian Forest",
+      "point": [
+        202,
+        324
+      ],
+      "poolColor": "Pink"
+    },
+    "node-59": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "1 Viridian Forest",
+      "point": [
+        789,
+        692
+      ],
+      "name": "Special",
+      "poolColor": "Pink"
+    },
+    "node-25": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "1 Viridian Forest",
+      "point": [
+        1117,
+        1303
+      ],
+      "target": "node-11",
+      "name": "Entrance"
+    },
+    "node-60": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "1 Viridian Forest",
+      "point": [
+        202,
+        210
+      ],
+      "target": "node-16",
+      "name": "Exit"
+    },
+    "node-61": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        787,
+        1384
+      ],
+      "target": "node-24",
+      "name": "Entrance"
+    },
+    "node-62": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        776,
+        992
+      ],
+      "poolColor": "Pink"
+    },
+    "node-63": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        544,
+        1068
+      ],
+      "poolColor": "Pink"
+    },
+    "node-64": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        218,
+        1079
+      ],
+      "poolColor": "Pink"
+    },
+    "node-65": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        216,
+        907
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-66": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        221,
+        1286
+      ],
+      "poolColor": "Pink"
+    },
+    "node-67": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        464,
+        1294
+      ],
+      "poolColor": "Pink"
+    },
+    "node-68": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1070,
+        981
+      ],
+      "poolColor": "Pink"
+    },
+    "node-69": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1074,
+        745
+      ],
+      "poolColor": "Pink"
+    },
+    "node-70": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1070,
+        550
+      ],
+      "poolColor": "Pink"
+    },
+    "node-71": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1347,
+        595
+      ],
+      "target": "node-106",
+      "name": "Ladder 1"
+    },
+    "node-72": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        821,
+        519
+      ],
+      "target": "node-104",
+      "name": "Ladder 2"
+    },
+    "node-73": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        234,
+        232
+      ],
+      "target": "node-105",
+      "name": "Ladder 3"
+    },
+    "node-74": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1365,
+        794
+      ],
+      "poolColor": "Pink"
+    },
+    "node-75": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1572,
+        546
       ],
       "team": 0
     },
-    "node-54": {
+    "node-76": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1582,
+        763
+      ],
+      "poolColor": "Pink"
+    },
+    "node-77": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1359,
+        1006
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-78": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1595,
+        1006
+      ],
+      "poolColor": "Pink"
+    },
+    "node-79": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1329,
+        1205
+      ],
+      "poolColor": "Pink"
+    },
+    "node-80": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1156,
+        1267
+      ],
+      "alpha": true,
+      "poolColor": "Pink"
+    },
+    "node-81": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1368,
+        1328
+      ],
+      "poolColor": "Pink"
+    },
+    "node-82": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1607,
+        1321
+      ],
+      "poolColor": "Pink"
+    },
+    "node-83": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1868,
+        1251
+      ],
+      "poolColor": "Pink"
+    },
+    "node-84": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1868,
+        1016
+      ],
+      "poolColor": "Pink"
+    },
+    "node-85": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1866,
+        786
+      ],
+      "poolColor": "Pink"
+    },
+    "node-86": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1871,
+        587
+      ],
+      "poolColor": "Green"
+    },
+    "node-87": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1723,
+        402
+      ],
+      "poolColor": "Pink"
+    },
+    "node-88": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1561,
+        251
+      ],
+      "poolColor": "Pink"
+    },
+    "node-89": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1852,
+        168
+      ],
+      "poolColor": "Pink"
+    },
+    "node-90": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1233,
+        129
+      ],
+      "poolColor": "Pink"
+    },
+    "node-91": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1238,
+        315
+      ],
+      "poolColor": "Pink"
+    },
+    "node-92": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        981,
+        319
+      ],
+      "poolColor": "Pink"
+    },
+    "node-93": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        974,
+        127
+      ],
+      "poolColor": "Pink"
+    },
+    "node-94": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        796,
+        237
+      ],
+      "poolColor": "Pink"
+    },
+    "node-95": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        735,
+        413
+      ],
+      "poolColor": "Pink"
+    },
+    "node-96": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        740,
+        714
+      ],
+      "poolColor": "Pink"
+    },
+    "node-97": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        551,
+        707
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-98": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        439,
+        591
+      ],
+      "poolColor": "Pink"
+    },
+    "node-99": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        189,
+        597
+      ],
+      "poolColor": "Pink"
+    },
+    "node-100": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        193,
+        386
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-101": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        451,
+        415
+      ],
+      "poolColor": "Pink"
+    },
+    "node-102": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        444,
+        199
+      ],
+      "poolColor": "Pink"
+    },
+    "node-103": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        157,
+        124
+      ],
+      "poolColor": "Pink"
+    },
+    "node-104": {
       "label": "Dungeon portal",
       "kind": "portal",
-      "layer": "Viridian Forest",
+      "layer": "2 Mt.Moon 2",
       "point": [
-        982,
-        713
+        746,
+        1149
       ],
-      "target": "town"
+      "target": "node-72",
+      "name": "Ladder 2"
+    },
+    "node-105": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1088,
+        776
+      ],
+      "target": "node-73",
+      "name": "Ladder 3"
+    },
+    "node-106": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1345,
+        415
+      ],
+      "target": "node-71",
+      "name": "Ladder 1"
+    },
+    "node-107": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        203,
+        382
+      ],
+      "target": "node-19",
+      "name": "Exit"
+    },
+    "node-108": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        847,
+        1025
+      ],
+      "poolColor": "Pink"
+    },
+    "node-109": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        969,
+        1147
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-110": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1281,
+        1145
+      ],
+      "poolColor": "Green"
+    },
+    "node-111": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1281,
+        981
+      ],
+      "alpha": true,
+      "poolColor": "Pink"
+    },
+    "node-112": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1070,
+        1025
+      ],
+      "poolColor": "Pink"
+    },
+    "node-113": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1095,
+        599
+      ],
+      "poolColor": "Pink"
+    },
+    "node-114": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1354,
+        593
+      ],
+      "poolColor": "Pink"
+    },
+    "node-115": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1370,
+        751
+      ],
+      "poolColor": "Pink"
+    },
+    "node-116": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1525,
+        701
+      ],
+      "poolColor": "Pink"
+    },
+    "node-117": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1663,
+        749
+      ],
+      "poolColor": "Pink"
+    },
+    "node-118": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1675,
+        587
+      ],
+      "poolColor": "Pink"
+    },
+    "node-119": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1918,
+        591
+      ],
+      "poolColor": "Pink"
+    },
+    "node-120": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1916,
+        799
+      ],
+      "poolColor": "Pink"
+    },
+    "node-121": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1918,
+        1012
+      ],
+      "poolColor": "Pink"
+    },
+    "node-122": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1682,
+        1014
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-123": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1679,
+        1197
+      ],
+      "poolColor": "Pink"
+    },
+    "node-124": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1684,
+        1375
+      ],
+      "poolColor": "Pink"
+    },
+    "node-125": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1318,
+        1377
+      ],
+      "poolColor": "Pink"
+    },
+    "node-126": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        978,
+        1375
+      ],
+      "poolColor": "Pink"
+    },
+    "node-127": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        651,
+        1378
+      ],
+      "poolColor": "Pink"
+    },
+    "node-128": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        444,
+        1371
+      ],
+      "poolColor": "Pink"
+    },
+    "node-129": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        446,
+        1251
+      ],
+      "poolColor": "Pink"
+    },
+    "node-130": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        394,
+        1124
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-131": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        512,
+        1124
+      ],
+      "poolColor": "Pink"
+    },
+    "node-132": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        514,
+        975
+      ],
+      "poolColor": "Pink"
+    },
+    "node-133": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        391,
+        971
+      ],
+      "poolColor": "Green"
+    },
+    "node-134": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        464,
+        840
+      ],
+      "poolColor": "Pink"
+    },
+    "node-135": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        583,
+        718
+      ],
+      "poolColor": "Pink"
+    },
+    "node-137": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        596,
+        353
+      ],
+      "poolColor": "Pink"
+    },
+    "node-138": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        589,
+        178
+      ],
+      "poolColor": "Pink"
+    },
+    "node-139": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        403,
+        170
+      ],
+      "poolColor": "Pink"
+    },
+    "node-140": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        198,
+        172
+      ],
+      "poolColor": "Pink"
+    },
+    "node-141": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        771,
+        180
+      ],
+      "poolColor": "Green"
+    },
+    "node-142": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1060,
+        431
+      ],
+      "poolColor": "Pink"
+    },
+    "node-143": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1070,
+        255
+      ],
+      "poolColor": "Pink"
+    },
+    "node-144": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1502,
+        475
+      ],
+      "poolColor": "Pink"
+    },
+    "node-145": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1688,
+        417
+      ],
+      "poolColor": "Pink"
+    },
+    "node-146": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1707,
+        251
+      ],
+      "poolColor": "Pink"
+    },
+    "node-147": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1495,
+        210
+      ],
+      "alpha": true,
+      "poolColor": "Pink"
+    },
+    "node-148": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1497,
+        324
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-149": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1286,
+        293
+      ],
+      "poolColor": "Pink"
+    },
+    "node-150": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "2 Mt.Moon 1",
+      "point": [
+        1595,
+        1162
+      ],
+      "poolColor": "Pink"
+    },
+    "node-1": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        518,
+        827
+      ],
+      "poolColor": "Pink"
+    },
+    "node-2": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        518,
+        803
+      ],
+      "poolColor": "Pink"
+    },
+    "node-151": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        473,
+        799
+      ],
+      "poolColor": "Pink"
+    },
+    "node-152": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        467,
+        760
+      ],
+      "poolColor": "Pink"
+    },
+    "node-153": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        503,
+        760
+      ],
+      "poolColor": "Pink"
+    },
+    "node-154": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        442,
+        663
+      ],
+      "poolColor": "Pink"
+    },
+    "node-155": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        254,
+        675
+      ],
+      "poolColor": "Pink"
+    },
+    "node-156": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        253,
+        636
+      ],
+      "name": "Victory Road"
+    },
+    "node-157": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        443,
+        704
+      ],
+      "poolColor": "Pink"
+    },
+    "node-158": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        441,
+        618
+      ],
+      "poolColor": "Pink"
+    },
+    "node-19": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        979,
+        236
+      ],
+      "target": "node-107",
+      "name": "Mt.Moon"
+    },
+    "node-22": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        749,
+        329
+      ],
+      "poolColor": "Pink"
+    },
+    "node-159": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        847,
+        331
+      ],
+      "poolColor": "Pink"
+    },
+    "node-160": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        891,
+        330
+      ],
+      "poolColor": "Pink"
+    },
+    "node-161": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        875,
+        297
+      ],
+      "poolColor": "Pink"
+    },
+    "node-162": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        877,
+        274
+      ],
+      "poolColor": "Pink"
+    },
+    "node-163": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        847,
+        258
+      ],
+      "poolColor": "Pink"
+    },
+    "node-164": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        672,
+        298
+      ],
+      "poolColor": "Pink",
+      "team": 0
+    },
+    "node-165": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        710,
+        298
+      ],
+      "poolColor": "Pink"
+    },
+    "node-166": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        746,
+        299
+      ],
+      "poolColor": "Pink",
+      "team": 0
+    },
+    "node-167": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        673,
+        342
+      ],
+      "poolColor": "Pink"
+    },
+    "node-168": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        711,
+        341
+      ],
+      "poolColor": "Pink"
+    },
+    "node-169": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        540,
+        408
+      ],
+      "name": "Digglet Tunnel"
+    },
+    "node-170": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        531,
+        433
+      ],
+      "poolColor": "Blue"
+    },
+    "node-171": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        542,
+        473
+      ],
+      "poolColor": "Blue"
+    },
+    "node-172": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        542,
+        518
+      ],
+      "poolColor": "Blue"
+    },
+    "node-173": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        542,
+        542
+      ],
+      "poolColor": "Blue",
+      "team": 0
+    },
+    "node-174": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        472,
+        388
+      ],
+      "poolColor": "Pink"
+    },
+    "node-175": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        496,
+        388
+      ],
+      "poolColor": "Pink"
+    },
+    "node-176": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        515,
+        376
+      ],
+      "poolColor": "Pink"
+    },
+    "node-177": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        551,
+        623
+      ],
+      "name": "Viridian City Gym",
+      "team": 0
+    },
+    "node-178": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        463,
+        538
+      ],
+      "poolColor": "Pink"
+    },
+    "node-179": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        492,
+        536
+      ],
+      "poolColor": "Pink"
+    },
+    "node-180": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        978,
+        267
+      ],
+      "alpha": true,
+      "poolColor": "Pink"
+    },
+    "node-181": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1011,
+        266
+      ],
+      "poolColor": "Green"
+    },
+    "node-182": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1029,
+        231
+      ],
+      "poolColor": "Green"
+    },
+    "node-183": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1040,
+        265
+      ],
+      "poolColor": "Green"
+    },
+    "node-184": {
+      "label": "Pokémon Center",
+      "kind": "town",
+      "layer": "Overworld",
+      "point": [
+        1325,
+        266
+      ],
+      "name": "Cerulean City"
+    },
+    "node-185": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1056,
+        285
+      ],
+      "poolColor": "Green"
+    },
+    "node-186": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1089,
+        287
+      ],
+      "poolColor": "Green"
+    },
+    "node-187": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1074,
+        265
+      ],
+      "poolColor": "Green"
+    },
+    "node-188": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1104,
+        257
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-189": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1174,
+        245
+      ],
+      "poolColor": "Green"
+    },
+    "node-190": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1135,
+        277
+      ],
+      "poolColor": "Green"
+    },
+    "node-191": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1175,
+        269
+      ],
+      "poolColor": "Green"
+    },
+    "node-192": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1133,
+        245
+      ],
+      "poolColor": "Green"
+    },
+    "node-193": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1244,
+        267
+      ],
+      "poolColor": "Green"
+    },
+    "node-194": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1323,
+        193
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-195": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1411,
+        252
+      ],
+      "poolColor": "Green"
+    },
+    "node-196": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1325,
+        313
+      ],
+      "poolColor": "Green"
+    },
+    "node-197": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1326,
+        435
+      ]
+    },
+    "node-198": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1326,
+        406
+      ],
+      "poolColor": "Green"
+    },
+    "node-200": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1323,
+        160
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-201": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1323,
+        123
+      ],
+      "name": "Rocket Grunt",
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-202": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1322,
+        85
+      ],
+      "poolColor": "Green"
+    },
+    "node-203": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1292,
+        87
+      ],
+      "poolColor": "Green"
+    },
+    "node-204": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1292,
+        126
+      ],
+      "poolColor": "Green"
+    },
+    "node-205": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1293,
+        168
+      ],
+      "poolColor": "Green"
+    },
+    "node-206": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1385,
+        85
+      ],
+      "poolColor": "Green"
+    },
+    "node-207": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1423,
+        65
+      ],
+      "poolColor": "Green"
+    },
+    "node-208": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1466,
+        85
+      ],
+      "poolColor": "Green"
+    },
+    "node-209": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1519,
+        67
+      ],
+      "poolColor": "Green"
+    },
+    "node-210": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1558,
+        85
+      ],
+      "poolColor": "Green"
+    },
+    "node-211": {
+      "label": "Rocket Grunt",
+      "kind": "rocket-grunt",
+      "layer": "Overworld",
+      "point": [
+        1652,
+        79
+      ],
+      "name": "Rocket Grunt",
+      "poolColor": "Green",
+      "stopMovement": true
+    },
+    "node-212": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1652,
+        103
+      ],
+      "poolColor": "Green"
+    },
+    "node-213": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1344,
+        105
+      ],
+      "poolColor": "Green"
+    },
+    "node-214": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1339,
+        193
+      ],
+      "poolColor": "Green"
+    },
+    "node-215": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1549,
+        104
+      ],
+      "poolColor": "Green"
+    },
+    "node-216": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1513,
+        129
+      ],
+      "poolColor": "Green"
+    },
+    "node-218": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1426,
+        128
+      ],
+      "poolColor": "Green"
+    },
+    "node-219": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1375,
+        131
+      ],
+      "alpha": true,
+      "poolColor": "Green"
+    },
+    "node-220": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        1349,
+        251
+      ],
+      "name": "Cerulean City Gym",
+      "team": 0
+    },
+    "node-221": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1329,
+        219
+      ],
+      "poolColor": "Green"
+    },
+    "node-217": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1293,
+        200
+      ],
+      "poolColor": "Red"
+    },
+    "node-222": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1246,
+        206
+      ],
+      "poolColor": "Red"
+    },
+    "node-223": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1228,
+        228
+      ],
+      "name": "Cerulean Cave"
+    },
+    "node-224": {
+      "label": "Starter camp",
+      "kind": "camp",
+      "layer": "Overworld",
+      "point": [
+        1803,
+        290
+      ],
+      "name": "RT PC",
+      "poolColor": "Green"
+    },
+    "node-225": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1773,
+        289
+      ],
+      "name": "Rock Tunnel"
+    },
+    "node-226": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1788,
+        306
+      ],
+      "poolColor": "Green"
+    },
+    "node-227": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1826,
+        304
+      ],
+      "poolColor": "Green"
+    },
+    "node-228": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1822,
+        260
+      ],
+      "poolColor": "Green"
+    },
+    "node-229": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1815,
+        233
+      ],
+      "poolColor": "Green"
+    },
+    "node-230": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1778,
+        231
+      ],
+      "poolColor": "Green"
+    },
+    "node-231": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1767,
+        262
+      ],
+      "poolColor": "Green"
+    },
+    "node-232": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1738,
+        235
+      ],
+      "poolColor": "Green"
+    },
+    "node-233": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1701,
+        235
+      ],
+      "poolColor": "Green"
+    },
+    "node-234": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1829,
+        363
+      ],
+      "poolColor": "Red"
+    },
+    "node-235": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1780,
+        363
+      ],
+      "name": "Powerplant"
+    },
+    "node-236": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1794,
+        261
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-237": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1467,
+        250
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-238": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1467,
+        218
+      ],
+      "poolColor": "Green"
+    },
+    "node-239": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1528,
+        214
+      ],
+      "poolColor": "Green"
+    },
+    "node-240": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1496,
+        277
+      ],
+      "poolColor": "Green"
+    },
+    "node-241": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1539,
+        241
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-242": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1577,
+        260
+      ],
+      "poolColor": "Green"
+    },
+    "node-243": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1610,
+        235
+      ],
+      "poolColor": "Green"
+    },
+    "node-244": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1581,
+        211
+      ],
+      "poolColor": "Green"
+    },
+    "node-245": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1648,
+        261
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-246": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1610,
+        275
+      ],
+      "poolColor": "Green"
+    },
+    "node-247": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1685,
+        277
+      ],
+      "poolColor": "Green"
+    },
+    "node-248": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1645,
+        209
+      ],
+      "poolColor": "Green",
+      "team": 0
+    },
+    "node-249": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1690,
+        209
+      ],
+      "poolColor": "Green"
+    },
+    "node-250": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1301,
+        333
+      ],
+      "poolColor": "Green"
+    },
+    "node-251": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1350,
+        335
+      ],
+      "poolColor": "Green"
+    },
+    "node-252": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1325,
+        362
+      ],
+      "poolColor": "Green"
+    },
+    "node-253": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1300,
+        390
+      ],
+      "poolColor": "Green"
+    },
+    "node-254": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1351,
+        388
+      ],
+      "poolColor": "Green"
+    },
+    "node-255": {
+      "label": "Pokémon Center",
+      "kind": "town",
+      "layer": "Overworld",
+      "point": [
+        1325,
+        509
+      ],
+      "name": "Saffron City"
+    },
+    "node-256": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1334,
+        536
+      ],
+      "name": "Silph Co."
+    },
+    "node-257": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        1376,
+        445
+      ],
+      "name": "Saffron City Gym",
+      "team": 0
+    },
+    "node-258": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        1348,
+        455
+      ],
+      "name": "Fighting Dojo",
+      "team": 0
+    },
+    "node-199": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1805,
+        412
+      ],
+      "name": "Rock Tunnel"
+    },
+    "node-259": {
+      "label": "Pokémon Center",
+      "kind": "town",
+      "layer": "Overworld",
+      "point": [
+        1822,
+        518
+      ],
+      "name": "Lavender Town"
+    },
+    "node-260": {
+      "label": "Pokémon Center",
+      "kind": "town",
+      "layer": "Overworld",
+      "point": [
+        1317,
+        804
+      ],
+      "name": "Vermilion City"
+    },
+    "node-261": {
+      "label": "Pokémon Center",
+      "kind": "town",
+      "layer": "Overworld",
+      "point": [
+        972,
+        482
+      ],
+      "name": "Celadon City"
+    },
+    "node-262": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1430,
+        509
+      ]
+    },
+    "node-263": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1325,
+        583
+      ]
+    },
+    "node-264": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1201,
+        510
+      ],
+      "poolColor": "Blue"
+    },
+    "node-265": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1362,
+        408
+      ],
+      "name": "Underground N-S"
+    },
+    "node-266": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1353,
+        645
+      ],
+      "name": "Underground S-N"
+    },
+    "node-267": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1493,
+        494
+      ],
+      "name": "Underground E-W"
+    },
+    "node-268": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1150,
+        538
+      ],
+      "name": "Underground W-E"
+    },
+    "node-269": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1451,
+        793
+      ],
+      "name": "Digglet Tunnel"
+    },
+    "node-270": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1861,
+        483
+      ],
+      "name": "Pokemon Tower"
+    },
+    "node-271": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1842,
+        801
+      ],
+      "alpha": true,
+      "name": "Road Block",
+      "poolColor": "Yellow"
+    },
+    "node-272": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1804,
+        800
+      ],
+      "poolColor": "Blue"
+    },
+    "node-273": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1841,
+        770
+      ],
+      "poolColor": "Blue"
+    },
+    "node-274": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1858,
+        854
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-275": {
+      "label": "Pokémon Center",
+      "kind": "town",
+      "layer": "Overworld",
+      "point": [
+        1048,
+        1091
+      ],
+      "name": "Fuchsia City"
+    },
+    "node-276": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        958,
+        1136
+      ],
+      "name": "Fuchsia City Gym",
+      "team": 0
+    },
+    "node-277": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1047,
+        1007
+      ],
+      "name": "Safari Zone"
+    },
+    "node-278": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1179,
+        1100
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-279": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        866,
+        1093
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-280": {
+      "label": "Special trainer",
+      "kind": "special-trainer",
+      "layer": "Overworld",
+      "point": [
+        1034,
+        1189
+      ],
+      "poolColor": "Yellow",
+      "stopMovement": true
+    },
+    "node-281": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1021,
+        1225
+      ],
+      "poolColor": "Red"
+    },
+    "node-282": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1318,
+        743
+      ],
+      "poolColor": "Blue"
+    },
+    "node-283": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1428,
+        804
+      ],
+      "poolColor": "Blue"
+    },
+    "node-284": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1479,
+        805
+      ],
+      "poolColor": "Blue"
+    },
+    "node-285": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        1273,
+        836
+      ],
+      "name": "Vermilion City Gym",
+      "team": 0
+    },
+    "node-286": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1318,
+        928
+      ],
+      "name": "SS Anne"
+    },
+    "node-287": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        902,
+        545
+      ],
+      "name": "Celadon City Gym",
+      "team": 0
+    },
+    "node-288": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        990,
+        511
+      ],
+      "name": "Rocket Hideout"
+    },
+    "node-289": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1109,
+        481
+      ],
+      "poolColor": "Blue"
+    },
+    "node-290": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        849,
+        513
+      ],
+      "poolColor": "Blue"
+    },
+    "node-291": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        814,
+        513
+      ],
+      "alpha": true,
+      "name": "Road Block",
+      "poolColor": "Yellow"
+    },
+    "node-292": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        826,
+        493
+      ],
+      "poolColor": "Blue"
+    },
+    "node-293": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        786,
+        494
+      ],
+      "poolColor": "Blue"
+    },
+    "node-294": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        754,
+        496
+      ],
+      "poolColor": "Blue"
+    },
+    "node-295": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        712,
+        497
+      ],
+      "poolColor": "Blue"
+    },
+    "node-296": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        735,
+        480
+      ],
+      "poolColor": "Blue"
+    },
+    "node-297": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1604,
+        557
+      ],
+      "target": "node-418",
+      "name": "Vermilion Forest"
+    },
+    "node-298": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1579,
+        741
+      ],
+      "target": "node-419",
+      "name": "Vermilion Forest"
+    },
+    "node-299": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1201,
+        482
+      ],
+      "poolColor": "Blue"
+    },
+    "node-300": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1175,
+        481
+      ],
+      "poolColor": "Blue"
+    },
+    "node-301": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1202,
+        541
+      ],
+      "poolColor": "Blue"
+    },
+    "node-302": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1173,
+        512
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-303": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1141,
+        481
+      ],
+      "poolColor": "Blue"
+    },
+    "node-304": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1172,
+        547
+      ],
+      "poolColor": "Blue"
+    },
+    "node-305": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1142,
+        512
+      ],
+      "poolColor": "Blue"
+    },
+    "node-306": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1825,
+        583
+      ],
+      "poolColor": "Blue"
+    },
+    "node-307": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1734,
+        519
+      ],
+      "poolColor": "Blue"
+    },
+    "node-308": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1823,
+        465
+      ],
+      "poolColor": "Blue"
+    },
+    "node-309": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1783,
+        420
+      ],
+      "poolColor": "Blue"
+    },
+    "node-310": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1825,
+        419
+      ],
+      "poolColor": "Blue"
+    },
+    "node-311": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1844,
+        445
+      ],
+      "poolColor": "Blue"
+    },
+    "node-312": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1798,
+        454
+      ],
+      "poolColor": "Blue"
+    },
+    "node-313": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1847,
+        412
+      ],
+      "poolColor": "Blue"
+    },
+    "node-314": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        786,
+        513
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-315": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        743,
+        522
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-316": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        811,
+        1354
+      ],
+      "name": "Seafoam Island"
+    },
+    "node-317": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        768,
+        1340
+      ],
+      "name": "Seafoam Island"
+    },
+    "node-318": {
+      "label": "Pokémon Center",
+      "kind": "town",
+      "layer": "Overworld",
+      "point": [
+        487,
+        1329
+      ],
+      "name": "Cinnabar Island"
+    },
+    "node-319": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        458,
+        1300
+      ],
+      "name": "Old Mansion"
+    },
+    "node-320": {
+      "label": "Gym battle",
+      "kind": "gym",
+      "layer": "Overworld",
+      "point": [
+        515,
+        1299
+      ],
+      "name": "Cinnabar Island Gym",
+      "team": 0
+    },
+    "node-321": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        552,
+        1329
+      ]
+    },
+    "node-322": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        486,
+        1281
+      ]
+    },
+    "node-323": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        391,
+        1331
+      ],
+      "name": "Volcano"
+    },
+    "node-324": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        808,
+        1318
+      ]
+    },
+    "node-325": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        865,
+        1332
+      ]
+    },
+    "node-326": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        811,
+        1377
+      ]
+    },
+    "node-327": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        777,
+        1378
+      ]
+    },
+    "node-328": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        496,
+        1011
+      ],
+      "alpha": true,
+      "poolColor": "Red"
+    },
+    "node-329": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1491,
+        1151
+      ],
+      "name": "Overgrown Ruin"
+    },
+    "node-330": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        472,
+        974
+      ]
+    },
+    "node-331": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        473,
+        1034
+      ]
+    },
+    "node-332": {
+      "label": "Starter camp",
+      "kind": "camp",
+      "layer": "Overworld",
+      "point": [
+        1831,
+        846
+      ],
+      "name": "Fishing Hut",
+      "poolColor": "Yellow"
+    },
+    "node-333": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "1 Viridian Forest",
+      "point": [
+        1378,
+        360
+      ],
+      "poolColor": "Pink",
+      "team": 0
+    },
+    "node-334": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        1522,
+        805
+      ],
+      "team": 0,
+      "poolColor": "Pink"
+    },
+    "node-335": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1229,
+        510
+      ]
+    },
+    "node-136": {
+      "label": "Rocket Grunt",
+      "kind": "rocket-grunt",
+      "layer": "2 Mt.Moon 2",
+      "point": [
+        596,
+        490
+      ],
+      "poolColor": "Pink",
+      "stopMovement": true
+    },
+    "node-336": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1462,
+        509
+      ],
+      "poolColor": "Blue"
+    },
+    "node-337": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1325,
+        607
+      ],
+      "poolColor": "Blue"
+    },
+    "node-338": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1294,
+        686
+      ],
+      "poolColor": "Blue"
+    },
+    "node-339": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1289,
+        661
+      ],
+      "poolColor": "Blue"
+    },
+    "node-340": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1321,
+        666
+      ],
+      "poolColor": "Blue"
+    },
+    "node-341": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1336,
+        678
+      ],
+      "poolColor": "Blue"
+    },
+    "node-342": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1348,
+        657
+      ],
+      "poolColor": "Blue"
+    },
+    "node-343": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1359,
+        690
+      ],
+      "poolColor": "Blue"
+    },
+    "node-344": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1317,
+        695
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-345": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1322,
+        637
+      ],
+      "poolColor": "Blue",
+      "team": 0
+    },
+    "node-346": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1290,
+        624
+      ],
+      "poolColor": "Blue"
+    },
+    "node-347": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1352,
+        621
+      ],
+      "poolColor": "Blue"
+    },
+    "node-348": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        301,
+        698
+      ],
+      "poolColor": "Pink"
+    },
+    "node-349": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        476,
+        586
+      ],
+      "poolColor": "Pink"
+    },
+    "node-350": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        503,
+        588
+      ],
+      "poolColor": "Pink"
+    },
+    "node-351": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        817,
+        330
+      ],
+      "poolColor": "Pink"
+    },
+    "node-352": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1063,
+        246
+      ],
+      "poolColor": "Green"
+    },
+    "node-353": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1779,
+        448
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-354": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1493,
+        511
+      ],
+      "poolColor": "Blue"
+    },
+    "node-355": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1507,
+        541
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-356": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1560,
+        543
+      ],
+      "poolColor": "Blue"
+    },
+    "node-357": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1559,
+        497
+      ],
+      "poolColor": "Blue"
+    },
+    "node-358": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1641,
+        497
+      ],
+      "poolColor": "Blue"
+    },
+    "node-359": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1644,
+        540
+      ],
+      "poolColor": "Blue"
+    },
+    "node-360": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1701,
+        540
+      ],
+      "poolColor": "Blue"
+    },
+    "node-361": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1600,
+        496
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-362": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1585,
+        521
+      ],
+      "poolColor": "Blue"
+    },
+    "node-363": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1601,
+        539
+      ],
+      "poolColor": "Blue"
+    },
+    "node-364": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1615,
+        521
+      ],
+      "poolColor": "Blue"
+    },
+    "node-365": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1531,
+        494
+      ],
+      "poolColor": "Blue"
+    },
+    "node-366": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1532,
+        519
+      ],
+      "poolColor": "Blue"
+    },
+    "node-367": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1704,
+        511
+      ],
+      "poolColor": "Blue"
+    },
+    "node-368": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1832,
+        646
+      ],
+      "poolColor": "Blue"
+    },
+    "node-369": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1820,
+        618
+      ],
+      "poolColor": "Blue"
+    },
+    "node-370": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1854,
+        613
+      ],
+      "poolColor": "Blue"
+    },
+    "node-371": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1848,
+        685
+      ],
+      "poolColor": "Blue"
+    },
+    "node-372": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1814,
+        694
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-373": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1841,
+        731
+      ],
+      "poolColor": "Blue"
+    },
+    "node-374": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1854,
+        751
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-375": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1863,
+        662
+      ],
+      "poolColor": "Blue"
+    },
+    "node-376": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1815,
+        742
+      ],
+      "poolColor": "Blue"
+    },
+    "node-377": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1867,
+        781
+      ],
+      "poolColor": "Blue"
+    },
+    "node-378": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1818,
+        663
+      ],
+      "poolColor": "Blue"
+    },
+    "node-379": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1741,
+        800
+      ],
+      "poolColor": "Blue"
+    },
+    "node-380": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1519,
+        772
+      ],
+      "poolColor": "Blue"
+    },
+    "node-381": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1566,
+        817
+      ],
+      "poolColor": "Blue"
+    },
+    "node-382": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1595,
+        773
+      ],
+      "poolColor": "Blue"
+    },
+    "node-383": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1635,
+        838
+      ],
+      "poolColor": "Blue"
+    },
+    "node-384": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1681,
+        779
+      ],
+      "poolColor": "Blue"
+    },
+    "node-385": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1673,
+        819
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-386": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1631,
+        803
+      ],
+      "poolColor": "Blue"
+    },
+    "node-387": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1520,
+        836
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-388": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1588,
+        836
+      ],
+      "poolColor": "Blue"
+    },
+    "node-389": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1566,
+        786
+      ],
+      "team": 0,
+      "poolColor": "Blue"
+    },
+    "node-390": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1710,
+        802
+      ],
+      "poolColor": "Blue"
+    },
+    "node-391": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1712,
+        835
+      ],
+      "poolColor": "Blue"
+    },
+    "node-392": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1532,
+        805
+      ],
+      "poolColor": "Blue"
+    },
+    "node-393": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1604,
+        813
+      ],
+      "poolColor": "Blue"
+    },
+    "node-394": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1816,
+        873
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-395": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1841,
+        873
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-396": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1815,
+        897
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-397": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1839,
+        928
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-398": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1858,
+        947
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-399": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1861,
+        911
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-400": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1843,
+        977
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-401": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1842,
+        1021
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-402": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1854,
+        1001
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-403": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1811,
+        1035
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-404": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1781,
+        1021
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-405": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 1",
+      "point": [
+        746,
+        98
+      ],
+      "target": "node-225",
+      "name": "Entrance"
+    },
+    "node-406": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 1",
+      "point": [
+        796,
+        1380
+      ],
+      "target": "node-199",
+      "name": "Exit"
+    },
+    "node-407": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 1",
+      "point": [
+        1943,
+        89
+      ],
+      "target": "node-411",
+      "name": "Ladder 1"
+    },
+    "node-408": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 1",
+      "point": [
+        196,
+        89
+      ],
+      "target": "node-412",
+      "name": "Ladder 2"
+    },
+    "node-409": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 1",
+      "point": [
+        878,
+        485
+      ],
+      "target": "node-413",
+      "name": "Ladder 3"
+    },
+    "node-410": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 1",
+      "point": [
+        1946,
+        778
+      ],
+      "target": "node-414",
+      "name": "Ladder 4"
+    },
+    "node-411": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 2",
+      "point": [
+        1641,
+        1039
+      ],
+      "target": "node-407",
+      "name": "Ladder 1"
+    },
+    "node-412": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 2",
+      "point": [
+        1427,
+        129
+      ],
+      "target": "node-408",
+      "name": "Ladder 2"
+    },
+    "node-413": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 2",
+      "point": [
+        1172,
+        452
+      ],
+      "target": "node-409",
+      "name": "Ladder 3"
+    },
+    "node-414": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "3 Rock Tunnel 2",
+      "point": [
+        109,
+        122
+      ],
+      "target": "node-410",
+      "name": "Ladder 4"
+    },
+    "node-415": {
+      "label": "Rival battle",
+      "kind": "rival",
+      "layer": "3 Rock Tunnel 1",
+      "point": [
+        794,
+        1282
+      ],
+      "poolColor": "Blue",
+      "stopMovement": true
+    },
+    "node-416": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1639,
+        765
+      ],
+      "poolColor": "Blue"
+    },
+    "node-417": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        1675,
+        742
+      ],
+      "target": "node-420",
+      "name": "Vermilion Forest"
+    },
+    "node-418": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "4 Vermilion Forest",
+      "point": [
+        641,
+        183
+      ],
+      "target": "node-297",
+      "name": "Entrance"
+    },
+    "node-419": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "4 Vermilion Forest",
+      "point": [
+        734,
+        1272
+      ],
+      "target": "node-298",
+      "name": "Exit 1"
+    },
+    "node-420": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "4 Vermilion Forest",
+      "point": [
+        1578,
+        1270
+      ],
+      "target": "node-417",
+      "name": "Exit 2"
+    },
+    "node-421": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        977,
+        1255
+      ],
+      "poolColor": "Red"
+    },
+    "node-422": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1014,
+        1254
+      ],
+      "team": 0,
+      "poolColor": "Red"
+    },
+    "node-423": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1050,
+        1262
+      ],
+      "poolColor": "Red"
+    },
+    "node-424": {
+      "label": "Dungeon portal",
+      "kind": "portal",
+      "layer": "Overworld",
+      "point": [
+        259,
+        96
+      ],
+      "name": "Indigo Plateau",
+      "stopMovement": true
+    },
+    "node-425": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1808,
+        992
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-426": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1817,
+        950
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-427": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1839,
+        899
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-428": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1858,
+        826
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-429": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1796,
+        923
+      ],
+      "alpha": true,
+      "poolColor": "Yellow"
+    },
+    "node-430": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1778,
+        988
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-431": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1708,
+        989
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-432": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1685,
+        1025
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-433": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1731,
+        1025
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-434": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1703,
+        1009
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-435": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1759,
+        1008
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-436": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1645,
+        999
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-437": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1605,
+        1010
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-438": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1575,
+        1022
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-439": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1683,
+        981
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-440": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1622,
+        984
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-441": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1575,
+        1000
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-442": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1498,
+        1023
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-443": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1486,
+        1008
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-444": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1517,
+        999
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-445": {
+      "label": "Alpha encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1477,
+        984
+      ],
+      "alpha": true,
+      "poolColor": "Yellow"
+    },
+    "node-446": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1547,
+        982
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-447": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1476,
+        1043
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-448": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1497,
+        1064
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-449": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1510,
+        1090
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-450": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1510,
+        1108
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-451": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1497,
+        1116
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-452": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1433,
+        1118
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-453": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1478,
+        1096
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-454": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1477,
+        1070
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-455": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1415,
+        1104
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-456": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1390,
+        1104
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-457": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1355,
+        1103
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-458": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1331,
+        1104
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-459": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1289,
+        1105
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-460": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1270,
+        1105
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-461": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1240,
+        1105
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-462": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1220,
+        1105
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-463": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1204,
+        1117
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-464": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1256,
+        1118
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-465": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1312,
+        1118
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-466": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1373,
+        1118
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-467": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1456,
+        1107
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-468": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1373,
+        1090
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-469": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1256,
+        1089
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-470": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1313,
+        1089
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-471": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        1209,
+        1089
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-472": {
+      "label": "Special event",
+      "kind": "special-event",
+      "layer": "Overworld",
+      "point": [
+        1429,
+        1089
+      ],
+      "stopMovement": true,
+      "poolColor": "Yellow"
+    },
+    "node-473": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        1644,
+        1028
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-474": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1660,
+        1008
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-475": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1621,
+        1025
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-476": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1541,
+        1026
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-477": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        1726,
+        1008
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-478": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        719,
+        522
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-479": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        730,
+        541
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-480": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        724,
+        566
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-481": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        740,
+        638
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-482": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        718,
+        671
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-483": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        718,
+        696
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-484": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        728,
+        747
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-485": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        736,
+        910
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-486": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        736,
+        936
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-487": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        711,
+        926
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-488": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        714,
+        1054
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-489": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        744,
+        1054
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-490": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        728,
+        1076
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-491": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        729,
+        853
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-492": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        729,
+        875
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-493": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        729,
+        771
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-494": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        747,
+        552
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-495": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        713,
+        646
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-496": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        712,
+        593
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-497": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        745,
+        660
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-498": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        744,
+        721
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-499": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        712,
+        723
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-500": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        745,
+        799
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-501": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        746,
+        757
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-502": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        711,
+        758
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-503": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        745,
+        891
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-504": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        746,
+        968
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-505": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        746,
+        1027
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-506": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        746,
+        996
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-507": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        722,
+        1027
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-508": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        722,
+        986
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-509": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        712,
+        955
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-510": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        711,
+        892
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-511": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        746,
+        840
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-512": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        711,
+        799
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-513": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        711,
+        842
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-514": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        728,
+        1096
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-515": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        770,
+        1095
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-516": {
+      "label": "Trainer encounter",
+      "kind": "trainer",
+      "layer": "Overworld",
+      "point": [
+        820,
+        1094
+      ],
+      "team": 0,
+      "poolColor": "Yellow"
+    },
+    "node-517": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        757,
+        1077
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-518": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        794,
+        1113
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-519": {
+      "label": "Wild encounter",
+      "kind": "wild",
+      "layer": "Overworld",
+      "point": [
+        748,
+        1115
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-520": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        711,
+        555
+      ],
+      "poolColor": "Yellow"
+    },
+    "node-521": {
+      "label": "Event draw",
+      "kind": "event",
+      "layer": "Overworld",
+      "point": [
+        736,
+        600
+      ],
+      "poolColor": "Yellow"
     }
   },
   "roads": [
@@ -673,10 +5479,6 @@
       "route2"
     ],
     [
-      "route2",
-      "woods"
-    ],
-    [
       "crossing",
       "forest"
     ],
@@ -686,7 +5488,11 @@
     ],
     [
       "pewter",
-      "route3"
+      "route3",
+      {
+        "oneWay": false,
+        "badgePoints": 1
+      }
     ],
     [
       "route3",
@@ -699,22 +5505,6 @@
     [
       "node-3",
       "node-4"
-    ],
-    [
-      "creek",
-      "node-3"
-    ],
-    [
-      "node-2",
-      "creek"
-    ],
-    [
-      "node-4",
-      "node-2"
-    ],
-    [
-      "node-5",
-      "town"
     ],
     [
       "node-10",
@@ -733,56 +5523,8 @@
       "node-8"
     ],
     [
-      "node-8",
-      "node-9",
-      {
-        "oneWay": true,
-        "badgePoints": 0
-      }
-    ],
-    [
-      "node-9",
-      "node-10"
-    ],
-    [
-      "route2",
-      "node-12"
-    ],
-    [
-      "node-12",
-      "node-11"
-    ],
-    [
-      "woods",
-      "node-11"
-    ],
-    [
       "node-12",
       "woods"
-    ],
-    [
-      "node-12",
-      "node-13",
-      {
-        "oneWay": false,
-        "badgePoints": 4
-      }
-    ],
-    [
-      "crossing",
-      "node-13"
-    ],
-    [
-      "node-14",
-      "pewter"
-    ],
-    [
-      "node-14",
-      "forest",
-      {
-        "oneWay": false,
-        "badgePoints": 4
-      }
     ],
     [
       "node-16",
@@ -797,32 +5539,12 @@
       "node-18"
     ],
     [
-      "node-18",
-      "node-19"
-    ],
-    [
-      "node-19",
-      "node-20"
-    ],
-    [
       "node-20",
       "foothills"
     ],
     [
-      "node-17",
-      "node-19"
-    ],
-    [
       "foothills",
       "node-21"
-    ],
-    [
-      "node-21",
-      "node-22"
-    ],
-    [
-      "node-22",
-      "node-23"
     ],
     [
       "node-23",
@@ -837,104 +5559,16 @@
       "node-23"
     ],
     [
-      "node-48",
-      "node-49"
-    ],
-    [
-      "node-48",
-      "node-47"
-    ],
-    [
-      "node-47",
-      "node-46"
-    ],
-    [
-      "node-46",
-      "node-45"
-    ],
-    [
-      "node-45",
-      "node-44"
-    ],
-    [
-      "node-44",
-      "node-43"
-    ],
-    [
-      "node-43",
-      "node-42"
-    ],
-    [
-      "node-42",
-      "node-41"
-    ],
-    [
-      "node-41",
-      "node-40"
-    ],
-    [
-      "node-40",
-      "node-52"
-    ],
-    [
-      "node-52",
-      "node-51"
-    ],
-    [
-      "node-51",
-      "node-50"
-    ],
-    [
-      "node-50",
-      "node-39"
-    ],
-    [
-      "node-39",
-      "node-38"
-    ],
-    [
-      "node-53",
-      "node-39"
-    ],
-    [
-      "node-53",
-      "node-40"
-    ],
-    [
-      "node-38",
-      "node-37"
-    ],
-    [
-      "node-38",
-      "node-36"
-    ],
-    [
-      "node-36",
-      "node-35"
-    ],
-    [
-      "node-35",
-      "node-34"
-    ],
-    [
-      "node-37",
-      "node-33"
-    ],
-    [
-      "node-34",
-      "node-33"
-    ],
-    [
-      "node-33",
-      "node-32"
-    ],
-    [
-      "node-32",
+      "node-26",
       "node-25"
     ],
     [
-      "node-25",
-      "node-29"
+      "node-26",
+      "node-27"
+    ],
+    [
+      "node-28",
+      "node-27"
     ],
     [
       "node-29",
@@ -945,29 +5579,3014 @@
       "node-30"
     ],
     [
-      "node-27",
-      "node-28"
-    ],
-    [
-      "node-27",
+      "node-30",
       "node-31"
     ],
     [
-      "node-27",
-      "node-25"
+      "node-30",
+      "node-32"
     ],
     [
-      "node-25",
+      "node-32",
       "node-26"
     ],
     [
-      "node-54",
+      "node-26",
+      "node-33"
+    ],
+    [
+      "node-33",
+      "node-40"
+    ],
+    [
+      "node-33",
+      "node-34"
+    ],
+    [
+      "node-34",
+      "node-35"
+    ],
+    [
+      "node-35",
+      "node-36"
+    ],
+    [
+      "node-36",
+      "node-37"
+    ],
+    [
+      "node-37",
+      "node-38"
+    ],
+    [
+      "node-38",
+      "node-41"
+    ],
+    [
+      "node-41",
+      "node-42"
+    ],
+    [
+      "node-42",
+      "node-43"
+    ],
+    [
+      "node-43",
+      "node-44"
+    ],
+    [
+      "node-44",
+      "node-45",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-45",
+      "node-47",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-47",
       "node-46"
+    ],
+    [
+      "node-46",
+      "node-48"
+    ],
+    [
+      "node-48",
+      "node-49"
+    ],
+    [
+      "node-49",
+      "node-50"
+    ],
+    [
+      "node-50",
+      "node-51"
+    ],
+    [
+      "node-51",
+      "node-52"
+    ],
+    [
+      "node-52",
+      "node-53"
+    ],
+    [
+      "node-53",
+      "node-54"
+    ],
+    [
+      "node-54",
+      "node-59"
+    ],
+    [
+      "node-54",
+      "node-55"
+    ],
+    [
+      "node-55",
+      "node-56"
+    ],
+    [
+      "node-56",
+      "node-57"
+    ],
+    [
+      "node-57",
+      "node-58"
+    ],
+    [
+      "node-39",
+      "node-34"
+    ],
+    [
+      "node-39",
+      "node-38"
+    ],
+    [
+      "node-60",
+      "node-58"
+    ],
+    [
+      "node-113",
+      "node-105"
+    ],
+    [
+      "node-113",
+      "node-142"
+    ],
+    [
+      "node-142",
+      "node-143"
+    ],
+    [
+      "node-113",
+      "node-114"
+    ],
+    [
+      "node-114",
+      "node-115"
+    ],
+    [
+      "node-115",
+      "node-116"
+    ],
+    [
+      "node-116",
+      "node-117"
+    ],
+    [
+      "node-117",
+      "node-118"
+    ],
+    [
+      "node-118",
+      "node-119"
+    ],
+    [
+      "node-119",
+      "node-120"
+    ],
+    [
+      "node-120",
+      "node-121"
+    ],
+    [
+      "node-121",
+      "node-122"
+    ],
+    [
+      "node-122",
+      "node-123"
+    ],
+    [
+      "node-123",
+      "node-124"
+    ],
+    [
+      "node-124",
+      "node-125"
+    ],
+    [
+      "node-125",
+      "node-126"
+    ],
+    [
+      "node-126",
+      "node-127"
+    ],
+    [
+      "node-127",
+      "node-128"
+    ],
+    [
+      "node-128",
+      "node-129"
+    ],
+    [
+      "node-129",
+      "node-130",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-130",
+      "node-133"
+    ],
+    [
+      "node-133",
+      "node-134",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-129",
+      "node-131"
+    ],
+    [
+      "node-131",
+      "node-132"
+    ],
+    [
+      "node-132",
+      "node-134"
+    ],
+    [
+      "node-134",
+      "node-135"
+    ],
+    [
+      "node-137",
+      "node-138"
+    ],
+    [
+      "node-138",
+      "node-141"
+    ],
+    [
+      "node-138",
+      "node-139"
+    ],
+    [
+      "node-139",
+      "node-140"
+    ],
+    [
+      "node-140",
+      "node-107"
+    ],
+    [
+      "node-104",
+      "node-108"
+    ],
+    [
+      "node-108",
+      "node-109"
+    ],
+    [
+      "node-109",
+      "node-112"
+    ],
+    [
+      "node-112",
+      "node-110"
+    ],
+    [
+      "node-110",
+      "node-111"
+    ],
+    [
+      "node-149",
+      "node-106"
+    ],
+    [
+      "node-106",
+      "node-144"
+    ],
+    [
+      "node-106",
+      "node-148"
+    ],
+    [
+      "node-148",
+      "node-144"
+    ],
+    [
+      "node-149",
+      "node-148"
+    ],
+    [
+      "node-148",
+      "node-145"
+    ],
+    [
+      "node-144",
+      "node-145"
+    ],
+    [
+      "node-145",
+      "node-146"
+    ],
+    [
+      "node-148",
+      "node-147"
+    ],
+    [
+      "node-61",
+      "node-62"
+    ],
+    [
+      "node-62",
+      "node-63"
+    ],
+    [
+      "node-63",
+      "node-67"
+    ],
+    [
+      "node-67",
+      "node-66"
+    ],
+    [
+      "node-66",
+      "node-64"
+    ],
+    [
+      "node-64",
+      "node-65"
+    ],
+    [
+      "node-64",
+      "node-63"
+    ],
+    [
+      "node-63",
+      "node-66"
+    ],
+    [
+      "node-62",
+      "node-68"
+    ],
+    [
+      "node-68",
+      "node-69"
+    ],
+    [
+      "node-69",
+      "node-70"
+    ],
+    [
+      "node-70",
+      "node-71"
+    ],
+    [
+      "node-71",
+      "node-75"
+    ],
+    [
+      "node-71",
+      "node-74"
+    ],
+    [
+      "node-74",
+      "node-77"
+    ],
+    [
+      "node-77",
+      "node-79",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-79",
+      "node-80"
+    ],
+    [
+      "node-80",
+      "node-81"
+    ],
+    [
+      "node-81",
+      "node-79"
+    ],
+    [
+      "node-81",
+      "node-82",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-78",
+      "node-77"
+    ],
+    [
+      "node-74",
+      "node-76"
+    ],
+    [
+      "node-76",
+      "node-78"
+    ],
+    [
+      "node-76",
+      "node-75"
+    ],
+    [
+      "node-75",
+      "node-87"
+    ],
+    [
+      "node-87",
+      "node-88"
+    ],
+    [
+      "node-88",
+      "node-89"
+    ],
+    [
+      "node-88",
+      "node-90"
+    ],
+    [
+      "node-91",
+      "node-88"
+    ],
+    [
+      "node-92",
+      "node-91"
+    ],
+    [
+      "node-90",
+      "node-93"
+    ],
+    [
+      "node-93",
+      "node-94"
+    ],
+    [
+      "node-92",
+      "node-94"
+    ],
+    [
+      "node-94",
+      "node-95"
+    ],
+    [
+      "node-95",
+      "node-72"
+    ],
+    [
+      "node-95",
+      "node-96"
+    ],
+    [
+      "node-96",
+      "node-72"
+    ],
+    [
+      "node-96",
+      "node-97"
+    ],
+    [
+      "node-90",
+      "node-91"
+    ],
+    [
+      "node-93",
+      "node-92"
+    ],
+    [
+      "node-92",
+      "node-90"
+    ],
+    [
+      "node-91",
+      "node-93"
+    ],
+    [
+      "node-97",
+      "node-98"
+    ],
+    [
+      "node-98",
+      "node-101"
+    ],
+    [
+      "node-101",
+      "node-102"
+    ],
+    [
+      "node-102",
+      "node-103"
+    ],
+    [
+      "node-103",
+      "node-73"
+    ],
+    [
+      "node-73",
+      "node-102"
+    ],
+    [
+      "node-73",
+      "node-100"
+    ],
+    [
+      "node-101",
+      "node-100"
+    ],
+    [
+      "node-100",
+      "node-99"
+    ],
+    [
+      "node-99",
+      "node-98"
+    ],
+    [
+      "node-82",
+      "node-83"
+    ],
+    [
+      "node-83",
+      "node-84"
+    ],
+    [
+      "node-78",
+      "node-150"
+    ],
+    [
+      "node-150",
+      "node-82",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-84",
+      "node-85"
+    ],
+    [
+      "node-85",
+      "node-86"
+    ],
+    [
+      "node-86",
+      "node-87",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-151",
+      "node-3",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-3",
+      "node-1"
+    ],
+    [
+      "node-1",
+      "node-2"
+    ],
+    [
+      "node-2",
+      "node-151"
+    ],
+    [
+      "node-151",
+      "node-152"
+    ],
+    [
+      "node-152",
+      "node-153"
+    ],
+    [
+      "node-153",
+      "node-2",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-153",
+      "creek"
+    ],
+    [
+      "town",
+      "node-154"
+    ],
+    [
+      "node-8",
+      "node-155"
+    ],
+    [
+      "node-155",
+      "node-9",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-155",
+      "node-156",
+      {
+        "oneWay": false,
+        "badgePoints": 44
+      }
+    ],
+    [
+      "node-5",
+      "node-154"
+    ],
+    [
+      "node-154",
+      "node-157"
+    ],
+    [
+      "node-157",
+      "creek"
+    ],
+    [
+      "node-158",
+      "node-154"
+    ],
+    [
+      "node-158",
+      "route2",
+      {
+        "oneWay": false,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "moon",
+      "node-163"
+    ],
+    [
+      "node-163",
+      "node-23"
+    ],
+    [
+      "node-23",
+      "node-162"
+    ],
+    [
+      "node-162",
+      "moon"
+    ],
+    [
+      "node-163",
+      "node-162"
+    ],
+    [
+      "node-162",
+      "node-161"
+    ],
+    [
+      "node-161",
+      "node-160"
+    ],
+    [
+      "node-160",
+      "node-159"
+    ],
+    [
+      "node-159",
+      "node-161"
+    ],
+    [
+      "node-21",
+      "node-159"
+    ],
+    [
+      "node-22",
+      "node-20"
+    ],
+    [
+      "node-22",
+      "node-166"
+    ],
+    [
+      "node-166",
+      "node-165"
+    ],
+    [
+      "node-165",
+      "node-164"
+    ],
+    [
+      "node-164",
+      "node-18"
+    ],
+    [
+      "node-165",
+      "node-17",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-17",
+      "node-168",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-168",
+      "node-167"
+    ],
+    [
+      "node-167",
+      "node-18"
+    ],
+    [
+      "pewter",
+      "node-176"
+    ],
+    [
+      "node-176",
+      "node-14"
+    ],
+    [
+      "node-175",
+      "node-176"
+    ],
+    [
+      "node-175",
+      "node-14"
+    ],
+    [
+      "node-175",
+      "node-174"
+    ],
+    [
+      "node-174",
+      "node-15"
+    ],
+    [
+      "node-15",
+      "node-175"
+    ],
+    [
+      "node-14",
+      "node-170",
+      {
+        "oneWay": false,
+        "badgePoints": 4
+      }
+    ],
+    [
+      "node-169",
+      "node-170"
+    ],
+    [
+      "node-170",
+      "forest"
+    ],
+    [
+      "node-169",
+      "forest"
+    ],
+    [
+      "node-13",
+      "node-12",
+      {
+        "oneWay": true,
+        "badgePoints": 4
+      }
+    ],
+    [
+      "node-177",
+      "town",
+      {
+        "oneWay": false,
+        "badgePoints": 35
+      }
+    ],
+    [
+      "woods",
+      "node-178"
+    ],
+    [
+      "node-12",
+      "node-178"
+    ],
+    [
+      "node-178",
+      "node-179"
+    ],
+    [
+      "node-179",
+      "node-11"
+    ],
+    [
+      "node-11",
+      "node-178",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-173",
+      "node-13"
+    ],
+    [
+      "node-172",
+      "node-173"
+    ],
+    [
+      "node-171",
+      "node-172",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "crossing",
+      "node-171"
+    ],
+    [
+      "crossing",
+      "node-170"
+    ],
+    [
+      "node-14",
+      "node-169",
+      {
+        "oneWay": false,
+        "badgePoints": 4
+      }
+    ],
+    [
+      "node-192",
+      "node-190",
+      {
+        "oneWay": false,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-189",
+      "node-191",
+      {
+        "oneWay": false,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-192",
+      "node-189"
+    ],
+    [
+      "node-190",
+      "node-191"
+    ],
+    [
+      "node-198",
+      "node-197",
+      {
+        "oneWay": false,
+        "badgePoints": 14
+      }
+    ],
+    [
+      "node-19",
+      "node-180",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-180",
+      "node-181",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-181",
+      "node-182"
+    ],
+    [
+      "node-182",
+      "node-183"
+    ],
+    [
+      "node-181",
+      "node-183"
+    ],
+    [
+      "node-183",
+      "node-185"
+    ],
+    [
+      "node-185",
+      "node-187"
+    ],
+    [
+      "node-187",
+      "node-186"
+    ],
+    [
+      "node-186",
+      "node-188"
+    ],
+    [
+      "node-188",
+      "node-192"
+    ],
+    [
+      "node-191",
+      "node-193"
+    ],
+    [
+      "node-193",
+      "node-184"
+    ],
+    [
+      "node-184",
+      "node-196"
+    ],
+    [
+      "node-184",
+      "node-220"
+    ],
+    [
+      "node-184",
+      "node-221"
+    ],
+    [
+      "node-221",
+      "node-195"
+    ],
+    [
+      "node-221",
+      "node-194"
+    ],
+    [
+      "node-214",
+      "node-221",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-200",
+      "node-201"
+    ],
+    [
+      "node-202",
+      "node-201"
+    ],
+    [
+      "node-202",
+      "node-203"
+    ],
+    [
+      "node-203",
+      "node-204"
+    ],
+    [
+      "node-204",
+      "node-205"
+    ],
+    [
+      "node-202",
+      "node-206"
+    ],
+    [
+      "node-206",
+      "node-207"
+    ],
+    [
+      "node-207",
+      "node-208"
+    ],
+    [
+      "node-208",
+      "node-209"
+    ],
+    [
+      "node-209",
+      "node-210"
+    ],
+    [
+      "node-210",
+      "node-211"
+    ],
+    [
+      "node-211",
+      "node-212",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-212",
+      "node-215"
+    ],
+    [
+      "node-215",
+      "node-216",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-215",
+      "node-213"
+    ],
+    [
+      "node-213",
+      "node-214"
+    ],
+    [
+      "node-218",
+      "node-219",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-219",
+      "node-213",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-216",
+      "node-218"
+    ],
+    [
+      "node-217",
+      "node-222"
+    ],
+    [
+      "node-217",
+      "node-205",
+      {
+        "oneWay": false,
+        "badgePoints": 9
+      }
+    ],
+    [
+      "node-222",
+      "node-223"
+    ],
+    [
+      "node-227",
+      "node-234",
+      {
+        "oneWay": false,
+        "badgePoints": 10
+      }
+    ],
+    [
+      "node-234",
+      "node-235"
+    ],
+    [
+      "node-227",
+      "node-226"
+    ],
+    [
+      "node-226",
+      "node-225"
+    ],
+    [
+      "node-226",
+      "node-224"
+    ],
+    [
+      "node-224",
+      "node-227"
+    ],
+    [
+      "node-227",
+      "node-228"
+    ],
+    [
+      "node-228",
+      "node-229"
+    ],
+    [
+      "node-229",
+      "node-230"
+    ],
+    [
+      "node-230",
+      "node-231"
+    ],
+    [
+      "node-231",
+      "node-236"
+    ],
+    [
+      "node-236",
+      "node-228"
+    ],
+    [
+      "node-231",
+      "node-232"
+    ],
+    [
+      "node-232",
+      "node-230"
+    ],
+    [
+      "node-232",
+      "node-233"
+    ],
+    [
+      "node-233",
+      "node-247",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-247",
+      "node-246"
+    ],
+    [
+      "node-246",
+      "node-242"
+    ],
+    [
+      "node-242",
+      "node-241"
+    ],
+    [
+      "node-241",
+      "node-240"
+    ],
+    [
+      "node-240",
+      "node-237"
+    ],
+    [
+      "node-237",
+      "node-195"
+    ],
+    [
+      "node-238",
+      "node-237",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-241",
+      "node-239"
+    ],
+    [
+      "node-239",
+      "node-238"
+    ],
+    [
+      "node-244",
+      "node-241",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-242",
+      "node-243"
+    ],
+    [
+      "node-243",
+      "node-244"
+    ],
+    [
+      "node-245",
+      "node-243"
+    ],
+    [
+      "node-243",
+      "node-248"
+    ],
+    [
+      "node-248",
+      "node-245"
+    ],
+    [
+      "node-248",
+      "node-249"
+    ],
+    [
+      "node-249",
+      "node-233",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-245",
+      "node-247",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-196",
+      "node-250"
+    ],
+    [
+      "node-251",
+      "node-196"
+    ],
+    [
+      "node-250",
+      "node-252"
+    ],
+    [
+      "node-252",
+      "node-254"
+    ],
+    [
+      "node-251",
+      "node-252"
+    ],
+    [
+      "node-252",
+      "node-253"
+    ],
+    [
+      "node-253",
+      "node-198"
+    ],
+    [
+      "node-198",
+      "node-254"
+    ],
+    [
+      "node-251",
+      "node-254"
+    ],
+    [
+      "node-250",
+      "node-253"
+    ],
+    [
+      "node-200",
+      "node-194"
+    ],
+    [
+      "node-255",
+      "node-197"
+    ],
+    [
+      "node-255",
+      "node-258"
+    ],
+    [
+      "node-255",
+      "node-257"
+    ],
+    [
+      "node-255",
+      "node-256",
+      {
+        "oneWay": false,
+        "badgePoints": 20
+      }
+    ],
+    [
+      "node-255",
+      "node-262"
+    ],
+    [
+      "node-255",
+      "node-263"
+    ],
+    [
+      "node-265",
+      "node-198",
+      {
+        "oneWay": false,
+        "badgePoints": 9
+      }
+    ],
+    [
+      "node-271",
+      "node-272"
+    ],
+    [
+      "node-272",
+      "node-273"
+    ],
+    [
+      "node-273",
+      "node-271"
+    ],
+    [
+      "node-279",
+      "node-275"
+    ],
+    [
+      "node-275",
+      "node-278"
+    ],
+    [
+      "node-275",
+      "node-277"
+    ],
+    [
+      "node-275",
+      "node-280"
+    ],
+    [
+      "node-280",
+      "node-281"
+    ],
+    [
+      "node-275",
+      "node-276"
+    ],
+    [
+      "node-260",
+      "node-282"
+    ],
+    [
+      "node-260",
+      "node-285"
+    ],
+    [
+      "node-260",
+      "node-286"
+    ],
+    [
+      "node-260",
+      "node-283"
+    ],
+    [
+      "node-283",
+      "node-269"
+    ],
+    [
+      "node-283",
+      "node-284"
+    ],
+    [
+      "node-284",
+      "node-269"
+    ],
+    [
+      "node-290",
+      "node-291"
+    ],
+    [
+      "node-290",
+      "node-292"
+    ],
+    [
+      "node-292",
+      "node-293"
+    ],
+    [
+      "node-293",
+      "node-294"
+    ],
+    [
+      "node-294",
+      "node-295"
+    ],
+    [
+      "node-294",
+      "node-296"
+    ],
+    [
+      "node-295",
+      "node-296"
+    ],
+    [
+      "node-290",
+      "node-261"
+    ],
+    [
+      "node-261",
+      "node-287"
+    ],
+    [
+      "node-261",
+      "node-288",
+      {
+        "oneWay": false,
+        "badgePoints": 9
+      }
+    ],
+    [
+      "node-261",
+      "node-289"
+    ],
+    [
+      "node-264",
+      "node-299"
+    ],
+    [
+      "node-299",
+      "node-300"
+    ],
+    [
+      "node-300",
+      "node-302"
+    ],
+    [
+      "node-264",
+      "node-301"
+    ],
+    [
+      "node-301",
+      "node-304"
+    ],
+    [
+      "node-304",
+      "node-302"
+    ],
+    [
+      "node-301",
+      "node-302"
+    ],
+    [
+      "node-299",
+      "node-302"
+    ],
+    [
+      "node-302",
+      "node-305"
+    ],
+    [
+      "node-305",
+      "node-303"
+    ],
+    [
+      "node-303",
+      "node-289"
+    ],
+    [
+      "node-303",
+      "node-300",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-264",
+      "node-302"
+    ],
+    [
+      "node-304",
+      "node-268"
+    ],
+    [
+      "node-199",
+      "node-309"
+    ],
+    [
+      "node-310",
+      "node-309"
+    ],
+    [
+      "node-199",
+      "node-310"
+    ],
+    [
+      "node-310",
+      "node-313"
+    ],
+    [
+      "node-313",
+      "node-311"
+    ],
+    [
+      "node-311",
+      "node-310"
+    ],
+    [
+      "node-311",
+      "node-308"
+    ],
+    [
+      "node-308",
+      "node-312"
+    ],
+    [
+      "node-312",
+      "node-309"
+    ],
+    [
+      "node-308",
+      "node-259"
+    ],
+    [
+      "node-259",
+      "node-270",
+      {
+        "oneWay": false,
+        "badgePoints": 14
+      }
+    ],
+    [
+      "node-259",
+      "node-306"
+    ],
+    [
+      "node-259",
+      "node-307"
+    ],
+    [
+      "node-318",
+      "node-322"
+    ],
+    [
+      "node-318",
+      "node-321"
+    ],
+    [
+      "node-318",
+      "node-320"
+    ],
+    [
+      "node-318",
+      "node-319"
+    ],
+    [
+      "node-318",
+      "node-323"
+    ],
+    [
+      "node-316",
+      "node-326"
+    ],
+    [
+      "node-326",
+      "node-327"
+    ],
+    [
+      "node-325",
+      "node-324"
+    ],
+    [
+      "node-324",
+      "node-317"
+    ],
+    [
+      "node-330",
+      "camp",
+      {
+        "oneWay": false,
+        "badgePoints": 35
+      }
+    ],
+    [
+      "node-328",
+      "camp",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-330",
+      "node-331"
+    ],
+    [
+      "node-291",
+      "node-314"
+    ],
+    [
+      "node-314",
+      "node-315"
+    ],
+    [
+      "node-41",
+      "node-333"
+    ],
+    [
+      "node-333",
+      "node-46"
+    ],
+    [
+      "node-115",
+      "node-334"
+    ],
+    [
+      "node-334",
+      "node-117"
+    ],
+    [
+      "node-90",
+      "node-89"
+    ],
+    [
+      "node-75",
+      "node-88"
+    ],
+    [
+      "node-335",
+      "node-264",
+      {
+        "oneWay": false,
+        "badgePoints": 14
+      }
+    ],
+    [
+      "node-136",
+      "node-137"
+    ],
+    [
+      "node-136",
+      "node-135"
+    ],
+    [
+      "node-282",
+      "node-341"
+    ],
+    [
+      "node-282",
+      "node-344"
+    ],
+    [
+      "node-344",
+      "node-343"
+    ],
+    [
+      "node-341",
+      "node-343"
+    ],
+    [
+      "node-341",
+      "node-340"
+    ],
+    [
+      "node-338",
+      "node-340"
+    ],
+    [
+      "node-339",
+      "node-340"
+    ],
+    [
+      "node-338",
+      "node-339"
+    ],
+    [
+      "node-342",
+      "node-340"
+    ],
+    [
+      "node-342",
+      "node-343"
+    ],
+    [
+      "node-342",
+      "node-341"
+    ],
+    [
+      "node-345",
+      "node-339"
+    ],
+    [
+      "node-345",
+      "node-342"
+    ],
+    [
+      "node-345",
+      "node-340"
+    ],
+    [
+      "node-346",
+      "node-345"
+    ],
+    [
+      "node-345",
+      "node-347"
+    ],
+    [
+      "node-337",
+      "node-347"
+    ],
+    [
+      "node-337",
+      "node-346"
+    ],
+    [
+      "node-337",
+      "node-345"
+    ],
+    [
+      "node-346",
+      "node-339"
+    ],
+    [
+      "node-342",
+      "node-266",
+      {
+        "oneWay": false,
+        "badgePoints": 9
+      }
+    ],
+    [
+      "node-263",
+      "node-337",
+      {
+        "oneWay": false,
+        "badgePoints": 14
+      }
+    ],
+    [
+      "node-262",
+      "node-336",
+      {
+        "oneWay": false,
+        "badgePoints": 14
+      }
+    ],
+    [
+      "node-335",
+      "node-255"
+    ],
+    [
+      "node-9",
+      "node-348"
+    ],
+    [
+      "node-348",
+      "node-10"
+    ],
+    [
+      "woods",
+      "node-349"
+    ],
+    [
+      "node-349",
+      "route2"
+    ],
+    [
+      "route2",
+      "node-350"
+    ],
+    [
+      "node-350",
+      "node-12"
+    ],
+    [
+      "node-12",
+      "node-349"
+    ],
+    [
+      "node-350",
+      "node-349"
+    ],
+    [
+      "node-21",
+      "node-351"
+    ],
+    [
+      "node-351",
+      "node-159"
+    ],
+    [
+      "node-183",
+      "node-352"
+    ],
+    [
+      "node-352",
+      "node-187"
+    ],
+    [
+      "node-183",
+      "node-187"
+    ],
+    [
+      "node-187",
+      "node-188"
+    ],
+    [
+      "node-309",
+      "node-353"
+    ],
+    [
+      "node-353",
+      "node-312"
+    ],
+    [
+      "node-336",
+      "node-354"
+    ],
+    [
+      "node-354",
+      "node-267"
+    ],
+    [
+      "node-354",
+      "node-355"
+    ],
+    [
+      "node-355",
+      "node-356"
+    ],
+    [
+      "node-356",
+      "node-357"
+    ],
+    [
+      "node-357",
+      "node-361"
+    ],
+    [
+      "node-361",
+      "node-358"
+    ],
+    [
+      "node-358",
+      "node-359"
+    ],
+    [
+      "node-359",
+      "node-360"
+    ],
+    [
+      "node-360",
+      "node-367"
+    ],
+    [
+      "node-367",
+      "node-307"
+    ],
+    [
+      "node-307",
+      "node-360"
+    ],
+    [
+      "node-359",
+      "node-364"
+    ],
+    [
+      "node-364",
+      "node-363"
+    ],
+    [
+      "node-363",
+      "node-362"
+    ],
+    [
+      "node-362",
+      "node-356"
+    ],
+    [
+      "node-356",
+      "node-366"
+    ],
+    [
+      "node-365",
+      "node-366",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-354",
+      "node-365"
+    ],
+    [
+      "node-306",
+      "node-369"
+    ],
+    [
+      "node-306",
+      "node-370"
+    ],
+    [
+      "node-370",
+      "node-368"
+    ],
+    [
+      "node-369",
+      "node-368"
+    ],
+    [
+      "node-370",
+      "node-369"
+    ],
+    [
+      "node-368",
+      "node-378"
+    ],
+    [
+      "node-378",
+      "node-372"
+    ],
+    [
+      "node-372",
+      "node-376"
+    ],
+    [
+      "node-372",
+      "node-373"
+    ],
+    [
+      "node-368",
+      "node-375"
+    ],
+    [
+      "node-375",
+      "node-371"
+    ],
+    [
+      "node-371",
+      "node-372"
+    ],
+    [
+      "node-371",
+      "node-373"
+    ],
+    [
+      "node-373",
+      "node-374"
+    ],
+    [
+      "node-374",
+      "node-377"
+    ],
+    [
+      "node-377",
+      "node-271"
+    ],
+    [
+      "node-273",
+      "node-377"
+    ],
+    [
+      "node-374",
+      "node-376"
+    ],
+    [
+      "node-376",
+      "node-273"
+    ],
+    [
+      "node-376",
+      "node-272"
+    ],
+    [
+      "node-379",
+      "node-272"
+    ],
+    [
+      "node-284",
+      "node-387"
+    ],
+    [
+      "node-387",
+      "node-388"
+    ],
+    [
+      "node-388",
+      "node-383"
+    ],
+    [
+      "node-388",
+      "node-393"
+    ],
+    [
+      "node-383",
+      "node-391"
+    ],
+    [
+      "node-383",
+      "node-385"
+    ],
+    [
+      "node-385",
+      "node-391"
+    ],
+    [
+      "node-385",
+      "node-390"
+    ],
+    [
+      "node-390",
+      "node-391"
+    ],
+    [
+      "node-390",
+      "node-379"
+    ],
+    [
+      "node-384",
+      "node-390"
+    ],
+    [
+      "node-384",
+      "node-386"
+    ],
+    [
+      "node-386",
+      "node-382"
+    ],
+    [
+      "node-382",
+      "node-389"
+    ],
+    [
+      "node-389",
+      "node-380"
+    ],
+    [
+      "node-380",
+      "node-284"
+    ],
+    [
+      "node-284",
+      "node-392"
+    ],
+    [
+      "node-392",
+      "node-389"
+    ],
+    [
+      "node-389",
+      "node-393"
+    ],
+    [
+      "node-393",
+      "node-386"
+    ],
+    [
+      "node-393",
+      "node-383"
+    ],
+    [
+      "node-393",
+      "node-385"
+    ],
+    [
+      "node-392",
+      "node-381"
+    ],
+    [
+      "node-381",
+      "node-388"
+    ],
+    [
+      "node-387",
+      "node-381"
+    ],
+    [
+      "node-380",
+      "node-298"
+    ],
+    [
+      "node-389",
+      "node-298"
+    ],
+    [
+      "node-382",
+      "node-298"
+    ],
+    [
+      "node-297",
+      "node-363"
+    ],
+    [
+      "node-297",
+      "node-359"
+    ],
+    [
+      "node-356",
+      "node-297"
+    ],
+    [
+      "node-382",
+      "node-416"
+    ],
+    [
+      "node-416",
+      "node-417"
+    ],
+    [
+      "node-417",
+      "node-384"
+    ],
+    [
+      "node-384",
+      "node-416"
+    ],
+    [
+      "node-416",
+      "node-386"
+    ],
+    [
+      "node-421",
+      "node-281",
+      {
+        "oneWay": false,
+        "badgePoints": 6
+      }
+    ],
+    [
+      "node-281",
+      "node-422",
+      {
+        "oneWay": false,
+        "badgePoints": 6
+      }
+    ],
+    [
+      "node-281",
+      "node-423",
+      {
+        "oneWay": false,
+        "badgePoints": 6
+      }
+    ],
+    [
+      "node-274",
+      "node-332"
+    ],
+    [
+      "node-332",
+      "node-394"
+    ],
+    [
+      "node-394",
+      "node-395"
+    ],
+    [
+      "node-271",
+      "node-428"
+    ],
+    [
+      "node-428",
+      "node-274"
+    ],
+    [
+      "node-395",
+      "node-427"
+    ],
+    [
+      "node-427",
+      "node-396"
+    ],
+    [
+      "node-427",
+      "node-397"
+    ],
+    [
+      "node-427",
+      "node-399"
+    ],
+    [
+      "node-399",
+      "node-398"
+    ],
+    [
+      "node-398",
+      "node-426"
+    ],
+    [
+      "node-397",
+      "node-398"
+    ],
+    [
+      "node-396",
+      "node-429",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-429",
+      "node-426",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-426",
+      "node-425"
+    ],
+    [
+      "node-398",
+      "node-400"
+    ],
+    [
+      "node-400",
+      "node-401"
+    ],
+    [
+      "node-400",
+      "node-425"
+    ],
+    [
+      "node-400",
+      "node-402"
+    ],
+    [
+      "node-401",
+      "node-402"
+    ],
+    [
+      "node-401",
+      "node-403"
+    ],
+    [
+      "node-403",
+      "node-404"
+    ],
+    [
+      "node-404",
+      "node-401"
+    ],
+    [
+      "node-278",
+      "node-471"
+    ],
+    [
+      "node-471",
+      "node-462",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-462",
+      "node-461"
+    ],
+    [
+      "node-278",
+      "node-463"
+    ],
+    [
+      "node-463",
+      "node-462"
+    ],
+    [
+      "node-463",
+      "node-464"
+    ],
+    [
+      "node-465",
+      "node-464"
+    ],
+    [
+      "node-466",
+      "node-465"
+    ],
+    [
+      "node-452",
+      "node-466"
+    ],
+    [
+      "node-461",
+      "node-464"
+    ],
+    [
+      "node-461",
+      "node-460"
+    ],
+    [
+      "node-464",
+      "node-460"
+    ],
+    [
+      "node-460",
+      "node-459"
+    ],
+    [
+      "node-459",
+      "node-458"
+    ],
+    [
+      "node-458",
+      "node-457"
+    ],
+    [
+      "node-457",
+      "node-456"
+    ],
+    [
+      "node-455",
+      "node-456"
+    ],
+    [
+      "node-471",
+      "node-469"
+    ],
+    [
+      "node-469",
+      "node-470"
+    ],
+    [
+      "node-470",
+      "node-468"
+    ],
+    [
+      "node-468",
+      "node-472"
+    ],
+    [
+      "node-469",
+      "node-461",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-469",
+      "node-460",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-470",
+      "node-459",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-470",
+      "node-458",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-468",
+      "node-457",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-468",
+      "node-456",
+      {
+        "oneWay": true,
+        "badgePoints": 0
+      }
+    ],
+    [
+      "node-455",
+      "node-452"
+    ],
+    [
+      "node-456",
+      "node-466"
+    ],
+    [
+      "node-466",
+      "node-457"
+    ],
+    [
+      "node-458",
+      "node-465"
+    ],
+    [
+      "node-465",
+      "node-459"
+    ],
+    [
+      "node-452",
+      "node-451"
+    ],
+    [
+      "node-451",
+      "node-450"
+    ],
+    [
+      "node-450",
+      "node-449"
+    ],
+    [
+      "node-449",
+      "node-448"
+    ],
+    [
+      "node-448",
+      "node-451"
+    ],
+    [
+      "node-448",
+      "node-442"
+    ],
+    [
+      "node-442",
+      "node-447"
+    ],
+    [
+      "node-447",
+      "node-454"
+    ],
+    [
+      "node-454",
+      "node-453"
+    ],
+    [
+      "node-453",
+      "node-467"
+    ],
+    [
+      "node-467",
+      "node-452"
+    ],
+    [
+      "node-467",
+      "node-451"
+    ],
+    [
+      "node-467",
+      "node-455"
+    ],
+    [
+      "node-442",
+      "node-441"
+    ],
+    [
+      "node-441",
+      "node-440"
+    ],
+    [
+      "node-440",
+      "node-439"
+    ],
+    [
+      "node-404",
+      "node-433"
+    ],
+    [
+      "node-433",
+      "node-432"
+    ],
+    [
+      "node-432",
+      "node-434"
+    ],
+    [
+      "node-437",
+      "node-438"
+    ],
+    [
+      "node-436",
+      "node-439"
+    ],
+    [
+      "node-439",
+      "node-431"
+    ],
+    [
+      "node-430",
+      "node-431"
+    ],
+    [
+      "node-430",
+      "node-425"
+    ],
+    [
+      "node-430",
+      "node-435"
+    ],
+    [
+      "node-435",
+      "node-404"
+    ],
+    [
+      "node-442",
+      "node-443"
+    ],
+    [
+      "node-443",
+      "node-444"
+    ],
+    [
+      "node-444",
+      "node-441"
+    ],
+    [
+      "node-440",
+      "node-446"
+    ],
+    [
+      "node-446",
+      "node-445"
+    ],
+    [
+      "node-437",
+      "node-474"
+    ],
+    [
+      "node-474",
+      "node-436"
+    ],
+    [
+      "node-474",
+      "node-434"
+    ],
+    [
+      "node-432",
+      "node-473"
+    ],
+    [
+      "node-438",
+      "node-476"
+    ],
+    [
+      "node-438",
+      "node-475"
+    ],
+    [
+      "node-435",
+      "node-477"
+    ],
+    [
+      "node-315",
+      "node-478"
+    ],
+    [
+      "node-478",
+      "node-479"
+    ],
+    [
+      "node-479",
+      "node-315"
+    ],
+    [
+      "node-479",
+      "node-494"
+    ],
+    [
+      "node-479",
+      "node-480"
+    ],
+    [
+      "node-494",
+      "node-480"
+    ],
+    [
+      "node-480",
+      "node-496"
+    ],
+    [
+      "node-496",
+      "node-495"
+    ],
+    [
+      "node-495",
+      "node-497"
+    ],
+    [
+      "node-497",
+      "node-498"
+    ],
+    [
+      "node-498",
+      "node-499"
+    ],
+    [
+      "node-495",
+      "node-482"
+    ],
+    [
+      "node-482",
+      "node-483"
+    ],
+    [
+      "node-483",
+      "node-499"
+    ],
+    [
+      "node-499",
+      "node-502"
+    ],
+    [
+      "node-502",
+      "node-512"
+    ],
+    [
+      "node-512",
+      "node-513"
+    ],
+    [
+      "node-513",
+      "node-510"
+    ],
+    [
+      "node-510",
+      "node-487"
+    ],
+    [
+      "node-487",
+      "node-509"
+    ],
+    [
+      "node-509",
+      "node-504"
+    ],
+    [
+      "node-504",
+      "node-506"
+    ],
+    [
+      "node-506",
+      "node-505"
+    ],
+    [
+      "node-505",
+      "node-489"
+    ],
+    [
+      "node-489",
+      "node-488"
+    ],
+    [
+      "node-488",
+      "node-490"
+    ],
+    [
+      "node-490",
+      "node-489"
+    ],
+    [
+      "node-490",
+      "node-514"
+    ],
+    [
+      "node-514",
+      "node-515"
+    ],
+    [
+      "node-515",
+      "node-516"
+    ],
+    [
+      "node-516",
+      "node-279"
+    ],
+    [
+      "node-488",
+      "node-507"
+    ],
+    [
+      "node-507",
+      "node-505"
+    ],
+    [
+      "node-507",
+      "node-508"
+    ],
+    [
+      "node-508",
+      "node-506"
+    ],
+    [
+      "node-508",
+      "node-509"
+    ],
+    [
+      "node-504",
+      "node-486"
+    ],
+    [
+      "node-486",
+      "node-485"
+    ],
+    [
+      "node-485",
+      "node-503"
+    ],
+    [
+      "node-503",
+      "node-510"
+    ],
+    [
+      "node-485",
+      "node-510"
+    ],
+    [
+      "node-503",
+      "node-511"
+    ],
+    [
+      "node-511",
+      "node-500"
+    ],
+    [
+      "node-500",
+      "node-501"
+    ],
+    [
+      "node-501",
+      "node-498"
+    ],
+    [
+      "node-498",
+      "node-484"
+    ],
+    [
+      "node-499",
+      "node-484"
+    ],
+    [
+      "node-484",
+      "node-493"
+    ],
+    [
+      "node-493",
+      "node-512"
+    ],
+    [
+      "node-493",
+      "node-500"
+    ],
+    [
+      "node-513",
+      "node-491"
+    ],
+    [
+      "node-491",
+      "node-511"
+    ],
+    [
+      "node-491",
+      "node-492"
+    ],
+    [
+      "node-492",
+      "node-510"
+    ],
+    [
+      "node-492",
+      "node-503"
+    ],
+    [
+      "node-512",
+      "node-500"
+    ],
+    [
+      "node-481",
+      "node-497"
+    ],
+    [
+      "node-481",
+      "node-495"
+    ],
+    [
+      "node-479",
+      "node-520"
+    ],
+    [
+      "node-520",
+      "node-496"
+    ],
+    [
+      "node-480",
+      "node-521"
+    ],
+    [
+      "node-521",
+      "node-481"
+    ],
+    [
+      "node-496",
+      "node-521"
+    ],
+    [
+      "node-514",
+      "node-519"
+    ],
+    [
+      "node-519",
+      "node-515"
+    ],
+    [
+      "node-515",
+      "node-518"
+    ],
+    [
+      "node-518",
+      "node-516"
+    ],
+    [
+      "node-490",
+      "node-517"
+    ],
+    [
+      "node-517",
+      "node-515"
     ]
   ],
   "bends": {},
   "layerMaps": {
-    "Overworld": "map.jpg",
-    "Viridian Forest": "viridian_forest.jpg"
-  }
+    "Overworld": "0_map.png",
+    "1 Viridian Forest": "1_viridian_forest.png",
+    "2 Mt.Moon 1": "2_MtMoon.png",
+    "2 Mt.Moon 2": "2_MtMoon2.png",
+    "3 Rock Tunnel 2": "3_Rock_Tunnel_2.png",
+    "3 Rock Tunnel 1": "3_Rock_Tunnel_1.png",
+    "4 Vermilion Forest": "4_Vermilion Forest.png",
+    "5 Diglett Cave": "5 Diglett_Cave.png",
+    "6 Rocket_Hideout 1": "6 Rocket_Hideout 1.png",
+    "6 Rocket_Hideout 2": "6 Rocket_Hideout 2.png",
+    "6 Rocket_Hideout 3": "6 Rocket_Hideout 3.png",
+    "6 Rocket_Hideout 4": "6 Rocket_Hideout 4.png",
+    "7 Pokémon_Tower 1": "7 Pokémon_Tower 1.png",
+    "7 Pokémon_Tower 2": "7 Pokémon_Tower 2.png",
+    "7 Pokémon_Tower 3": "7 Pokémon_Tower 3.png",
+    "7 Pokémon_Tower 4": "7 Pokémon_Tower 4.png",
+    "7 Pokémon_Tower 5": "7 Pokémon_Tower 5.png",
+    "7 Pokémon_Tower 6": "7 Pokémon_Tower 6.png",
+    "7 Pokémon_Tower 7": "7 Pokémon_Tower 7.png",
+    "8 Sandstone Cave_1": "8 Sandstone Cave_1.png",
+    "8 Sandstone Cave_2": "8 Sandstone Cave_2.png",
+    "8 Sandstone Cave_3": "8 Sandstone Cave_3.png",
+    "9 Silph_Co_1": "9 Silph_Co_1.png",
+    "9 Silph_Co_2": "9 Silph_Co_2.png",
+    "9 Silph_Co_3": "9 Silph_Co_3.png",
+    "9 Silph_Co_4": "9 Silph_Co_4.png",
+    "9 Silph_Co_5": "9 Silph_Co_5.png",
+    "9 Silph_Co_6": "9 Silph_Co_6.png",
+    "9 Silph_Co_7": "9 Silph_Co_7.png",
+    "9 Silph_Co_8": "9 Silph_Co_8.png",
+    "9 Silph_Co_9": "9 Silph_Co_9.png",
+    "9 Silph_Co_10": "9 Silph_Co_10.png",
+    "9 Silph_Co_11": "9 Silph_Co_11.png",
+    "10 Seafoam_Islands_1": "10 Seafoam_Islands_1.png",
+    "10 Seafoam_Islands_2": "10 Seafoam_Islands_2.png",
+    "10 Seafoam_Islands_3": "10 Seafoam_Islands_3.png",
+    "10 Seafoam_Islands_4": "10 Seafoam_Islands_4.png",
+    "10 Seafoam_Islands_5": "10 Seafoam_Islands_5.png",
+    "11 Old Mansion 1": "11 Old Mansion 1.png",
+    "11 Old Mansion 2": "11 Old Mansion 2.png",
+    "11 Old Mansion 3": "11 Old Mansion 3.png",
+    "11 Old Mansion 4": "11 Old Mansion 4.png",
+    "12 Cinnabar Volcano 1": "12 Cinnabar Volcano 1.png",
+    "12 Cinnabar Volcano 2": "12 Cinnabar Volcano 2.png",
+    "13 Powerplant": "13 Powerplant.png",
+    "14 Cerulean_Cave_1": "14 Cerulean_Cave_1.png",
+    "14 Cerulean_Cave_2": "14 Cerulean_Cave_2.png",
+    "14 Cerulean_Cave_3": "14 Cerulean_Cave_3.png",
+    "15 Victory_Road_1": "15 Victory_Road_1.png",
+    "15 Victory_Road_2": "15 Victory_Road_2.png",
+    "15 Victory_Road_3": "15 Victory_Road_3.png"
+  },
+  "imageSizedLayers": [
+    "1 Viridian Forest",
+    "2 Mt.Moon 1",
+    "2 Mt.Moon 2",
+    "3 Rock Tunnel 1",
+    "3 Rock Tunnel 2",
+    "4 Vermilion Forest",
+    "5 Diglett Cave",
+    "6 Rocket_Hideout 1",
+    "6 Rocket_Hideout 2",
+    "6 Rocket_Hideout 3",
+    "6 Rocket_Hideout 4",
+    "7 Pokémon_Tower 1",
+    "7 Pokémon_Tower 2",
+    "7 Pokémon_Tower 3",
+    "7 Pokémon_Tower 4",
+    "7 Pokémon_Tower 5",
+    "7 Pokémon_Tower 6",
+    "7 Pokémon_Tower 7",
+    "8 Sandstone Cave_1",
+    "8 Sandstone Cave_2",
+    "8 Sandstone Cave_3",
+    "9 Silph_Co_1",
+    "9 Silph_Co_2",
+    "9 Silph_Co_3",
+    "9 Silph_Co_4",
+    "9 Silph_Co_5",
+    "9 Silph_Co_6",
+    "9 Silph_Co_7",
+    "9 Silph_Co_8",
+    "9 Silph_Co_9",
+    "9 Silph_Co_10",
+    "9 Silph_Co_11",
+    "10 Seafoam_Islands_1",
+    "10 Seafoam_Islands_2",
+    "10 Seafoam_Islands_3",
+    "10 Seafoam_Islands_4",
+    "10 Seafoam_Islands_5",
+    "11 Old Mansion 1",
+    "11 Old Mansion 2",
+    "11 Old Mansion 3",
+    "11 Old Mansion 4",
+    "12 Cinnabar Volcano 1",
+    "12 Cinnabar Volcano 2",
+    "13 Powerplant",
+    "14 Cerulean_Cave_1",
+    "14 Cerulean_Cave_2",
+    "14 Cerulean_Cave_3",
+    "15 Victory_Road_1",
+    "15 Victory_Road_2",
+    "15 Victory_Road_3"
+  ],
+  "extraLayers": [
+    "1 Viridian Forest",
+    "2 Mt.Moon 1",
+    "2 Mt.Moon 2",
+    "3 Rock Tunnel 1",
+    "3 Rock Tunnel 2",
+    "4 Vermilion Forest",
+    "5 Diglett Cave",
+    "6 Rocket_Hideout 1",
+    "6 Rocket_Hideout 2",
+    "6 Rocket_Hideout 3",
+    "6 Rocket_Hideout 4",
+    "7 Pokémon_Tower 1",
+    "7 Pokémon_Tower 2",
+    "7 Pokémon_Tower 3",
+    "7 Pokémon_Tower 4",
+    "7 Pokémon_Tower 5",
+    "7 Pokémon_Tower 6",
+    "7 Pokémon_Tower 7",
+    "8 Sandstone Cave_1",
+    "8 Sandstone Cave_2",
+    "8 Sandstone Cave_3",
+    "9 Silph_Co_1",
+    "9 Silph_Co_2",
+    "9 Silph_Co_3",
+    "9 Silph_Co_4",
+    "9 Silph_Co_5",
+    "9 Silph_Co_6",
+    "9 Silph_Co_7",
+    "9 Silph_Co_8",
+    "9 Silph_Co_9",
+    "9 Silph_Co_10",
+    "9 Silph_Co_11",
+    "10 Seafoam_Islands_1",
+    "10 Seafoam_Islands_2",
+    "10 Seafoam_Islands_3",
+    "10 Seafoam_Islands_4",
+    "10 Seafoam_Islands_5",
+    "11 Old Mansion 1",
+    "11 Old Mansion 2",
+    "11 Old Mansion 3",
+    "11 Old Mansion 4",
+    "12 Cinnabar Volcano 1",
+    "12 Cinnabar Volcano 2",
+    "13 Powerplant",
+    "14 Cerulean_Cave_1",
+    "14 Cerulean_Cave_2",
+    "14 Cerulean_Cave_3",
+    "15 Victory_Road_1",
+    "15 Victory_Road_2",
+    "15 Victory_Road_3"
+  ]
 }

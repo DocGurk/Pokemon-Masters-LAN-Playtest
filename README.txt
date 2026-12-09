@@ -70,6 +70,10 @@ Chip and trainer compilation refresh it. To regenerate it on its own:
 
 The Team tab displays the expected attack roll and roll range against
 a neutral target, including the Pokémon's level and any current Burn.
+Combat tooltips use the current target's type matchup. The Guide's Icon
+key explains the die, Power, Level, type modifier, EV, and roll range
+symbols. Hover or focus a symbol for its explanation. In the map editor,
+hover a map marker or tool icon to see its meaning.
 
 The map's existing team values 0 and 1 select Bugcatcher and Falkner.
 A custom map can also use a team string in the form

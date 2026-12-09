@@ -11,7 +11,7 @@
 .kanto-board .map-link{position:absolute;height:3px;background:#fff2b7;box-shadow:0 0 0 1px #19281d;transform-origin:left center;pointer-events:none}
 .kanto-board .map-link.locked{opacity:.45}
 .kanto-board .map-node{position:absolute;display:grid;place-items:center;width:22px;height:22px;min-height:0;padding:0;border:2px solid #14281c;border-radius:50%;transform:translate(-50%,-50%);background:var(--node-color);color:#18261c;font:bold 12px system-ui;opacity:1}
-.kanto-board .map-node.available{z-index:2;box-shadow:0 0 0 3px #f4c34d,0 0 0 5px #1e382b}
+.kanto-board .map-node.available{z-index:2;box-shadow:0 0 0 3px #7cef89,0 0 0 5px #14281c}
 .kanto-board .map-node.current{z-index:3;box-shadow:0 0 0 3px #fff3ad,0 0 0 6px #735325}
 .kanto-board .map-node:focus-visible{outline:2px solid white;outline-offset:6px}
 .map-name,.kanto-board .tokens{position:absolute;top:50%;left:calc(100% + 6px);transform:translateY(-50%);white-space:nowrap;pointer-events:none}
@@ -29,7 +29,7 @@
 .map-viewport:focus-visible{outline:2px solid #f3d790;outline-offset:3px}
 .map-viewport:not(.overview){cursor:grab}
 .map-viewport.dragging{cursor:grabbing;user-select:none}
-.map-viewport .kanto-board{width:2048px;aspect-ratio:2048/1448;margin:0;border:0;border-radius:0}
+.map-viewport .kanto-board{width:var(--map-width,2048px);aspect-ratio:2048/1448;margin:0;border:0;border-radius:0}
 .map-viewport.overview{display:grid;place-items:center}
 .map-viewport .kanto-board.full{width:min(100%,calc(100cqh * 2048 / 1448))}
 .kanto-board .map-node:enabled{cursor:pointer}
@@ -42,7 +42,9 @@
 .kanto-board.full .wild-reveal img{width:15px;height:15px}
 .kanto-board.full .wild-reveal .wild-name{display:none}
 .kanto-board.full .wild-reveal:not(:has(img:not([hidden]))) .wild-name{display:inline}
-.kanto-board .map-link.one-way::after{content:'';position:absolute;right:13px;top:50%;transform:translateY(-50%);border-left:11px solid #fff2b7;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.kanto-board .map-link.one-way{height:4px;background:#ffb567;color:#ffb567}
+.road-chevron{position:absolute;top:50%;width:11px;height:11px;border:solid currentColor;border-width:3px 3px 0 0;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(1px -1px 1px #111b18)}
+.kanto-board.full .road-chevron{width:7px;height:7px;border-width:2px 2px 0 0}
 .kanto-board.dungeon-layer{background-color:#192320;background-image:linear-gradient(#344940 1px,transparent 1px),linear-gradient(90deg,#344940 1px,transparent 1px);background-size:3.125% 4.42%}.map-art[hidden]{display:none}
 #inventory{color:#f5efdf;min-width:min(360px,90vw);border:1px solid #53746a}#inventory::backdrop{background:#0009}#inventory-items div{display:flex;justify-content:space-between;padding:8px 0}.battle-map-alert{border:2px solid #f48e70;background:#4f2524;color:#fff4e8;padding:10px;border-radius:10px;margin:10px 0}.battle-map-alert[hidden]{display:none}.kanto-board .map-node.battling{outline:3px solid #ff846a;outline-offset:3px}.condition{color:#ffcb98;display:block}.party-entry{min-width:0}.party-entry button{margin-top:5px}
 .party{display:grid;gap:10px}
@@ -146,6 +148,15 @@
 .combat-move:hover{background:color-mix(in srgb,var(--move-type) 38%,#1a2822)}
 .combat-move-label{display:flex;align-items:center;gap:.45em}
 .combat-move-label .chip-icon{flex:0 0 1.35rem;width:1.35rem;height:1.35rem}
+.combat-move-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px}
+.combat-move-stats{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;color:#f5ce83;font-size:.81rem;font-variant-numeric:tabular-nums}
+.opponent-moves .combat-move-head{flex-direction:row-reverse}
+.battle-opponent-column{min-width:0}
+.battle-opponent-column .opponent-moves{margin-top:8px;text-align:right}
+@media(max-width:760px){
+ .battle-opponent-column{display:contents}
+ .battle-opponent-column .opponent-moves{grid-row:3;grid-column:1/-1}
+}
 .battle-layout.chip-duel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .chip-duel .battle-controls{grid-column:1/-1}
 .chip-duel .battle-side-content{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:start}
@@ -186,10 +197,20 @@
 .guide-roll-stats dt{color:#d2dfd5}
 .guide-roll-stats dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .guide-roll-stats [data-ui-icon]::before{color:#f5ce83}
+.info-badge,.move-effect-symbol{display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle}
+.info-badge:empty::before{margin-inline-end:0}
+.info-badge[data-ui-icon="dice"]::before{font-size:1.12em}
+.combat-move-detail{line-height:1.65}
+.combat-move-effects{display:inline-block;margin-inline-start:.35em}
+.move-effect-symbol{gap:.24em}
+.move-effect-symbol .chip-icon,:is(.roll-condition,.roll-checks) .chip-icon{width:1em;height:1em;font-size:.7rem}
+.roll-events .move-effect-symbol .chip-icon{width:1.3em;height:1.3em}
+.info-badge,.guide-icon-key dt[data-guide-term]{cursor:help}
 .guide-icon-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.5rem 1rem;margin:10px 0 22px}
 .guide-icon-key div{display:flex;align-items:baseline;gap:.5rem}
 .guide-icon-key dt{min-width:2.1rem;color:#f5ce83;font-weight:800;text-align:center}
 .guide-icon-key dd{margin:0}
+.guide-icon-key dt.roll-red,.guide-tooltip-symbol.roll-red{color:#ffadb6}
 .ui-symbol{display:inline-block;font-weight:800;color:#f5ce83}
 .ui-symbol.muted{color:#b4c3b9}
 .hp-symbol{color:#f498aa}
@@ -261,7 +282,7 @@
 .asset-preview{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none;background:#07110bcc}
 .asset-preview[hidden]{display:none}
 .kanto-board .map-link.move-preview{z-index:1;opacity:1;height:5px;background:#74e9ff;box-shadow:0 0 0 1px #164c60,0 0 8px #74e9ff}
-.kanto-board .map-link.move-preview.one-way::after{border-left-color:#74e9ff}
+.kanto-board .map-link.move-preview.one-way{color:#74e9ff}
 .kanto-board .map-node.move-preview{outline:3px solid #74e9ff;outline-offset:6px}
 .kanto-board .map-node:is([data-node-kind="trainer"],[data-node-kind="rocket-grunt"],[data-node-kind="special-trainer"],[data-node-kind="rival"]){border-radius:4px}
 .kanto-board .map-node.stop-movement{border:3px double #6f110b}

@@ -19,14 +19,14 @@ aside [role="tabpanel"]{padding:10px}
 <main>
 <section>
 <div class="buttons" aria-label="Map tools">
-<button data-tool="select" data-ui-icon="select" data-key="v" aria-keyshortcuts="V" aria-pressed="true">Select / move <kbd>V</kbd></button><button data-tool="node" data-ui-icon="add" data-key="n" aria-keyshortcuts="N" aria-pressed="false">Add node <kbd>N</kbd></button><button data-tool="road" data-ui-icon="road" data-key="c" aria-keyshortcuts="C" aria-pressed="false">Connect <kbd>C</kbd></button><button data-tool="select-road" data-ui-icon="road" data-key="r" aria-keyshortcuts="R" aria-pressed="false">Select road <kbd>R</kbd></button><button data-tool="bend" data-ui-icon="bend" data-key="b" aria-keyshortcuts="B" aria-pressed="false">Add bend <kbd>B</kbd></button><button data-tool="pan" data-ui-icon="pan" data-key="h" aria-keyshortcuts="H" aria-pressed="false">Pan <kbd>H</kbd></button>
+<button data-tool="select" title="Select a node or bend and drag to move it. Shift-click nodes to select several." data-ui-icon="select" data-key="v" aria-keyshortcuts="V" aria-pressed="true">Select / move <kbd>V</kbd></button><button data-tool="node" title="Add a node where you click." data-ui-icon="add" data-key="n" aria-keyshortcuts="N" aria-pressed="false">Add node <kbd>N</kbd></button><button data-tool="road" title="Connect two nodes. A portal can link to another layer." data-ui-icon="road" data-key="c" aria-keyshortcuts="C" aria-pressed="false">Connect <kbd>C</kbd></button><button data-tool="select-road" title="Select an existing road by clicking its line." data-ui-icon="road" data-key="r" aria-keyshortcuts="R" aria-pressed="false">Select road <kbd>R</kbd></button><button data-tool="bend" title="Add a waypoint to a road." data-ui-icon="bend" data-key="b" aria-keyshortcuts="B" aria-pressed="false">Add bend <kbd>B</kbd></button><button data-tool="pan" title="Drag to pan the map." data-ui-icon="pan" data-key="h" aria-keyshortcuts="H" aria-pressed="false">Pan <kbd>H</kbd></button>
 <button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom"></output><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit" data-ui-icon="fit">Fit map to view</button><button id="center" data-ui-icon="center">Center selection</button>
 <button id="undo" data-ui-icon="undo">Undo</button><button id="redo" data-ui-icon="redo">Redo</button>
 </div>
 <div class="viewport" id="viewport" tabindex="0" aria-label="Scrollable map">
 <div class="stage" id="stage"><img id="art" alt="" draggable="false"><canvas id="canvas" aria-label="Campaign map. Select nodes and roads using the inspector."></canvas></div>
 </div>
-<p class="hint" id="tip"></p><p class="hint">Shift-click nodes to edit shared properties · + / − Zoom · F Fit map · G Center selection · Ctrl+Z Undo · Ctrl+Shift+Z Redo</p><p id="status" role="status"></p>
+<p class="hint" id="tip"></p><p class="hint">Shift-click nodes to edit shared properties · Scroll wheel or + / − to zoom · F Fit map · G Center selection · Ctrl+Z Undo · Ctrl+Shift+Z Redo</p><p id="status" role="status"></p>
 </section>
 <aside aria-label="Map inspector">
 <label>Map layer<select id="layer"></select></label>
@@ -426,22 +426,22 @@ function draw(){
   const selected=i===selection.road;
   stroke(route,'#101d18',selected?8:5);
   const {oneWay,badgePoints}=roadRules(road);
-  const color=selected?'#7ce4ff':badgePoints?'#ffb56f':oneWay?'#ffe16a':'#fff0bb';
-  stroke(route,color,selected?4:oneWay?3:2);
+  const color=selected?'#7ce4ff':badgePoints?'#ff8b67':oneWay?'#ffb567':'#fff0bb';
+  stroke(route,color,selected?5:oneWay?4:2);
   if(oneWay){
    for(let j=1;j<route.length;j++){
     const [ax,ay]=route[j-1],[bx,by]=route[j];
     const dx=bx-ax,dy=by-ay,length=Math.hypot(dx,dy)*scale;
     if(length<18)continue;
-    const count=Math.max(1,Math.floor(length/75));
+    const count=Math.max(1,Math.floor(length/55));
     for(let i=1;i<=count;i++){
      const t=i/(count+1);
      ctx.save();
      ctx.translate(ax+dx*t,ay+dy*t);
      ctx.rotate(Math.atan2(dy,dx));
-     const arrow=[[-6/scale,-6/scale],[2/scale,0],[-6/scale,6/scale]];
-     stroke(arrow,'#101d18',7);
-     stroke(arrow,color,3);
+     const arrow=[[-7/scale,-7/scale],[2/scale,0],[-7/scale,7/scale]];
+     stroke(arrow,'#101d18',9);
+     stroke(arrow,color,4);
      ctx.restore();
     }
    }
@@ -505,6 +505,10 @@ function viewPoint(event){
 }
 const clampPoint=point=>point.map((v,i)=>Math.round(Math.max(0,Math.min([width,height][i],v))));
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function closestNode(point){
+ const projected=displayPoint(point);
+ return visibleNodes().findLast(id=>distance(projected,displayPoint(layout.locations[id].point))*scale<=12);
+}
 function closestRoad(point){
  point=displayPoint(point);
  let closest=null;
@@ -574,7 +578,7 @@ function closeContext(){contextMenu.hidden=true}
 canvas.oncontextmenu=event=>{
  event.preventDefault();
  const point=viewPoint(event);
- const node=visibleNodes().findLast(id=>distance(displayPoint(point),displayPoint(layout.locations[id].point))*scale<=12);
+ const node=closestNode(point);
  const road=closestRoad(point);
  const active=layout.roads[selection.road];
  const bend=active?(layout.bends[edgeKey(active)]??[]).findIndex(handle=>distance(displayPoint(point),displayPoint(handle))*scale<=10):-1;
@@ -664,6 +668,14 @@ canvas.onpointerdown=event=>{
  }
 };
 canvas.onpointermove=event=>{
+ if(!gesture){
+  const id=closestNode(viewPoint(event)),node=layout.locations[id];
+  const marker=node&&(node.alpha?'α':nodeMarkers[node.kind]);
+  const hint=node?[marker,node.alpha?'Alpha encounter':descriptions[node.kind],node.name,
+   node.stopMovement?'Stops movement':'',node.eventText?'Has Special Event instructions':''].filter(Boolean).join(' · '):'';
+  if(canvas.title!==hint)canvas.title=hint;
+  return;
+ }
  if(gesture?.id!==event.pointerId)return;
  const [x,y]=gesture.screen;
  if(gesture.pan){
@@ -685,7 +697,7 @@ canvas.onlostpointercapture=()=>{
  if(moved)commit(before);
 };
 viewport.addEventListener('wheel',event=>{
- if(!event.ctrlKey)return;
+ if(!event.deltaY||gesture)return;
  event.preventDefault();
  const bounds=viewport.getBoundingClientRect();
  zoom(scale*(event.deltaY<0?1.14:1/1.14),[event.clientX-bounds.left,event.clientY-bounds.top]);

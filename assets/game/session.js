@@ -1,13 +1,17 @@
 const lanRevisions=new Map();
 let lanRoom,lanToken,sentSnapshot,syncing=false;
+let syncTimer,roomDisconnected=false;
 let roomAfk=new Set(),pendingChallenge=null,challengeTargets='',presenceBusy=false;
 
 async function roomPost(path,payload){
  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify(payload),signal:AbortSignal.timeout(6000)});
- const result=await response.json();
- if(!response.ok)throw Error(result.error||'Room request failed.');
- return result;
+ if(response.ok)return response.json();
+ const result=await response.json().catch(()=>null);
+ if(response.status===404&&result?.error==='Unknown endpoint.'&&['/create-room','/load-room'].includes(path)){
+  throw Error('This game server does not support creating or loading rooms. Deploy the current playtest_server.py and restart the game server.');
+ }
+ throw Object.assign(Error(result?.error||'Room request failed.'),{status:response.status});
 }
 function restoreTrainer(snapshot){
  const trainer={...newTrainer(),...snapshot};
@@ -93,7 +97,7 @@ function updatePresence(result){
  if(notice.textContent!==message)notice.textContent=message;
 }
 async function sendRoomAction(path,data){
- if(presenceBusy)return;
+ if(presenceBusy||roomDisconnected)return;
  presenceBusy=true;
  try{
   updateRoom(await roomPost(path,{room:lanRoom,token:lanToken,...data}));
@@ -103,8 +107,20 @@ async function sendRoomAction(path,data){
 function trainerSnapshot(){
  return {...state,log:state.log.slice(0,100),cleared:[...state.cleared],revealedWild:[...state.revealedWild]};
 }
+function continueOffline(){
+ clearInterval(syncTimer);
+ roomDisconnected=true;
+ trainers=trainers.map((trainer,slot)=>slot===currentTrainer?trainer:undefined);
+ lanRevisions.clear();
+ roomAfk.clear();
+ updatePresence({players:[{slot:currentTrainer}]});
+ get('save-room-controls').hidden=false;
+ get('lan-status').textContent='Room disconnected. Playing locally. Download a room save to keep your progress.';
+ renderTrainers();
+ renderMap();
+}
 async function syncRoom(){
- if(syncing||presenceBusy)return;
+ if(syncing||presenceBusy||roomDisconnected)return;
  syncing=true;
  try{
   const snapshot=trainerSnapshot();
@@ -115,7 +131,8 @@ async function syncRoom(){
   sentSnapshot=serialized;
   updateRoom(result);
  }catch(error){
-  get('lan-status').textContent='Sync paused · '+error.message;
+  if(error.status===404||error.status===403)continueOffline();
+  else get('lan-status').textContent='Sync paused · '+error.message;
  }finally{syncing=false}
 }
 async function downloadRoomSave(){
@@ -123,7 +140,9 @@ async function downloadRoomSave(){
  button.disabled=true;
  status.textContent='Saving room…';
  try{
-  const save=await roomPost('/save-room',{room:lanRoom,token:lanToken,state:trainerSnapshot()});
+  const snapshot=trainerSnapshot();
+  const save=roomDisconnected?{version:1,seats:1,players:[snapshot]}:
+   await roomPost('/save-room',{room:lanRoom,token:lanToken,state:snapshot});
   const blob=new Blob([JSON.stringify(save)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const link=document.createElement('a');
@@ -131,7 +150,8 @@ async function downloadRoomSave(){
   link.download='pokemon-masters-room-'+lanRoom+'.json';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
-  status.textContent='Room save downloaded. Share the room code to invite players.';
+  status.textContent=roomDisconnected?'Local save downloaded. Load it to resume in a new room.':
+   'Room save downloaded. Share the room code to invite players.';
  }catch(error){status.textContent=error.message}
  finally{button.disabled=false}
 }
@@ -180,8 +200,8 @@ async function startGame(){
    get('lan-game').hidden=false;
    selectTrainer(result.slot);
    updateRoom(result);
+   syncTimer=setInterval(syncRoom,750);
    void syncRoom();
-   setInterval(syncRoom,750);
   }catch(error){
    get('lan-game').hidden=true;
    get('save-room-controls').hidden=true;

@@ -49,6 +49,21 @@ function initializeGuide(glossary){
   image.addEventListener('error',hideMissingArtwork);
   if(image.complete&&!image.naturalWidth)hideMissingArtwork();
  }
+ for(const pin of document.querySelectorAll('.guide-anatomy-pin')){
+  const entry=document.getElementById(pin.hash.slice(1));
+  const explanation=entry?.querySelector('p');
+  if(explanation){
+   pin.dataset.guideTip=explanation.textContent.trim();
+   pin.dataset.guideSymbol=pin.textContent.trim();
+  }
+ }
+ for(const icon of document.querySelectorAll('.guide-icon-key dt')){
+  const label=icon.nextElementSibling;
+  if(!label)continue;
+  icon.dataset.guideTerm=label.textContent.trim();
+  if(!icon.dataset.uiIcon)icon.dataset.guideSymbol=icon.textContent.trim();
+  icon.tabIndex=0;
+ }
  const guidePattern = new RegExp(
   '(?<![\\p{L}\\p{N}])(?:'+[...guideDefinitions.keys()].sort((a,b)=>b.length-a.length)
    .map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'|\\d*d\\d+|\\d+\\+)(?![\\p{L}\\p{N}])','giu'
@@ -62,7 +77,7 @@ function initializeGuide(glossary){
   if(/^\d+\+$/.test(term))return 'The roll must be '+term.slice(0,-1)+' or higher.';
   return guideDefinitions.get(term.toLowerCase());
  }
- const guideSkip = '[data-guide-skip],.guide-keyword,.chip-icon,.ui-symbol,kbd,script,style,input,textarea,select,option,svg,[contenteditable]';
+ const guideSkip = '[data-guide-skip],.guide-keyword,.chip-icon,.ui-symbol,.info-badge,kbd,script,style,input,textarea,select,option,svg,[contenteditable]';
  function annotateGuideTerms(root){
   function mark(text){
    const parent=text.parentElement;
@@ -127,11 +142,12 @@ function initializeGuide(glossary){
   const symbol=guideSymbols.get(term.trim().toLowerCase());
   const badge=document.createElement('span');
   badge.className='guide-tooltip-symbol';
+  if(term==='Red d6'||described.closest('.roll-red'))badge.classList.add('roll-red');
   badge.setAttribute('aria-hidden','true');
   const original=described.matches('.chip-icon')?described.firstElementChild:null;
   if(original)badge.append(original.cloneNode(true));
   else if(symbol?.icon&&typeof chipIcon==='function')badge.innerHTML=chipIcon(symbol.icon,term);
-  else if(symbol?.uiIcon)badge.dataset.uiIcon=symbol.uiIcon;
+  else if(described.dataset.uiIcon||symbol?.uiIcon)badge.dataset.uiIcon=described.dataset.uiIcon??symbol.uiIcon;
   else badge.textContent=described.dataset.guideSymbol??symbol?.glyph??(described.matches('.ui-symbol')?described.textContent:'');
   const text=document.createElement('span');
   text.textContent=definition;

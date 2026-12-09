@@ -233,28 +233,44 @@ function rollTerms(result){
   ['total','= '+result.score]
  ];
 }
+function rollMathSymbols({dice,diceRolls,power,level,mod,burn},focusable=false){
+ const options={focusable};
+ const diceText=dice+(diceRolls?' ['+diceRolls.join(', ')+']':'');
+ return '<span class="roll-dice">'+infoBadge('dice','Move dice',diceText,options)+'</span> '+
+  '<span class="roll-power">'+infoBadge('power','Power',signed(power),options)+'</span> '+
+  '<span class="roll-level">'+infoBadge('level','Level',signed(level),options)+'</span> '+
+  '<span class="roll-type">'+infoBadge('type-modifier','Type modifier',signed(mod),options)+'</span>'+
+  (burn?' <span class="roll-condition">'+chipIcon('burn','Burn status','','',focusable)+' − '+escapeChip(burn)+'</span>':'');
+}
+function moveEffectSymbols(text,focusable=false){
+ const effect=parseEffect(text);
+ const [key]=chipEffects[text]??[combatEffectIcons[effect.kind]];
+ if(!key||key==='special'||(text.match(/\d+\+/g)?.length??0)>1)return escapeChip(text);
+ return '<span class="move-effect-symbol">'+chipIcon(key,text,'','',focusable)+
+  (effect.threshold===null?'':'<span class="roll-red">'+infoBadge('dice','Red d6',effect.threshold+'+',{
+   focusable,tip:'The Red d6 must roll '+effect.threshold+' or higher for '+text+'.'
+  })+'</span>')+'</span>';
+}
 let pendingClashAnimation=null;
 function roundSummary(round,animate=false){
  if(!round)return '<p class="roll-line roll-result muted">No roll yet</p>';
- const labels=terms=>terms.map(([kind,label,passed])=>'<span class="roll-'+kind+'">'+escapeChip(label)+
-  (passed?'<span class="roll-check-passed" role="img" aria-label="Threshold met" data-guide-tip="The Red d6 met this effect’s threshold. The round summary shows what actually applied.">✓</span>':'')+'</span>').join(' ');
  const outcome='<p class="roll-line roll-result">'+escapeChip(round.outcome)+'</p>';
  if(round.catchRoll){
   const {die,bonus,total,target}=round.catchRoll;
-  return '<p class="roll-line roll-result">'+labels([['dice','Catch d6 ['+die+']'],...(bonus?[['power','+ '+bonus+' Great Ball']]:[]),['total','= '+total+' vs '+target+'+']])+'</p>'+outcome;
+  return '<p class="roll-line roll-result">'+infoBadge('dice','Catch Roll','['+die+']',{focusable:true})+
+   (bonus?' '+infoBadge('catch','Great Ball',signed(bonus),{focusable:true}):'')+' = '+total+' vs '+target+'+</p>'+outcome;
  }
  const sides=round.sides.map((result,index)=>{
-  const terms=result.blocked?[['condition',result.blocked]]:rollTerms(result).slice(0,-1);
-  if(!result.blocked)terms.push(['total','=']);
-  const checks=[
-   ...(result.checks??[]).map(check=>['condition',check.kind+' d6 '+check.die+' vs '+check.threshold+'+']),
-   ...(result.red!=null?[['red','Red d6 '+result.red]]:[])
-  ];
+  const terms=result.blocked?'<span class="roll-condition">'+escapeChip(result.blocked)+'</span>':rollMathSymbols(result,true)+' <span class="roll-total">=</span>';
+  const checks=(result.checks??[]).map(check=>'<span class="roll-condition">'+effectBadge(check.kind)+' '+
+   infoBadge('dice','Status check',check.die+' / '+check.threshold+'+',{
+    focusable:true,tip:check.kind+' check. Rolled '+check.die+' and needed '+check.threshold+' or higher.'
+   })+'</span>').join(' ')+(result.red!=null?' <span class="roll-red">'+infoBadge('dice','Red d6',result.red,{focusable:true})+'</span>':'');
   return '<div class="roll-side'+(index?' roll-opponent':'')+'">'+
    '<p class="roll-line roll-name">'+escapeChip((index?'Opponent':'You')+' · '+result.pokemon+' · '+result.name)+'</p>'+
-   '<div class="roll-equation"><p class="roll-line roll-terms"'+(result.blocked?'':' aria-label="'+escapeChip(rollBreakdown(result))+'"')+'>'+labels(terms)+'</p>'+
+   '<div class="roll-equation"><p class="roll-line roll-terms">'+terms+'</p>'+
    '<strong class="roll-total roll-score"'+(result.blocked?' aria-label="No attack roll"':'')+'>'+escapeChip(result.blocked?'—':result.score)+'</strong></div>'+
-   '<p class="roll-line roll-checks">'+labels(checks)+'</p></div>';
+   '<p class="roll-line roll-checks">'+checks+'</p></div>';
  });
  const [ally,opponent]=round.sides;
  if(!ally||!opponent)return '<div class="roll-clash">'+sides.join('')+'</div>'+outcome;
@@ -271,9 +287,11 @@ function roundSummary(round,animate=false){
   const {text,target,hit,supported,resolution}=effect;
   const detail=resolution??(!hit?'Threshold missed.':supported?'Threshold met.':target==null?'Reference only.':'Threshold met. Effect is preview-only.');
   const tip=(target==null?'':('Red d6 '+side.red+' against '+target+'+. '))+detail;
+  const resultIcon=target==null?'':infoBadge(hit?'confirm':'close',hit?'Threshold met':'Threshold missed','',{focusable:true,tip});
   return '<li tabindex="0" data-guide-tip="'+escapeChip(tip)+'">'+
    uiSymbol(index?'▶':'◀',(index?'Opponent':'You'),'roll-effect-side')+' '+
-   labels([['red',text,hit&&target!=null]])+' · '+escapeChip(detail)+'</li>';
+   moveEffectSymbols(text,true)+' <span class="'+(hit?'roll-check-passed':'roll-red')+'">'+resultIcon+'</span>'+
+   (hit?' · '+escapeChip(detail):'')+'</li>';
  })).join('');
  const events=(round.events??[]).map(message=>'<li>'+escapeChip(message)+'</li>').join('');
  return '<div class="roll-clash">'+sides[0]+indicator+sides[1]+'</div>'+outcome+
@@ -285,7 +303,9 @@ function renderRound(){
  get('last-round').innerHTML=round
   ?'<h3>Last battle roll</h3>'+roundSummary(round)+(round.sides.length?'<div class="round-grid">'+round.sides.map(result=>{
    const effects=result.effects.map(effect=>'<small>'+escapeChip(effect.text)+' · '+(effect.target===null&&!effect.supported?'reference':effect.hit?(effect.supported?'passed':'passed · preview'):'missed')+'</small>').join('<br>');
-   return '<div class="card round-card"><h3>'+escapeChip(result.pokemon)+' · '+escapeChip(result.name)+'</h3><p>'+escapeChip(rollBreakdown(result))+'</p><p class="red-die">Red d6 · '+escapeChip(result.red??'—')+'</p>'+effects+'</div>';
+   return '<div class="card round-card"><h3>'+escapeChip(result.pokemon)+' · '+escapeChip(result.name)+'</h3><p>'+
+    (result.blocked?escapeChip(result.blocked):rollMathSymbols(result,true)+' = '+escapeChip(result.score))+'</p>'+
+    (result.red==null?'':'<p class="red-die">'+infoBadge('dice','Red d6',result.red,{focusable:true})+'</p>')+effects+'</div>';
   }).join('')+'</div>':'')
   :'';
 }

@@ -15,7 +15,7 @@
  <div class="guide-header"><h2 id="guide-title" data-ui-icon="guide">Guide</h2><nav aria-label="Guide sections"><a href="#guide-icons">Icon key</a><a href="#guide-anatomy">Chip and card anatomy</a><a href="#guide-reference">Terminology reference</a></nav></div>
  <div class="guide-topics">
   <section><h3>Rooms and trainers</h3><p>Choose Play solo or share your Room Code with friends. A room runs solo whenever only one trainer is connected. Play continues as trainers join or leave. Each trainer has separate progress. Download a Room Save to resume later. Use Challenge to invite another connected trainer and AFK when you step away.</p></section>
-  <section><h3>Movement and map spaces</h3><p>Roll movement, then hover or focus a reachable space to preview the route. Click to travel there. You can stop early after moving at least one space. A Portal can take you to another layer with your remaining movement. Stop Movement ends travel on arrival.</p></section>
+  <section><h3>Movement and map spaces</h3><p>Scroll the mouse wheel over the map to zoom. Roll movement, then hover or focus a reachable space to preview the route. Click to travel there. You can stop early after moving at least one space. A Portal can take you to another layer with your remaining movement. Stop Movement ends travel on arrival.</p></section>
   <section><h3>Encounters</h3><p>During a Wild Encounter, use a Catch Roll or Great Ball before or during a fight. A failed throw ends the encounter. Preview Trainer, Rocket Grunt, Special Trainer, Gym, and Rival lineups before fighting. Follow the instructions on a Special Event and mark it resolved.</p></section>
   <section><h3>Combat</h3><p>Compare move dice, Power, Level, and type modifiers before choosing a move. The higher Attack Roll takes 1 HP off the opponent. Ties deal no attack damage. The Red d6 checks move effects separately. Some effects appear as previews in the Log. Send out another party member when the active Pokémon faints.</p></section>
   <section><h3>Statuses and effects</h3><p>A Pokémon can have only one Status at a time. Independent Effects can coexist with it. For example, Burn reduces your attack roll, Poison drains HP every second turn, and Trap can affect a Pokémon that already has either status.</p></section>
@@ -46,6 +46,13 @@
   <div><dt data-ui-icon="stop" aria-label="Filled square"></dt><dd>Stop moving</dd></div>
   <div><dt data-ui-icon="box" aria-label="Outlined square"></dt><dd>Pokémon Box</dd></div>
   <div><dt data-ui-icon="shop" aria-label="Currency symbol"></dt><dd>Shop</dd></div>
+  <div><dt data-ui-icon="dice" aria-label="Die"></dt><dd>Move dice</dd></div>
+  <div><dt data-ui-icon="dice" class="roll-red" aria-label="Red die"></dt><dd>Red d6</dd></div>
+  <div><dt data-ui-icon="power" aria-label="Burst"></dt><dd>Power</dd></div>
+  <div><dt data-ui-icon="level" aria-label="Upward triangle"></dt><dd>Level</dd></div>
+  <div><dt data-ui-icon="type-modifier" aria-label="Open diamond"></dt><dd>Type modifier</dd></div>
+  <div><dt data-ui-icon="ev" aria-label="Mu"></dt><dd>EV</dd></div>
+  <div><dt data-ui-icon="roll-range" aria-label="Double-headed arrow"></dt><dd>Roll Range</dd></div>
  </dl>
  <h2 id="guide-anatomy">Chip and card anatomy</h2>
  <p>Select a number on the artwork to jump to its explanation.</p>
@@ -116,7 +123,7 @@
    <h3>Movement and map</h3>
    <dl>
     <dt>Movement</dt><dd>Roll one six-sided die for your travel budget. Each connected space costs one point.</dd>
-    <dt>One-way road</dt><dd>A road you can only travel in the direction of its arrow.</dd>
+    <dt data-symbol="›">One-way road</dt><dd>Amber chevrons point in the only direction you can travel.</dd>
     <dt data-symbol="↕" data-aliases="portals">Portal</dt><dd>A link to another map tile, including tiles on another layer. Using it mid-move preserves your remaining movement.</dd>
     <dt data-aliases="layers">Layer</dt><dd>A separate map area, such as a dungeon. Portals can connect different layers.</dd>
     <dt>Stop Movement</dt><dd>A map setting that ends movement automatically when you reach that space.</dd>
@@ -134,16 +141,16 @@
    <h3>Combat</h3>
    <dl>
     <dt>Attack Roll</dt><dd>The sum of your move dice, Power, Level, type modifier, and any active penalty. The higher score wins the exchange.</dd>
-    <dt>Move dice</dt><dd>Dice used to score an attack. For example, 2D6 means roll two six-sided dice and add them.</dd>
-    <dt data-icon="power">Power</dt><dd>The move’s listed number added to its dice before Level, type modifiers, and penalties.</dd>
-    <dt>Level</dt><dd>The Pokémon’s current level, added to its Attack Roll.</dd>
-    <dt data-aliases="type modifiers|type mod">Type modifier</dt><dd>The matchup adjustment from the workbook. The move type is compared against both of the target’s types.</dd>
+    <dt data-ui-icon="dice">Move dice</dt><dd>Dice used to score an attack. For example, 2D6 means roll two six-sided dice and add them.</dd>
+    <dt data-ui-icon="power">Power</dt><dd>The move’s listed number added to its dice before Level, type modifiers, and penalties.</dd>
+    <dt data-ui-icon="level">Level</dt><dd>The Pokémon’s current level, added to its Attack Roll.</dd>
+    <dt data-ui-icon="type-modifier" data-aliases="type modifiers|type mod">Type modifier</dt><dd>The matchup adjustment from the workbook. The move type is compared against both of the target’s types.</dd>
     <dt data-icon="type-poison" data-aliases="poison-type">Poison type</dt><dd>A type on a Pokémon or move. It affects matchups. A Poison-type move can inflict Poison status when the move lists Poison and meets its requirements.</dd>
-    <dt>Red d6</dt><dd>A separate six-sided die used to check numbered move effects. It is not added to the Attack Roll. A checkmark means the die met that effect’s threshold.</dd>
+    <dt data-ui-icon="dice" class="roll-red">Red d6</dt><dd>A separate six-sided die used to check numbered move effects. It is not added to the Attack Roll. ✓ means the die met the threshold. × means it missed.</dd>
     <dt data-aliases="catch target">Threshold</dt><dd>The minimum roll required for an effect or catch. A 5+ threshold passes on 5 or 6 on a d6.</dd>
     <dt data-symbol="♥">HP</dt><dd>Hit points. Pokémon have up to 3 HP and faint at 0. Completing a fight heals your party.</dd>
-    <dt data-ui-icon="ev">EV</dt><dd>Expected value. The average Attack Roll after Level and active penalties. The Team tab uses a neutral target. Combat tooltips include the current target’s type modifier.</dd>
-    <dt data-ui-icon="roll-range" data-aliases="damage range">Roll Range</dt><dd>The lowest and highest possible Attack Roll. The Team tab uses a neutral target, and combat tooltips include the current matchup. Red d6 checks are separate. A winning attack normally deals 1 HP.</dd>
+    <dt data-ui-icon="ev">EV</dt><dd>Expected value. The average Attack Roll after Level and active penalties. The Team tab uses a neutral target. Battle move rows and tooltips include the current target’s type modifier.</dd>
+    <dt data-ui-icon="roll-range" data-aliases="damage range">Roll Range</dt><dd>The lowest and highest possible Attack Roll. The Team tab uses a neutral target. Battle move rows and tooltips include the current matchup. Red d6 checks are separate. A winning attack normally deals 1 HP.</dd>
     <dt>Catch Roll</dt><dd>Roll a d6 and meet or exceed the wild Pokémon’s catch target. A failed throw ends the encounter.</dd>
     <dt>Great Ball</dt><dd>Adds 2 to your Catch Roll and is spent when you throw it.</dd>
     <dt>Potion</dt><dd>Restores 1 HP to the active Pokémon.</dd>

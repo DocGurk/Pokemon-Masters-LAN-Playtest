@@ -115,21 +115,26 @@ function battleActionAnchor(){
 function combatMoveDetails(name,member,target){
  const stats=moveRollStats(member,name,target);
  if(!stats)return null;
- const {power,dice,effects,burn,matchup}=stats;
- return {...stats,detail:dice+' '+signed(power)+' power '+signed(member.level)+' level '+signed(matchup)+' type modifier'+
-  (burn?' · − 1 Burn':'')+(effects.length?' · '+effects.join(', '):'')};
+ return {...stats,level:member.level,mod:stats.matchup};
+}
+function combatMoveBreakdown(stats,focusable=false){
+ const effects=stats.effects.map(text=>moveEffectSymbols(text,focusable)).join(' ');
+ return '<small class="combat-move-detail">'+rollMathSymbols(stats,focusable)+
+  (effects?' <span class="combat-move-effects">'+effects+'</span>':'')+'</small>';
 }
 function setCombatMoveTooltip(element,{expected,minimum,maximum}){
  element.dataset.guideTip='Attack roll against the current target';
  element.dataset.rollEv=expected;
  element.dataset.rollRange=minimum+'–'+maximum;
 }
-function combatMoveLabel(name,type){
- return '<span class="combat-move-label">'+chipIcon('type-'+iconKey(type),type)+escapeChip(name)+'</span>';
+function combatMoveLabel(name,{type,expected,minimum,maximum},focusable=false){
+ return '<span class="combat-move-head"><span class="combat-move-label">'+
+  chipIcon('type-'+iconKey(type),type)+escapeChip(name)+'</span>'+
+  '<span class="combat-move-stats">'+infoBadge('ev','EV',expected,{focusable})+' '+
+  infoBadge('roll-range','Roll Range',minimum+'–'+maximum,{focusable})+'</span></span>';
 }
-function chipBattleMoves(side,member,target,buttons=[]){
+function battleMoves(member,target,{player=false,buttons=[]}={}){
  const panel=document.createElement('section');
- const player=side.classList.contains('ally');
  panel.className='chip-moves-panel'+(player?' player-moves':' opponent-moves');
  const title=document.createElement('h4');
  title.textContent=player?'Your moves':'Opponent moves';
@@ -150,13 +155,13 @@ function chipBattleMoves(side,member,target,buttons=[]){
    row.tabIndex=0;
    setCombatMoveTooltip(row,info);
    row.style.setProperty('--move-type',typeColors[info.type]??'#e5ddcb');
-   row.innerHTML=combatMoveLabel(name,info.type)+'<small>'+escapeChip(info.detail)+'</small>';
+   row.innerHTML=combatMoveLabel(name,info,true)+combatMoveBreakdown(info,true);
    list.append(row);
   }
  }
  if(!list.children.length)return;
  panel.append(title,list);
- side.querySelector('.battle-side-content').append(panel);
+ return panel;
 }
 function openTrainerPreview(encounter,challenge){
  const lineup=trainerLineup(encounter);
@@ -232,7 +237,7 @@ function renderEncounter(){
    const {type}=moveStats;
    button.classList.add('combat-move');
    button.style.setProperty('--move-type',typeColors[type]??'#e5ddcb');
-   button.innerHTML=combatMoveLabel(label,type);
+   button.innerHTML=combatMoveLabel(label,moveStats)+combatMoveBreakdown(moveStats);
    setCombatMoveTooltip(button,moveStats);
   }
   if(detail){const hint=document.createElement('small');hint.textContent=detail;button.append(hint)}
@@ -374,7 +379,7 @@ function renderEncounter(){
    trainerMatchup(location,ally,enemy,state.enemy.length))+'<h3>Choose a move</h3>';
   for(const name of ally.moves){
    const info=combatMoveDetails(name,ally,enemy);
-   if(info)action(name,()=>duel(name),{moveStats:info,detail:info.detail});
+   if(info)action(name,()=>duel(name),{moveStats:info});
   }
   if(kind==='wild'){
    if(enemy.catchTarget!==null){
@@ -421,15 +426,23 @@ function renderEncounter(){
   const rollPanel=scene.querySelector('.combat-roll'),actions=get('actions');
   if(rollPanel)controls.append(rollPanel);
   controls.append(body,actions);
+  const active=team[state.active],enemy=state.enemy[0]??state.wild;
+  const opponentMoves=battleMoves(enemy,active);
   if(!opponent.querySelector('.compiled-trainer-card')){
    layout.classList.add('chip-duel');
-   const active=team[state.active],enemy=state.enemy[0]??state.wild;
    const moveButtons=[...actions.querySelectorAll('button.combat-move')];
    if(moveButtons.length)body.querySelector('h3')?.remove();
-   chipBattleMoves(ally,active,enemy,moveButtons);
-   chipBattleMoves(opponent,enemy,active);
+   const playerMoves=battleMoves(active,enemy,{player:true,buttons:moveButtons});
+   if(playerMoves)ally.querySelector('.battle-side-content').append(playerMoves);
+   if(opponentMoves)opponent.querySelector('.battle-side-content').append(opponentMoves);
    layout.append(ally,opponent,controls);
-  }else layout.append(ally,controls,opponent);
+  }else{
+   const opponentColumn=document.createElement('div');
+   opponentColumn.className='battle-opponent-column';
+   opponentColumn.append(opponent);
+   if(opponentMoves)opponentColumn.append(opponentMoves);
+   layout.append(ally,controls,opponentColumn);
+  }
   scene.append(layout);
  }
 }

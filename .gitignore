@@ -19,5 +19,8 @@ __pycache__/
 
 # Local production deployment helper
 /deploy-prod.ps1
+/Deploy-Production.bat
+
+/scripts-conn/*
 
 /gimp/*
