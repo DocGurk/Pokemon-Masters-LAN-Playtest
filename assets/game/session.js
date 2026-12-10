@@ -29,6 +29,16 @@ function restoreTrainer(snapshot){
   trainer.box.push(...trainer.team.splice(partyLimit));
  }
  if(trainer.phase==='choose'&&trainer.team.length)trainer.phase='ready';
+ const result=trainer.battleResult;
+ const lastBoxIndex=trainer.box.length-1;
+ const lastBoxMember=trainer.box[lastBoxIndex];
+ if(trainer.phase==='battle-result'&&result?.view==='wild'&&result.caughtBoxIndex===undefined&&
+  trainer.team.length===partyLimit&&lastBoxMember&&trainer.wild?.name===lastBoxMember.name&&
+  trainer.lastRound?.catchRoll&&trainer.lastRound.outcome==='Caught '+lastBoxMember.name+'.'&&
+  /^(Catch roll|Great Ball) · /.test(result.message)&&
+  result.message.endsWith(' · '+lastBoxMember.name+' was sent to the Pokémon Box.')){
+  trainer.battleResult={...result,caughtBoxIndex:lastBoxIndex};
+ }
  if(trainer.phase==='fight'&&locations[trainer.location]?.kind==='wild'){
   trainer.wild=trainer.enemy[0];
   trainer.revealedWild.set(trainer.location,trainer.wild);

@@ -165,12 +165,20 @@ function arrive(){
  if(gameView==='wild')scrollToGameTabs();
 }
 const mapSize=[2048,1448];
+let imageSizedLayers=new Set();
+function mapDisplaySize(layer,art){
+ const [width,height]=mapSize;
+ if(!imageSizedLayers.has(layer)||art.hidden||!art.complete||!art.naturalWidth)return mapSize;
+ const fit=Math.min(1,width/art.naturalWidth,height/art.naturalHeight);
+ return [art.naturalWidth*fit,art.naturalHeight*fit];
+}
 function validateMap(value){
  const kinds=['camp','wild','event','trainer','town','gym','goal','portal','rival','rocket-grunt','special-trainer','special','special-event'];
  const inMap=point=>Array.isArray(point)&&point.length===2&&point.every((coordinate,index)=>Number.isInteger(coordinate)&&coordinate>=0&&coordinate<=mapSize[index]);
  const keysOfRoad=([a,b])=>[a,b].sort().join(':');
  if(value?.version!==1||JSON.stringify(value.size)!==JSON.stringify(mapSize)||!value.locations||Array.isArray(value.locations)||typeof value.locations!=='object'||!Array.isArray(value.roads)||!value.bends||Array.isArray(value.bends)||typeof value.bends!=='object')throw Error('Choose a version 1 layout for this map.');
  if(value.layerMaps!==undefined&&(!value.layerMaps||typeof value.layerMaps!=='object'||Array.isArray(value.layerMaps)||Object.entries(value.layerMaps).some(([name,file])=>!name.trim()||Object.hasOwn(Object.prototype,name)||typeof file!=='string'||!/^[^/\\]+\.(?:png|jpe?g|webp|gif|avif|bmp)$/i.test(file))))throw Error('Invalid map images in layout.');
+ if(value.imageSizedLayers!==undefined&&(!Array.isArray(value.imageSizedLayers)||value.imageSizedLayers.some(name=>typeof name!=='string'||!name.trim())))throw Error('Invalid image-sized layers in layout.');
  for(const [id,node] of Object.entries(value.locations)){
   if(!/^[a-z][a-z0-9-]*$/.test(id)||Object.hasOwn(Object.prototype,id)||!kinds.includes(node?.kind)||!inMap(node.point)||typeof node.label!=='string'||!node.label.trim()||(node.name!==undefined&&typeof node.name!=='string'))throw Error('Invalid node '+id+'.');
   if(node.layer!==undefined&&(typeof node.layer!=='string'||!node.layer.trim()))throw Error('Invalid map layer on '+id+'.');
@@ -207,6 +215,7 @@ function validateMap(value){
 
 function applyMap(layout){
  validateMap(layout);
+ imageSizedLayers=new Set(layout.imageSizedLayers??[]);
  for(const [target,source] of [[locations,layout.locations],[routeBends,layout.bends],[layerMaps,layout.layerMaps??{}]]){
   for(const key of Object.keys(target))delete target[key];
   Object.assign(target,source);
@@ -235,7 +244,6 @@ function renderMap(){
  const y=value=>value/height*100+'%';
  get('map-viewport').classList.toggle('overview',fullMap);
  board.classList.toggle('full',fullMap);
- board.style.aspectRatio=width+'/'+height;
  const toggle=get('map-toggle');
  toggle.textContent=fullMap?'Scrollable map':'Fit full map';
  toggle.setAttribute('aria-pressed',String(fullMap));
@@ -249,10 +257,8 @@ function renderMap(){
   art.dataset.source=source;
   art.hidden=!source;
   art.onload=()=>{
-   const fit=layer==='Overworld'?1:Math.min(1,width/art.naturalWidth,height/art.naturalHeight);
-   const w=layer==='Overworld'?100:art.naturalWidth*fit/width*100;
-   const h=layer==='Overworld'?100:art.naturalHeight*fit/height*100;
-   Object.assign(art.style,{width:w+'%',height:h+'%',left:(100-w)/2+'%',top:(100-h)/2+'%'});
+   renderMap();
+   revealTrainer(true);
   };
   art.onerror=()=>{
    art.onerror=null;
@@ -265,6 +271,9 @@ function renderMap(){
   if(source)art.src=source;
   else art.removeAttribute('src');
  }
+ const [displayWidth,displayHeight]=mapDisplaySize(layer,art);
+ board.style.setProperty('--map-native-width',displayWidth+'px');
+ board.style.setProperty('--map-aspect',displayWidth/displayHeight);
  board.classList.toggle('dungeon-layer',art.hidden);
  board.replaceChildren(art);
  const currentExits=exits(state.location);
@@ -282,12 +291,12 @@ function renderMap(){
   const route=[locations[start].point,...(routeBends[[from,to].sort().join(':')]||[]),locations[end].point];
   for(let i=1;i<route.length;i++){
    const [startX,startY]=route[i-1],[endX,endY]=route[i];
-   const dx=endX-startX,dy=endY-startY;
+   const dx=(endX-startX)*displayWidth/width,dy=(endY-startY)*displayHeight/height;
    const road=document.createElement('span');
    road.className='map-link'+(badgePoints()<minimum?' locked':'')+(oneWay?' one-way':'');
    road.style.left=x(startX);
    road.style.top=y(startY);
-   road.style.width=Math.hypot(dx,dy)/width*100+'%';
+   road.style.width=Math.hypot(dx,dy)/displayWidth*100+'%';
    road.style.transform='translateY(-50%) rotate('+Math.atan2(dy,dx)+'rad)';
    road.setAttribute('aria-hidden','true');
    if(oneWay){
@@ -374,15 +383,16 @@ mapViewport.addEventListener('wheel',event=>{
  event.preventDefault();
  const board=get('board'), bounds=board.getBoundingClientRect();
  if(!bounds.width||!bounds.height)return;
- const fitWidth=Math.min(mapViewport.clientWidth,mapViewport.clientHeight*mapSize[0]/mapSize[1]);
- const next=Math.min(Math.max(mapSize[0]*4,fitWidth),bounds.width*(event.deltaY<0?1.14:1/1.14));
+ const nativeWidth=parseFloat(board.style.getPropertyValue('--map-native-width'))||mapSize[0];
+ const fitWidth=Math.min(mapViewport.clientWidth,mapViewport.clientHeight*bounds.width/bounds.height);
+ const next=Math.min(Math.max(nativeWidth*4,fitWidth),bounds.width*(event.deltaY<0?1.14:1/1.14));
  if(next<=fitWidth){
   if(!fullMap){fullMap=true;renderMap()}
   return;
  }
  const x=(event.clientX-bounds.left)/bounds.width;
  const y=(event.clientY-bounds.top)/bounds.height;
- board.style.setProperty('--map-width',next+'px');
+ board.style.setProperty('--map-zoom',next/nativeWidth);
  if(fullMap){fullMap=false;renderMap()}
  const updated=board.getBoundingClientRect();
  mapViewport.scrollLeft+=updated.left+x*updated.width-event.clientX;
