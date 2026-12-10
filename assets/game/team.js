@@ -52,26 +52,49 @@ function openBox(){
  get('facility-title').dataset.uiIcon='box';
  openFacility('Pokémon Box',(text,button,content,refresh)=>{
   const {team,box}=state;
-  function memberRow(member,action,key){
-   const row=document.createElement('div');
-   row.className='box-member';
+  function memberCard(grid,member,action,key,active=false){
+   const card=document.createElement('article');
+   card.className='card box-member';
+   card.classList.toggle('box-active',active);
    const favorite=favoriteButton(member,()=>{
     render();
     refresh();
     (get(key)??get('box-favorites-only')).focus();
    });
    favorite.id=key;
-   row.append(action,favorite);
-   content.append(row);
+   const art=document.createElement('div');
+   art.className='box-chip';
+   art.innerHTML=compiledChip(member);
+   const name=document.createElement('h4');
+   name.textContent=member.name;
+   const detail=document.createElement('small');
+   detail.textContent='Lv. '+member.level+(active?' · Active':'');
+   const controls=document.createElement('div');
+   controls.className='box-card-actions';
+   controls.append(action,favorite);
+   card.append(art,name,detail);
+   if(!member.hp){
+    const fainted=document.createElement('span');
+    fainted.className='box-fainted';
+    fainted.dataset.uiIcon='close';
+    fainted.textContent='Fainted';
+    card.append(fainted);
+   }
+   card.append(controls);
+   grid.append(card);
   }
   text('h3','Party · '+team.length+'/'+partyLimit);
+  const partyGrid=document.createElement('div');
+  partyGrid.className='box-grid box-party-grid';
+  content.append(partyGrid);
   for(const [index,member] of team.entries()){
-   const deposit=button('Deposit '+member.name+' · Lv. '+member.level,()=>{
+   const deposit=button('Deposit',()=>{
     box.push(...team.splice(index,1));
     if(index===state.active)state.active=0;
     else if(index<state.active)state.active--;
    },team.length<=1,'download');
-   memberRow(member,deposit,'box-party-favorite-'+index);
+   deposit.setAttribute('aria-label','Deposit '+member.name);
+   memberCard(partyGrid,member,deposit,'box-party-favorite-'+index,index===state.active);
   }
   text('h3','Box · '+box.length+' stored');
   const filter=document.createElement('label');
@@ -91,10 +114,14 @@ function openBox(){
   stored.sort(([,a],[,b])=>Number(Boolean(b.favorite))-Number(Boolean(a.favorite)));
   if(!stored.length)text('p',favoritesOnly?'No favorites in the Box.':'The Box is empty.');
   else if(team.length===partyLimit)text('p','Deposit a Pokémon to make room.');
+  const boxGrid=document.createElement('div');
+  boxGrid.className='box-grid';
+  if(stored.length)content.append(boxGrid);
   for(const [index,member] of stored){
-   const withdraw=button('Withdraw '+member.name+' · Lv. '+member.level,
+   const withdraw=button('Withdraw',
     ()=>team.push(...box.splice(index,1)),team.length>=partyLimit,'upload');
-   memberRow(member,withdraw,'box-stored-favorite-'+index);
+   withdraw.setAttribute('aria-label','Withdraw '+member.name);
+   memberCard(boxGrid,member,withdraw,'box-stored-favorite-'+index);
   }
  });
 }

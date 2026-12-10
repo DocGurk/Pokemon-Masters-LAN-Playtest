@@ -248,9 +248,20 @@
 button.favorite-toggle{padding-inline:.6rem;margin-inline-start:.35rem}
 .favorite-toggle::before{margin-inline-end:0}
 .favorite-toggle[aria-pressed=true]{color:#ffe393;border-color:#bca16c}
-.box-member{display:inline-flex;align-items:stretch}
-.box-member button:first-child{min-width:0}
-#facility-content:has(.box-filter)>:is(h3,p,.box-filter){flex-basis:100%}
+.panel#facility:has(.box-grid){width:min(1120px,95vw);max-height:90dvh;overflow:auto;color:#f5efdf}
+#facility-content:has(.box-grid){display:grid;gap:12px}
+.box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,152px),1fr));gap:10px}
+.box-party-grid{grid-auto-flow:column;grid-auto-columns:minmax(152px,1fr);grid-template-columns:none;overflow-x:auto;padding:3px}
+.box-member{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:10px}
+.box-member.box-active{border-color:#bca16c}
+.box-chip{width:100%;aspect-ratio:1}
+.box-chip .compiled-chip-image{height:100%}
+.box-member h4{margin:0;overflow-wrap:anywhere}
+.box-fainted{color:#ffb5ad;font-size:.8rem}
+.box-card-actions{display:flex;gap:4px;margin-top:auto;padding-top:6px}
+.box-card-actions button{padding:6px;font-size:.82rem}
+.box-card-actions button:first-child{flex:1}
+.box-card-actions .favorite-toggle{margin-inline-start:0}
 .box-filter{display:flex;align-items:center;gap:.45rem}
 #party-picker{color:#f5efdf;width:min(460px,94vw);max-height:88dvh;overflow:auto}
 #party-picker::backdrop{background:#0009}
