@@ -29,6 +29,7 @@ function trainerLineup(location){
  const team=typeof location.team==='number'?['Generic Trainers / Pink / Bugcatcher','Gym Leaders / Gym Leaders / Falkner'][location.team]:location.team;
  return trainerCatalog.get(team);
 }
+const trainerLineupKey=card=>[card.sheet,card.category,card.trainer].join(' / ');
 function trainerPool(kind,color){
  const sheet=kind==='trainer'?'Generic Trainers':kind==='rocket-grunt'?'Evil Team':'VIP Trainers';
  return [...trainerCatalog].filter(([,lineup])=>{
@@ -104,7 +105,7 @@ function loadCompiledCatalog(chips,trainers){
  const lineups=new Map();
  for(const card of Object.values(trainers)){
   if(!card.moves.some(entry=>validMove(entry)||move(entry.name)))continue;
-  const key=[card.sheet,card.category,card.trainer].join(' / ');
+  const key=trainerLineupKey(card);
   if(!lineups.has(key))lineups.set(key,new Map());
   const slots=lineups.get(key);
   if(!slots.has(card.slot))slots.set(card.slot,card);

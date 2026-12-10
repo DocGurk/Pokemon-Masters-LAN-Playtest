@@ -65,6 +65,7 @@ function replacePartyWithCatch(partyIndex){
 function continueBattleResult(){
  const caught=pendingCatch();
  if(caught){
+  recordPokemon(wild,true);
   state.result=caught.name+' stayed in the Pokémon Box.';
   note(state.result);
  }
@@ -122,8 +123,10 @@ function levelUp(member){
  if(!requirement||!target||!data.pokemon[target.pokemonKey]||form.evolution.split(/\s{2,}/,1)[0].includes('/')||
   member.level<form.level+Number(requirement[1]))return;
  const previous=member.name;
+ recordPokemon(member,true);
  const {name,formId,type,secondary,moves,catchTarget}=creature(target.pokemonKey,member.level);
  Object.assign(member,{name,formId,type,secondary,moves,catchTarget});
+ recordPokemon(member,true);
  reportGrowth(member,'evolved',previous+' evolved into '+name+'!');
 }
 function gainKnockoutXP(winner,opponent){

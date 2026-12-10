@@ -50,7 +50,7 @@
 .road-chevron{position:absolute;top:50%;width:11px;height:11px;border:solid currentColor;border-width:3px 3px 0 0;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(1px -1px 1px #111b18)}
 .kanto-board.full .road-chevron{width:7px;height:7px;border-width:2px 2px 0 0}
 .kanto-board.dungeon-layer{background-color:#192320;background-image:linear-gradient(#344940 1px,transparent 1px),linear-gradient(90deg,#344940 1px,transparent 1px);background-size:3.125% 4.42%}.map-art[hidden]{display:none}
-#inventory{color:#f5efdf;min-width:min(360px,90vw);border:1px solid #53746a}#inventory::backdrop{background:#0009}#inventory-items div{display:flex;justify-content:space-between;padding:8px 0}.battle-map-alert{border:2px solid #f48e70;background:#4f2524;color:#fff4e8;padding:10px;border-radius:10px;margin:10px 0}.battle-map-alert[hidden]{display:none}.kanto-board .map-node.battling{outline:3px solid #ff846a;outline-offset:3px}.condition{color:#ffcb98;display:block}.party-entry{min-width:0}.party-entry button{margin-top:5px}
+.battle-map-alert{border:2px solid #f48e70;background:#4f2524;color:#fff4e8;padding:10px;border-radius:10px;margin:10px 0}.battle-map-alert[hidden]{display:none}.kanto-board .map-node.battling{outline:3px solid #ff846a;outline-offset:3px}.condition{color:#ffcb98;display:block}.party-entry{min-width:0}.party-entry button{margin-top:5px}
 .party{display:grid;gap:10px}
 .party .monster-status{width:100%;min-width:0}
 .party-card-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,25%);gap:10px;align-items:start;margin-bottom:8px}
@@ -174,6 +174,28 @@
 }
 
 .game-views{flex-wrap:wrap}
+.inventory-header{flex-wrap:wrap}
+#inventory-items{display:grid;gap:18px;margin-top:16px}
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:8px;list-style:none;padding:0;margin:6px 0 0}
+.inventory-grid .card{margin:0;min-width:0}
+.inventory-grid strong{overflow-wrap:anywhere}
+.inventory-grid small{display:block;margin-top:6px}
+.inventory-count{white-space:nowrap;color:#f5ce83;font-weight:700;font-variant-numeric:tabular-nums}
+.dex-paging{flex-wrap:wrap}
+.dex-filters{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;margin-top:12px}
+.dex-filters label{display:grid;gap:4px;max-width:100%;font-size:.85rem}
+.dex-filters :is(input,select){max-width:100%;padding:8px 10px;border:1px solid #536a54;border-radius:8px;background:#111b18;color:#f5efdf;font:inherit}
+.dex-filters button{padding:8px 10px;font-size:.85rem}
+.dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;list-style:none;padding:0;margin:12px 0}
+.dex-grid .card{margin:0;display:grid;align-content:start;gap:5px;min-width:0}
+.dex-art{height:142px}
+.dex-art img{display:block;width:100%;height:100%;object-fit:contain}
+.dex-types{display:flex;align-items:center;gap:4px}
+.dex-types .chip-icon{width:1.15rem;height:1.15rem}
+.dex-tier{display:inline-flex;align-items:center;gap:.35em}
+.dex-tier>span{width:.65em;height:.65em;border-radius:50%;background:var(--tier-color)}
+.dex-lineup{margin:4px 0 0;padding-inline-start:1.25rem;font-size:.86rem}
+.dex-paging p{text-align:center}
 #log-tab{margin-inline-start:auto}
 .guide-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .guide-header a,.guide-return{color:#f5ce83}
@@ -260,7 +282,7 @@ button.favorite-toggle{padding-inline:.6rem;margin-inline-start:.35rem}
 .box-party-grid{grid-auto-flow:column;grid-auto-columns:minmax(152px,1fr);grid-template-columns:none;overflow-x:auto;padding:3px}
 .box-member{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:10px}
 .box-member.box-active{border-color:#bca16c}
-.box-chip{width:100%;aspect-ratio:1}
+.box-chip{width:min(100%,112px);aspect-ratio:1;margin-inline:auto}
 .box-chip .compiled-chip-image{height:100%}
 .box-member h4{margin:0;overflow-wrap:anywhere}
 .box-fainted{color:#ffb5ad;font-size:.8rem}

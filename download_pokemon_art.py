@@ -176,7 +176,8 @@ MOVE_TEXT_COLORS = TYPE_COLORS | {
 
 BORDERS = {
     "Pink": "#ea829b", "Green": "#73b78a", "Blue": "#6486ed",
-    "Yellow": "#ebc558", "Red": "#e55d65", "Mega": "#b799ed", "Legendary": "#e1bd6b",
+    "Yellow": "#ebc558", "Red": "#e55d65", "Purple": "#a477cd", "Orange": "#e89840",
+    "Mega": "#b799ed", "Legendary": "#e1bd6b",
 }
 
 

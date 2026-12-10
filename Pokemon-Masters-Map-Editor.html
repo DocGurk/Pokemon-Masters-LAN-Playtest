@@ -108,6 +108,7 @@ aside [role="tabpanel"]{padding:10px}
 </aside>
 </main>
 <div id="context-menu" class="context-menu" role="group" aria-label="Map actions" hidden></div>
+<script src="assets/game/tiers.js?v=20261210-21"></script>
 <script>
 'use strict';
 const baseLayout={"version":1,"size":[2048,1448],"locations":{"camp":{"name":"Pallet Town","label":"Starter camp","kind":"camp","point":[491,943]},"meadow":{"label":"Wild encounter","kind":"wild","point":[507,856],"pool":["Pidgey","Caterpie"]},"creek":{"label":"Wild encounter","kind":"wild","point":[492,786],"pool":["Pidgey","Weedle"]},"town":{"name":"Viridian City","label":"Pokémon Center","kind":"town","point":[511,686]},"route2":{"label":"Wild encounter","kind":"wild","point":[483,578],"pool":["Pidgey","Caterpie","Weedle"]},"woods":{"label":"Event draw","kind":"event","point":[534,527]},"crossing":{"label":"Bugcatcher","kind":"trainer","point":[545,464],"team":0},"forest":{"label":"Wild encounter","kind":"wild","point":[529,404],"pool":["Caterpie","Weedle","Pidgey"]},"pewter":{"name":"Pewter City","label":"Pokémon Center","kind":"town","point":[512,318]},"gym":{"label":"Falkner · Pewter Gym","kind":"gym","point":[490,257],"team":1},"route3":{"label":"Wild encounter","kind":"wild","point":[622,309],"pool":["Pidgey","Weedle"]},"hollow":{"label":"Event draw","kind":"event","point":[720,309]},"foothills":{"label":"Wild encounter","kind":"wild","point":[823,298],"pool":["Pidgey","Caterpie"]},"moon":{"name":"Mt. Moon","label":"Mt. Moon entrance","kind":"goal","point":[869,235]}},"roads":[["camp","meadow"],["meadow","creek"],["creek","town"],["town","route2"],["route2","woods"],["woods","crossing"],["crossing","forest"],["forest","pewter"],["pewter","gym"],["pewter","route3"],["route3","hollow"],["hollow","foothills"],["foothills","moon"]],"bends":{}};
@@ -118,14 +119,13 @@ const $=id=>document.getElementById(id);
 const viewport=$('viewport'),stage=$('stage'),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const kinds={portal:'#c2aaff',camp:'#edcc86',wild:'#eca4b8',event:'#a9ce8d',special:'#ebbbff','special-event':'#a9ce8d',trainer:'#ffc578','rocket-grunt':'#de8181','special-trainer':'#ffc578',town:'#a5d6d3',gym:'#9cbaf0',goal:'#edcc86',rival:'#ffc578'};
 const nodeMarkers={camp:'⌂',town:'✚',goal:'⚑',wild:'W',trainer:'T','rocket-grunt':'G','special-trainer':'★',event:'E',special:'✦','special-event':'!',gym:'◆',portal:'↕',rival:'R'};
-const poolColors={"Pink": "#ea829b", "Green": "#73b78a", "Blue": "#6486ed", "Yellow": "#ebc558", "Red": "#e55d65", "Mega": "#b799ed", "Legendary": "#e1bd6b"};
+const poolColors=tierColors;
 const poolRoster={"Pink": ["Bulbasaur", "Charmander", "Squirtle", "Caterpie", "Weedle", "Pidgey"], "Green": [], "Blue": ["Pidgeotto"], "Yellow": [], "Red": [], "Mega": [], "Legendary": []};
 const required={camp:'camp',gym:'gym',pewter:'town',route3:'wild',moon:'goal'};
 const descriptions={portal:'Dungeon portal',camp:'Starter camp',wild:'Wild encounter',event:'Event draw',special:'Special','special-event':'Special event',trainer:'Trainer encounter','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',town:'Pokémon Center',gym:'Gym battle',goal:'Destination',rival:'Rival battle'};
 const nodeTypeLabels={wild:'Pokémon encounter',trainer:'Trainer battle','rocket-grunt':'Rocket Grunt','special-trainer':'Special Trainer',special:'Special','special-event':'Special Event',rival:'Rival Battle'};
 const nodeTypeOptions=[...Object.keys(kinds).map(kind=>[kind,nodeTypeLabels[kind]??kind]),['alpha','Alpha spot']];
-const rivalColors=['Pink','Green','Blue','Yellow','Red','Purple'];
-poolColors.Purple='#a477cd';
+const rivalColors=encounterTierNames.filter(color=>color!=='Orange');
 const tips={select:'Drag nodes and bend handles to move them. Click a road to select it.',node:'Click the map to add a node. Set its encounter in the inspector.',road:'Click two nodes to connect them. Start from a portal to link to another layer.', 'select-road':'Click a road to edit its direction, badge requirement, or bends.',bend:'Click a road segment to insert a bend, then drag the handle into place.',pan:'Drag to pan. Ctrl + wheel zooms around the pointer.'};
 const storageKey='pokemon-masters-map-editor-v1';
 const clone=value=>structuredClone(value);
@@ -267,7 +267,7 @@ function refreshBatchNodeField(){
  const field=$('batch-node-property').value;
  const options={
   kind:nodeTypeOptions,
-  poolColor:[['','Default color'],...Object.keys(poolColors).map(color=>[color,color])],
+  poolColor:[['','Default color'],...Object.keys(poolColors).map(color=>[color,tierLabel(color)])],
   stopMovement:[['true','Stop on arrival'],['false','Allow continued movement']],
   team:catalog.teams.map((team,index)=>[String(index),team.join(' / ')]),
   vip:[['','Random from color pool'],...[...$('special-trainer-options').options].map(option=>[option.value,option.value])],
@@ -386,7 +386,7 @@ function encounterFields(selected=$('pool-color').value){
  const pooled=['rocket-grunt','special-trainer'].includes(kind);
  const field=$('pool-color');
  const colors=rival||pooled?rivalColors:Object.keys(poolColors);
- optionList(field,colors.map(color=>[color,color]),(rival||pooled)&&!colors.includes(selected)?'Pink':selected,rival||pooled?undefined:wild?'Custom Pokémon list':'Default color');
+ optionList(field,colors.map(color=>[color,tierLabel(color)]),(rival||pooled)&&!colors.includes(selected)?'Pink':selected,rival||pooled?undefined:wild?'Custom Pokémon list':'Default color');
  const color=field.value;
  $('color-label').textContent=rival?'Rival tier':pooled?'Trainer pool color':wild?'Pokémon pool color':kind==='event'?'Event color':['trainer','gym'].includes(kind)?'Trainer color':'Node color';
  $('pool-field').hidden=!wild||Boolean(color);
@@ -1098,8 +1098,8 @@ $('game-file').onchange=async event=>{
 };
 optionList($('kind'),nodeTypeOptions);
 refreshBatchNodeField();
-optionList($('pool-color'),Object.keys(poolColors).map(color=>[color,color]),'','Default / custom wild list');
-optionList($('town-rival-color'),rivalColors.map(color=>[color,color]),'','No assigned rival encounter');
+optionList($('pool-color'),Object.keys(poolColors).map(color=>[color,tierLabel(color)]),'','Default / custom wild list');
+optionList($('town-rival-color'),rivalColors.map(color=>[color,tierLabel(color)]),'','No assigned rival encounter');
 optionList($('team'),catalog.teams.map((team,index)=>[index,team.join(' / ')]));
 try{
  const saved=localStorage.getItem(storageKey);

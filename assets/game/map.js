@@ -181,6 +181,7 @@ function arrive(interrupted=false){
   if(pool?.length){
    state.wild=state.revealedWild.get(state.location)??creature(pick(pool));
    state.revealedWild.set(state.location,state.wild);
+   recordPokemon(state.wild);
    gameView='wild';
   }else{
    state.phase='done';
@@ -356,7 +357,8 @@ function renderMap(){
   const destination=portalDestination(id);
   const portalLabel=destination!==null?' · Automatically travels to '+layerOf(locations[destination])+' · '+spaceLabel(locations[destination]):'';
   const interrupted=current&&interruptedHere();
-  const label=(settlement?.name??spaceLabel(location))+(distance?' · '+distance+' movement':locked?' · Requires '+minimum+' badge '+(minimum===1?'point':'points'):'')+(interrupted?' · Mandatory stop ended your movement':stopsMovement(id)?' · Stops movement':'')+(revealed?' · '+revealed.name:'')+portalLabel;
+  const tier=location.poolColor&&(location.kind==='wild'||isTrainerSpace(location.kind))?' · '+tierLabel(location.poolColor):'';
+  const label=(settlement?.name??spaceLabel(location))+tier+(distance?' · '+distance+' movement':locked?' · Requires '+minimum+' badge '+(minimum===1?'point':'points'):'')+(interrupted?' · Mandatory stop ended your movement':stopsMovement(id)?' · Stops movement':'')+(revealed?' · '+revealed.name:'')+portalLabel;
   button.className='map-node'+(trainers.some(trainer=>trainer?.location===id&&trainer.phase==='fight')?' battling':'')+(location.kind==='event'?' event-node':'')+(current?' current':available?' available':'');
   button.dataset.nodeKind=location.kind;
   button.style.left=x(px);

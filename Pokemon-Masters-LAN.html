@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokémon Masters · First Badge</title>
-<link rel="stylesheet" href="assets/game/game.css?v=20261210-16">
-<link rel="stylesheet" href="assets/game/icons.css?v=20261210-16">
+<link rel="stylesheet" href="assets/game/game.css?v=20261210-21">
+<link rel="stylesheet" href="assets/game/icons.css?v=20261210-21">
 <main>
 <section class="panel pad">
 <button id="join-shared-room" data-ui-icon="join" type="button" disabled>Join shared room</button>
@@ -48,6 +48,9 @@
 <button id="battle-tab" data-ui-icon="battle" type="button" class="secondary" aria-controls="battle-view" aria-pressed="false" disabled>Battle</button>
 <button id="wild-tab" data-ui-icon="wild" type="button" class="secondary" aria-controls="wild-view" aria-pressed="false" disabled>Wild battle</button>
 <button id="team-tab" data-ui-icon="team" type="button" class="secondary" aria-controls="team-view" aria-pressed="false">Team</button>
+<button id="inventory-tab" data-ui-icon="inventory" type="button" class="secondary" aria-controls="inventory-view" aria-pressed="false" aria-keyshortcuts="I">Inventory</button>
+<button id="pokedex-tab" data-ui-icon="wild" type="button" class="secondary" aria-controls="pokedex-view" aria-pressed="false">Pokédex</button>
+<button id="trainerdex-tab" data-ui-icon="trainer" type="button" class="secondary" aria-controls="trainerdex-view" aria-pressed="false">Trainerdex</button>
 <button id="log-tab" data-ui-icon="log" type="button" class="secondary" aria-controls="log-view" aria-pressed="false">Log</button>
 <button id="guide-tab" data-ui-icon="guide" type="button" class="secondary" aria-controls="guide-view" aria-pressed="false" aria-keyshortcuts="G">Guide</button>
 <button id="options-tab" data-ui-icon="options" type="button" class="secondary" aria-controls="options-view" aria-pressed="false">Options</button>
@@ -55,7 +58,7 @@
 <button id="open-snapshots" data-ui-icon="snapshot" type="button" class="secondary" aria-keyshortcuts="P">Team snapshots</button>
 <button id="open-shortcuts" data-ui-icon="keys" type="button" class="secondary" aria-keyshortcuts="?">Hotkeys</button>
 
-<button id="open-inventory" data-ui-icon="inventory" type="button" class="secondary">Inventory</button></nav><dialog id="inventory" class="panel pad"><form method="dialog"><div class="spread"><h2 id="inventory-title" data-ui-icon="inventory">Inventory</h2><button class="secondary" data-ui-icon="close">Close</button></div></form><dl id="inventory-items"></dl></dialog>
+</nav>
 <div class="grid game-panel" id="overworld-view">
 <section class="panel map pad" aria-label="Campaign route"><div class="eyebrow">Campaign board</div><div class="spread"><h2>Road to Mt. Moon</h2><div class="map-controls"><button class="secondary map-toggle" id="map-center" data-ui-icon="center" type="button" aria-controls="map-viewport">Center on trainer</button><button class="secondary map-toggle" id="map-toggle" data-ui-icon="fit" type="button" aria-controls="map-viewport">Fit full map</button></div></div><div class="battle-map-alert spread" id="battle-map-alert" hidden><strong id="battle-map-message"></strong><button id="map-return-battle" data-ui-icon="battle" type="button">Return to battle</button></div><div class="map-viewport" id="map-viewport" role="region" aria-label="Scrollable campaign map" tabindex="0"><div class="board kanto-board" id="board" aria-label="Connected locations"></div></div><p class="muted" id="layer-status"></p><p class="muted" id="map-hint" aria-live="polite"></p></section>
 <div class="overworld-sidebar">
@@ -80,12 +83,54 @@
   <div id="team-equipment" class="equipment-controls"></div>
  </aside>
 </section>
+<section id="inventory-view" class="game-panel panel pad" aria-labelledby="inventory-title" hidden>
+ <div class="spread inventory-header">
+  <h2 id="inventory-title" data-ui-icon="inventory">Inventory</h2>
+  <p id="inventory-credits" class="status" data-ui-icon="shop"></p>
+ </div>
+ <div id="inventory-items"></div>
+</section>
+<section id="pokedex-view" class="game-panel panel pad dex-view" aria-labelledby="pokedex-title" hidden>
+ <h2 id="pokedex-title" data-ui-icon="wild">Pokédex</h2>
+ <form id="pokedex-filters" class="dex-filters" aria-label="Pokédex filters">
+  <label>Search Pokémon <input type="search" id="pokedex-search"></label>
+  <label>Pokémon type <select name="type"><option value="">All</option></select></label>
+  <label>Move type <select name="attack"><option value="">All</option></select></label>
+  <label>Tier <select name="tier"><option value="">All</option></select></label>
+  <label>Discovery <select name="discovery"><option value="">All</option></select></label>
+  <label>Sort <select id="pokedex-sort"><option value="">Pokédex number</option><option value="tier">Tier</option></select></label>
+  <button type="reset" class="secondary">Clear filters</button>
+ </form>
+ <ul class="dex-grid" id="pokedex-entries"></ul>
+ <div class="spread dex-paging">
+  <button id="pokedex-prev" type="button" class="secondary">Previous</button>
+  <p id="pokedex-status" role="status"></p>
+  <button id="pokedex-next" type="button" class="secondary">Next</button>
+ </div>
+</section>
+<section id="trainerdex-view" class="game-panel panel pad dex-view" aria-labelledby="trainerdex-title" hidden>
+ <h2 id="trainerdex-title" data-ui-icon="trainer">Trainerdex</h2>
+ <form id="trainerdex-filters" class="dex-filters" aria-label="Trainerdex filters">
+  <label>Search trainers <input type="search" id="trainerdex-search"></label>
+  <label>Pokémon type <select name="type"><option value="">All</option></select></label>
+  <label>Move type <select name="attack"><option value="">All</option></select></label>
+  <label>Tier <select name="tier"><option value="">All</option></select></label>
+  <label>Trainer group <select name="group"><option value="">All</option></select></label>
+  <button type="reset" class="secondary">Clear filters</button>
+ </form>
+ <ul class="dex-grid" id="trainerdex-entries"></ul>
+ <div class="spread dex-paging">
+  <button id="trainerdex-prev" type="button" class="secondary">Previous</button>
+  <p id="trainerdex-status" role="status"></p>
+  <button id="trainerdex-next" type="button" class="secondary">Next</button>
+ </div>
+</section>
 <div id="log-view" class="game-panel" aria-label="Log" hidden><section class="panel pad" id="roll-panel"><div id="last-round" aria-live="polite"></div><h3 id="log-title">Roll &amp; event log</h3><ol class="log" id="log" aria-live="polite"></ol></section></div>
-<section id="guide-view" class="game-panel panel pad" aria-labelledby="guide-title" data-guide-src="assets/game/guide.html?v=20261210-16" hidden>
+<section id="guide-view" class="game-panel panel pad" aria-labelledby="guide-title" data-guide-src="assets/game/guide.html?v=20261210-21" hidden>
  <h2 id="guide-title" data-ui-icon="guide">Guide</h2>
  <p role="status">Loading guide…</p>
 </section>
-<section id="options-view" class="game-panel panel pad" aria-labelledby="options-title" data-options-src="assets/game/options.html?v=20261210-16" hidden>
+<section id="options-view" class="game-panel panel pad" aria-labelledby="options-title" data-options-src="assets/game/options.html?v=20261210-21" hidden>
  <h2 id="options-title" data-ui-icon="options">Options</h2>
  <p role="status">Loading options…</p>
 </section>
@@ -167,14 +212,16 @@ const routeBends={};
 const layerMaps={};
 const roadRules=([from,to,rules])=>rules??{badgePoints:from==='pewter'&&to==='route3'?1:0};
 </script>
-<script src="assets/game/state.js?v=20261210-16"></script>
-<script src="assets/game/catalog.js?v=20261210-16"></script>
-<script src="assets/game/artwork.js?v=20261210-16"></script>
-<script src="assets/game/map.js?v=20261210-16"></script>
-<script src="assets/game/battle.js?v=20261210-16"></script>
-<script src="assets/game/team.js?v=20261210-16"></script>
-<script src="assets/game/views.js?v=20261210-16"></script>
-<script src="assets/game/guide.js?v=20261210-16"></script>
-<script src="assets/game/options.js?v=20261210-16"></script>
-<script src="assets/game/session.js?v=20261210-16"></script>
+<script src="assets/game/state.js?v=20261210-21"></script>
+<script src="assets/game/tiers.js?v=20261210-21"></script>
+<script src="assets/game/catalog.js?v=20261210-21"></script>
+<script src="assets/game/artwork.js?v=20261210-21"></script>
+<script src="assets/game/map.js?v=20261210-21"></script>
+<script src="assets/game/battle.js?v=20261210-21"></script>
+<script src="assets/game/team.js?v=20261210-21"></script>
+<script src="assets/game/views.js?v=20261210-21"></script>
+<script src="assets/game/dex.js?v=20261210-21"></script>
+<script src="assets/game/guide.js?v=20261210-21"></script>
+<script src="assets/game/options.js?v=20261210-21"></script>
+<script src="assets/game/session.js?v=20261210-21"></script>
 </html>

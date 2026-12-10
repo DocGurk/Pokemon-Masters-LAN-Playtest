@@ -222,7 +222,7 @@ async function startGame(){
  const solo=get('play-solo');
  const load=get('load-room'),fileInput=get('room-save-file');
  const code=get('room-code');
- if([typeof uiSymbol,typeof effectBadge,typeof typeBadges,typeof normalizeCombatEffects,typeof renderEncounter]
+ if([typeof uiSymbol,typeof effectBadge,typeof typeBadges,typeof normalizeCombatEffects,typeof renderEncounter,typeof renderDex,typeof tierLabel]
   .some(helper=>helper!=='function')){
   status.textContent='The game files are out of sync. Hard-refresh the page. If this keeps happening, upload the latest game files together.';
   return;

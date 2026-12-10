@@ -3,6 +3,26 @@ const equipmentCards={
  berry:['Oran Berry','Sitrus Berry','Salac Berry','Lum Berry','Enigma Berry','Aguav Berry','Ganlon Berry','Liechi Berry','Leppa Berry','Pinap Berry','Razz Berry','Type Berries']
 };
 const equipmentLabels={attach:'Attach card',berry:'Berry card'};
+function renderInventory(){
+ const groups={items:[],attach:[],berry:[]};
+ const bag={Potion:0,'Great Ball':0,...state.bag};
+ for(const [name,count] of Object.entries(bag)){
+  const slot=equipmentCards.attach.includes(name)?'attach':equipmentCards.berry.includes(name)?'berry':'items';
+  if(slot==='items'||count>0)groups[slot].push([name,count]);
+ }
+ get('inventory-title').textContent='Trainer '+(currentTrainer+1)+' · Inventory';
+ get('inventory-credits').textContent=state.credits+' shop '+(state.credits===1?'credit':'credits');
+ const icons={Potion:'heal','Great Ball':'catch'};
+ get('inventory-items').innerHTML=Object.entries(groups).filter(([,entries])=>entries.length).map(([slot,entries])=>
+  '<section><h3>'+(slot==='items'?'Items':equipmentLabels[slot]+'s')+'</h3><ul class="inventory-grid">'+
+  entries.map(([name,count])=>{
+   const icon=Object.hasOwn(icons,name)?icons[name]:slot==='items'?'inventory':slot;
+   const description=Object.hasOwn(data.gear,name)?data.gear[name]:'';
+   return '<li class="card"><div class="spread"><strong data-ui-icon="'+icon+'">'+escapeChip(name)+'</strong>'+
+    '<span class="inventory-count" aria-label="'+count+' in bag">× '+count+'</span></div>'+
+    (description?'<small>'+escapeChip(description)+'</small>':'')+'</li>';
+  }).join('')+'</ul></section>').join('');
+}
 let equipmentSlot='attach',equipmentMember=null;
 function openFacility(title,build){
  const dialog=get('facility'),content=get('facility-content');
@@ -306,7 +326,6 @@ for(const slot of Object.keys(equipmentLabels))get(slot+'-cards-tab').onclick=()
  equipmentSlot=slot;
  renderTeamEquipment();
 };
-get('open-inventory').onclick=()=>get('inventory').showModal();
 const teamSnapshotPrefix='pokemon-masters-team-v1:';
 const unsavedTeamSnapshots=new Map();
 function readTeamSnapshots(){
