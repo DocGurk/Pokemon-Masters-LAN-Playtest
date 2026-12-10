@@ -64,7 +64,17 @@ function spaceLabel(location){
  return location.name??({portal:'Portal',camp:'Start',wild:'Wild',event:'Event',special:'Special','special-event':'Special event',trainer:'Trainer','rocket-grunt':'Rocket Grunt','special-trainer':'Special trainer',gym:'Gym',rival:'Rival',goal:'Goal'})[location.kind];
 }
 const canRoll=()=>['ready','done'].includes(state.phase);
-const stopsMovement=id=>Boolean(settlements.get(id)?.stopMovement||locations[id]?.stopMovement);
+const isTrainerSpace=kind=>['trainer','gym','rival','rocket-grunt','special-trainer'].includes(kind);
+function stopsMovement(id){
+ if(!mandatoryStops)return false;
+ const node=locations[id];
+ if(isTrainerSpace(node?.kind)){
+  return node.stopMovement!==false&&!state.trainerVisits[id]&&!state.cleared.has(id);
+ }
+ return Boolean(settlements.get(id)?.stopMovement||node?.stopMovement);
+}
+const mustChallengeTrainer=()=>mandatoryStops&&state.trainerStop===state.location;
+const interruptedHere=()=>mandatoryStops&&state.interruptedAt===state.location;
 const portalDestination=id=>locations[id]?.kind==='portal'&&locations[locations[id].target]
  ?settlementPoint(locations[id].target):null;
 function strandedPortalDestination(){
@@ -81,7 +91,7 @@ function returnThroughPortal(){
  note('Returned through the portal to '+layerOf(here())+' · '+spaceLabel(here())+'.');
  if(state.phase==='moving'){
   state.movement.previous=origin;
-  if(stopsMovement(destination))land();
+  if(stopsMovement(destination))land(true);
   else render();
  }else arrive();
 }
@@ -108,8 +118,9 @@ function movementShortcuts(routes){
  return new Map(choices.map((id,index)=>[id,actionKeys[index]]));
 }
 function rollMovement(){
- if(!canRoll())return;
+ if(!canRoll()||mustChallengeTrainer())return;
  const rolled=roll(6);
+ delete state.interruptedAt;
  state.movement={rolled,remaining:rolled};
  state.phase='moving';
  gameView='overworld';
@@ -127,15 +138,31 @@ function travel(id){
   state.movement.previous=id;
   note('Used a portal to '+layerOf(here())+' · '+spaceLabel(here())+'.');
  }
- if(state.movement.remaining===0||stopsMovement(id)||stopsMovement(state.location))land();
+ if(state.movement.remaining===0)land();
+ else if(stopsMovement(id)||stopsMovement(state.location))land(true);
  else render();
 }
 const canStopMovement=()=>state.phase==='moving'&&(state.movement.remaining<state.movement.rolled||state.movement.previous!==undefined);
-function land(){
+function land(interrupted=false){
  if(!canStopMovement())return;
- arrive();
+ arrive(interrupted);
 }
-function arrive(){
+function arrive(interrupted=false){
+ delete state.interruptedAt;
+ if(interrupted){
+  state.interruptedAt=state.location;
+  note('Mandatory stop at '+spaceLabel(here())+' ended your movement.');
+ }
+ delete state.trainerStop;
+ if(isTrainerSpace(here().kind)){
+  if(stopsMovement(state.location)){
+   const node=here();
+   const available=node.kind==='rival'?(state.rival?rivalLineups.get(state.rival)?.has(node.poolColor):rivalOptions(node.poolColor).length):
+    usesTrainerPool(node)?pooledTrainerEncounter(node):trainerLineup(node)?.length;
+   if(available)state.trainerStop=state.location;
+  }
+  state.trainerVisits[state.location]=true;
+ }
  state.movement=null;
  if(here().kind==='event'){
   state.cleared.delete(state.location);
@@ -166,6 +193,7 @@ function arrive(){
 }
 const mapSize=[2048,1448];
 let imageSizedLayers=new Set();
+let layerTrainerPools={};
 function mapDisplaySize(layer,art){
  const [width,height]=mapSize;
  if(!imageSizedLayers.has(layer)||art.hidden||!art.complete||!art.naturalWidth)return mapSize;
@@ -179,6 +207,8 @@ function validateMap(value){
  if(value?.version!==1||JSON.stringify(value.size)!==JSON.stringify(mapSize)||!value.locations||Array.isArray(value.locations)||typeof value.locations!=='object'||!Array.isArray(value.roads)||!value.bends||Array.isArray(value.bends)||typeof value.bends!=='object')throw Error('Choose a version 1 layout for this map.');
  if(value.layerMaps!==undefined&&(!value.layerMaps||typeof value.layerMaps!=='object'||Array.isArray(value.layerMaps)||Object.entries(value.layerMaps).some(([name,file])=>!name.trim()||Object.hasOwn(Object.prototype,name)||typeof file!=='string'||!/^[^/\\]+\.(?:png|jpe?g|webp|gif|avif|bmp)$/i.test(file))))throw Error('Invalid map images in layout.');
  if(value.imageSizedLayers!==undefined&&(!Array.isArray(value.imageSizedLayers)||value.imageSizedLayers.some(name=>typeof name!=='string'||!name.trim())))throw Error('Invalid image-sized layers in layout.');
+ if(value.trainerPools!==undefined&&(!value.trainerPools||typeof value.trainerPools!=='object'||Array.isArray(value.trainerPools)||
+  Object.entries(value.trainerPools).some(([layer,keys])=>!layer.trim()||!Array.isArray(keys)||keys.some(key=>typeof key!=='string'||!key.trim()))))throw Error('Invalid layer trainer pools.');
  for(const [id,node] of Object.entries(value.locations)){
   if(!/^[a-z][a-z0-9-]*$/.test(id)||Object.hasOwn(Object.prototype,id)||!kinds.includes(node?.kind)||!inMap(node.point)||typeof node.label!=='string'||!node.label.trim()||(node.name!==undefined&&typeof node.name!=='string'))throw Error('Invalid node '+id+'.');
   if(node.layer!==undefined&&(typeof node.layer!=='string'||!node.layer.trim()))throw Error('Invalid map layer on '+id+'.');
@@ -216,6 +246,7 @@ function validateMap(value){
 function applyMap(layout){
  validateMap(layout);
  imageSizedLayers=new Set(layout.imageSizedLayers??[]);
+ layerTrainerPools=layout.trainerPools??{};
  for(const [target,source] of [[locations,layout.locations],[routeBends,layout.bends],[layerMaps,layout.layerMaps??{}]]){
   for(const key of Object.keys(target))delete target[key];
   Object.assign(target,source);
@@ -324,7 +355,8 @@ function renderMap(){
   const distance=routes.get(id)?.length;
   const destination=portalDestination(id);
   const portalLabel=destination!==null?' · Automatically travels to '+layerOf(locations[destination])+' · '+spaceLabel(locations[destination]):'';
-  const label=(settlement?.name??spaceLabel(location))+(distance?' · '+distance+' movement':locked?' · Requires '+minimum+' badge '+(minimum===1?'point':'points'):'')+(stopsMovement(id)?' · Stops movement':'')+(revealed?' · '+revealed.name:'')+portalLabel;
+  const interrupted=current&&interruptedHere();
+  const label=(settlement?.name??spaceLabel(location))+(distance?' · '+distance+' movement':locked?' · Requires '+minimum+' badge '+(minimum===1?'point':'points'):'')+(interrupted?' · Mandatory stop ended your movement':stopsMovement(id)?' · Stops movement':'')+(revealed?' · '+revealed.name:'')+portalLabel;
   button.className='map-node'+(trainers.some(trainer=>trainer?.location===id&&trainer.phase==='fight')?' battling':'')+(location.kind==='event'?' event-node':'')+(current?' current':available?' available':'');
   button.dataset.nodeKind=location.kind;
   button.style.left=x(px);
@@ -344,6 +376,13 @@ function renderMap(){
    status.setAttribute('aria-hidden','true');
    status.textContent=statusMarker;
    button.append(status);
+  }
+  if(interrupted){
+   const alert=document.createElement('span');
+   alert.className='map-interruption';
+   alert.setAttribute('aria-hidden','true');
+   alert.textContent='!';
+   button.append(alert);
   }
   if(stopsMovement(id))button.classList.add('stop-movement');
   if(revealed){
@@ -369,6 +408,8 @@ function renderMap(){
   board.append(button);
  }
  get('map-hint').textContent=state.phase==='fight'?'Finish the encounter to travel.':
+  mustChallengeTrainer()?'Challenge this trainer before continuing.':
+  interruptedHere()?'A mandatory stop ended your movement.':
   state.phase==='choose'?'Choose a starter in Pallet Town.':
   (canRoll()||state.phase==='moving')&&strandedPortalDestination()!==null?'Use Return through portal to leave this tile.':
   state.phase==='moving'?'Hover or focus a reachable tile to preview the route. Click to travel there. '+state.movement.remaining+' movement remaining.':

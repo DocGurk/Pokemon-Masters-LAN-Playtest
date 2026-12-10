@@ -25,6 +25,7 @@ function finishEncounter(message,title){
  for(const member of [...state.team,...state.enemy])delete member.trapped;
  state.enemy=[];
  delete state.townBattle;
+ delete state.trainerStop;
  state.phase=title?'battle-result':'done';
  if(title){
   state.battleResult={title,message,view};
@@ -145,8 +146,8 @@ function heal({revive=true}={}){
  }
 }
 function fight(townBattle){
+ if(!canRoll())return;
  if(townBattle){
-  if(!canRoll()||state.cleared.has(townBattle.key))return;
   state.townBattle=townBattle;
  }
  const encounter=state.townBattle??here();
@@ -411,8 +412,9 @@ function duel(name){
    note(encounter.label+' sent out '+next.name+' ('+next.hp+'/'+next.max+' HP).');
   }
   else if(encounter.kind==='gym'){
+   const rematch=state.cleared.has(clearKey);
    state.cleared.add(clearKey);
-   finishEncounter('Gym cleared. Badge points: '+badgePoints()+'.','Battle won');
+   finishEncounter((rematch?'Gym rematch won.':'Gym cleared.')+' Badge points: '+badgePoints()+'.','Battle won');
   }else if(encounter.kind==='wild'){
    state.revealedWild.delete(state.location);
    finishEncounter('Wild '+enemy.name+' defeated.','Battle won');

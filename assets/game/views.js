@@ -1,4 +1,4 @@
-const actionKeys='1234567890qeyuadfghjkzxvn';
+const actionKeys='1234567890qeyuadfghjkzxn';
 function labelShortcut(button,key){
  if(!key)return;
  button.dataset.shortcut=key;
@@ -225,7 +225,7 @@ function renderEncounter(){
  const showRoll=Boolean(encounterView())&&phase!=='ready';
  const round=phase==='ready'?null:state.lastRound;
  const animateClash=Boolean(round&&round===pendingClashAnimation);
- const rolls=showRoll?'<div class="combat-roll" role="status" aria-label="Last combat roll" tabindex="0">'+roundSummary(round,animateClash)+'</div>':'';
+ const rolls=showRoll?'<div class="combat-roll'+(phase==='battle-result'?' roll-final':'')+'" role="status" aria-label="Last combat roll" tabindex="0">'+roundSummary(round,animateClash)+'</div>':'';
  pendingClashAnimation=null;
  scene.innerHTML='<div class="eyebrow">'+escapeChip(spaceLabel(location))+'</div><h2 id="title" tabindex="-1">'+escapeChip(location.label)+'</h2><div id="body"></div>'+rolls+'<div id="actions" class="actions"></div>';
  const body=get('body');
@@ -302,7 +302,7 @@ function renderEncounter(){
    if(shown.has(encounter.key))continue;
    shown.add(encounter.key);
    const cleared=state.cleared.has(encounter.key);
-   action((encounter.kind==='gym'?'Gym':'Rival')+' · '+encounter.label,()=>openTrainerPreview(encounter,encounter),{icon:encounter.kind,disabled:cleared,detail:cleared?'Defeated':encounter.color??'Preview lineup'});
+   action((encounter.kind==='gym'?'Gym':'Rival')+' · '+encounter.label,()=>openTrainerPreview(encounter,encounter),{icon:encounter.kind,detail:cleared?'Optional rematch':encounter.color??'Preview lineup'});
   }
  }else if(phase==='moving'){
   get('title').textContent='Movement';
@@ -334,7 +334,7 @@ function renderEncounter(){
    }
    action('Keep '+caught.name+' in the Box',continueBattleResult,{icon:'box',secondary:true});
   }else action('Continue to overworld',continueBattleResult,{icon:'map'});
- }else if(phase==='done'){
+ }else if(phase==='done'&&!isTrainerSpace(kind)){
   if(kind==='event'){
    const name=state.events[state.location];
    body.innerHTML='<div class="card"><h3>'+escapeChip(name)+'</h3><p>'+escapeChip(data.events[name])+'</p></div>';
@@ -362,21 +362,21 @@ function renderEncounter(){
  }else if(kind==='portal'){
   const target=locations[here().target];
   body.textContent=target?'Steps onto this portal lead to '+layerOf(target)+' · '+(target.name||target.label):'This portal has no destination.';
- }else if(kind==='rival'&&phase==='ready'){
+ }else if(kind==='rival'&&canRoll()){
   const encounter=resolveRival({kind,color:location.poolColor,key:state.location});
   body.textContent=encounter?encounter.label+' is here for a '+encounter.color+' tier battle.':
    state.rival?'Your rival has no lineup for this color.':'Choose your rival for this run.';
   offerRival(location.poolColor);
-  if(encounter)action('Preview '+encounter.label,()=>openTrainerPreview(encounter,encounter),{icon:'preview'});
- }else if(['rocket-grunt','special-trainer'].includes(kind)&&phase==='ready'){
+  if(encounter)action(phase==='done'?'Preview rematch':'Preview '+encounter.label,()=>openTrainerPreview(encounter,encounter),{icon:'preview'});
+ }else if(canRoll()&&usesTrainerPool(location)){
   const encounter=pooledTrainerEncounter(location);
   body.textContent=encounter?encounter.label+' is ready to battle.':'No compiled trainers match this color.';
-  if(encounter)action('Preview lineup',()=>openTrainerPreview(encounter,encounter),{icon:'preview'});
- }else if(phase==='ready'){
+  if(encounter)action(phase==='done'?'Preview rematch':'Preview lineup',()=>openTrainerPreview(encounter,encounter),{icon:'preview'});
+ }else if(canRoll()){
   const lineup=trainerLineup(location);
   body.innerHTML='<div class="trainer-preview">'+renderTrainerCard(location,trainerCreature(lineup[0]),0,lineup.length)+
    '<p>'+lineup.map(card=>escapeChip(card.pokemon)).join(' → ')+'</p></div>';
-  action('Preview lineup',()=>openTrainerPreview(location),{icon:'preview'});
+  action(phase==='done'?'Preview rematch':'Preview lineup',()=>openTrainerPreview(location),{icon:'preview'});
  }else if(needsReplacement()){
   body.innerHTML=kind==='wild'?wildMatchup(team[state.active],state.enemy[0]):
    trainerMatchup(location,team[state.active],state.enemy[0],state.enemy.length);
@@ -430,7 +430,7 @@ function renderEncounter(){
  }
  if((canRoll()||phase==='moving')&&strandedPortalDestination()!==null){
   action('Return through portal',returnThroughPortal,{icon:'portal'});
- }else if(canRoll())action('Roll movement d6',rollMovement,{icon:'dice',secondary:get('actions').children.length>0,key:'r'});
+ }else if(canRoll()&&!mustChallengeTrainer())action('Roll movement d6',rollMovement,{icon:'dice',secondary:get('actions').children.length>0,key:'r'});
  const matchup=body.querySelector('.battle-matchup');
  if(matchup){
   const [ally,opponent]=matchup.children;
@@ -480,7 +480,7 @@ document.addEventListener('keydown',event=>{
  event.preventDefault();
  button.click();
 });
-let artworkPointer=null;
+let artworkPointer=null,artworkPreviewHeld=false;
 function previewHoveredArtwork(active){
  const overlay=get('asset-preview'),preview=get('asset-preview-image');
  const target=active&&artworkPointer?document.elementFromPoint(...artworkPointer):null;
@@ -496,18 +496,24 @@ function previewHoveredArtwork(active){
 }
 document.addEventListener('pointermove',event=>{
  artworkPointer=[event.clientX,event.clientY];
- if(event.altKey||!get('asset-preview').hidden)previewHoveredArtwork(event.altKey);
- });
+ if(artworkPreviewHeld)previewHoveredArtwork(true);
+});
 document.documentElement.addEventListener('pointerleave',()=>{
  artworkPointer=null;
  previewHoveredArtwork(false);
 });
 document.addEventListener('keydown',event=>{
- if(event.key!=='Alt'||event.ctrlKey||event.metaKey)return;
+ if(event.key.toLowerCase()!=='v'||event.altKey||event.ctrlKey||event.metaKey||event.isComposing||
+  event.target.closest('input,select,textarea,[contenteditable]'))return;
+ artworkPreviewHeld=true;
  previewHoveredArtwork(true);
  if(!get('asset-preview').hidden)event.preventDefault();
 });
+function releaseArtworkPreview(){
+ artworkPreviewHeld=false;
+ previewHoveredArtwork(false);
+}
 document.addEventListener('keyup',event=>{
- if(event.key==='Alt')previewHoveredArtwork(false);
+ if(event.key.toLowerCase()==='v')releaseArtworkPreview();
 });
-window.addEventListener('blur',()=>previewHoveredArtwork(false));
+window.addEventListener('blur',releaseArtworkPreview);

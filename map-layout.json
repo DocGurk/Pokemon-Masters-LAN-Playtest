@@ -9815,6 +9815,23 @@
     ]
   ],
   "bends": {},
+  "trainerPools": {
+    "1 Viridian Forest": [
+      "Generic Trainers / Pink / Bugcatcher",
+      "Generic Trainers / Pink / Lass",
+      "Generic Trainers / Pink / Youngster"
+    ],
+    "2 Mt.Moon 1": [
+      "Generic Trainers / Pink / Bugcatcher",
+      "Generic Trainers / Pink / Schoolkid F",
+      "Generic Trainers / Pink / Schoolkid M"
+    ],
+    "2 Mt.Moon 2": [
+      "Generic Trainers / Pink / Bugcatcher",
+      "Generic Trainers / Pink / Schoolkid F",
+      "Generic Trainers / Pink / Schoolkid M"
+    ]
+  },
   "layerMaps": {
     "Overworld": "0_map.png",
     "1 Viridian Forest": "1_viridian_forest.png",

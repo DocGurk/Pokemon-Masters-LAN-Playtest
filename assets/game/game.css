@@ -18,6 +18,9 @@
 .map-name{padding:2px 4px;border-radius:4px;background:#14291fea;color:#fff4db;font:600 clamp(9px,1.3vw,12px) system-ui}
 .kanto-board .tokens{left:auto;right:calc(100% + 4px);margin:0}
 .map-node-status{position:absolute;top:-.45em;right:-.55em;padding:0 .2em;border-radius:4px;background:#172820;color:#fff4d8}
+.map-interruption{position:absolute;left:-.65em;top:-.65em;min-width:1.15em;padding:0 .15em;border:1px solid #ff908a;border-radius:4px;background:#611d20;color:#ff9690;text-align:center}
+#room-testing-options{margin-top:16px;border:1px solid #536a54;border-radius:10px}
+#room-testing-options p{margin-top:6px}
 .kanto-board.full .map-node{width:12px;height:12px;font-size:8px;border-width:1px}
 .kanto-board.full .map-link{height:2px}
 .kanto-board.full .map-name{display:none}
@@ -56,6 +59,9 @@
 
 .combat-roll{height:11rem;overflow:auto;background:#111b18;border:1px solid #53675b;border-radius:8px;padding:.3rem .6rem}
 .combat-roll:focus-visible{outline:2px solid #e8c67d;outline-offset:2px}
+.combat-roll.roll-final{height:auto;overflow:visible}
+.roll-final :is(.roll-result,.roll-name,.roll-checks){white-space:normal;overflow-wrap:anywhere;overflow:visible;height:auto}
+.roll-final .roll-terms{flex-wrap:wrap;overflow:visible}
 .roll-line{white-space:nowrap;font-size:.81rem;line-height:1.35rem;font-variant-numeric:tabular-nums}
 .roll-name{font-weight:750;overflow:hidden;text-overflow:ellipsis}
 .roll-clash{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);gap:.5rem}
@@ -268,6 +274,8 @@ button.favorite-toggle{padding-inline:.6rem;margin-inline-start:.35rem}
 #party-picker h2{font-size:clamp(20px,5vw,28px)}
 button.party-portrait{display:block;width:100%;margin:0;padding:0;border:0;border-radius:12px;background:none}
 button.party-portrait:hover{outline:2px solid #e8c67d;outline-offset:2px}
+dialog.panel{color:#f5efdf}
+dialog.panel::backdrop{background:#07110bcc}
 #trainer-lineup-preview{width:min(920px,94vw);max-height:88dvh;overflow:auto}
 .trainer-lineup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-block:12px}
 .trainer-lineup-grid figure{margin:0;text-align:center}
@@ -275,7 +283,17 @@ button.party-portrait:hover{outline:2px solid #e8c67d;outline-offset:2px}
 .trainer-lineup-grid figcaption{margin-top:5px}
 .party-card-extras{display:grid;align-content:start;gap:6px;min-height:68px;border-left:1px solid #395249;padding-left:8px;overflow-wrap:anywhere}
 .party-card-extras .condition{margin:0}
-.party-entry.bench .party-card-layout{grid-template-columns:minmax(0,104px) minmax(0,1fr)}
+#party{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+#party>p{grid-column:1/-1}
+#party .party-entry{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 5px;border:1px solid #536a54;border-radius:10px;background:#1a2822;text-align:center}
+#party .overworld-active{grid-column:1/-1;border-color:#bca16c}
+#party .overworld-active :is(.party-portrait,.compiled-chip-image){width:min(100%,180px)}
+#party .overworld-active .party-portrait .compiled-chip-image{width:100%}
+#party .overworld-bench strong{font-size:.78rem;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+#party small:empty{display:none}
+#party .party-portrait{position:relative}
+#party .shortcut-key{position:absolute;bottom:0;left:0;margin:0;background:#172820;color:#fff4d8}
+#party .favorite-toggle{position:absolute;top:3px;right:3px;margin:0;padding:2px 4px;font-size:.75rem}
 .team-management{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);align-items:start;gap:18px}
 .team-management .party-card-layout{grid-template-columns:clamp(120px,24cqw,210px) minmax(0,1fr);gap:16px}
 .team-management .party-entry{padding-bottom:12px;container-type:inline-size}

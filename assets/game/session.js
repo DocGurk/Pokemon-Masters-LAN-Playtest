@@ -1,6 +1,6 @@
 const lanRevisions=new Map();
 const lastRoomKey='pokemon-masters-lan:last-room';
-let lanRoom,lanToken,sentSnapshot,syncing=false;
+let lanRoom,lanToken,sentSnapshot,syncing=null;
 let syncTimer,roomDisconnected=false;
 let roomAfk=new Set(),pendingChallenge=null,challengeTargets='',presenceBusy=false;
 
@@ -52,6 +52,12 @@ function restoreTrainer(snapshot){
  return trainer;
 }
 function updateRoom(result){
+ const changedStops=mandatoryStops!==(result.mandatoryStops===true);
+ mandatoryStops=result.mandatoryStops===true;
+ if(!mandatoryStops){
+  delete state.trainerStop;
+  delete state.interruptedAt;
+ }
  let changed=false;
  const connected=new Set(result.players.map(player=>player.slot));
  for(const slot of lanRevisions.keys()){
@@ -74,7 +80,9 @@ function updateRoom(result){
  const previousAfk=roomAfk;
  roomAfk=new Set(result.players.filter(player=>player.afk).map(player=>player.slot));
  if(changed||previousAfk.size!==roomAfk.size||[...roomAfk].some(slot=>!previousAfk.has(slot)))renderTrainers();
- if(changed)renderMap();
+ if(changedStops)render();
+ else if(changed)renderMap();
+ updateRoomOptions();
  updatePresence(result);
  const roomStatus=result.players.length===1?'Solo · 1 connected':result.players.length+'/'+result.seats+' connected';
  get('lan-status').textContent='Room '+lanRoom+' · Trainer '+(currentTrainer+1)+' · '+roomStatus;
@@ -107,13 +115,31 @@ function updatePresence(result){
  const message=pendingChallenge&&!incoming?'Waiting for Trainer '+(pendingChallenge.recipient+1)+' to respond.':result.notice??'';
  if(notice.textContent!==message)notice.textContent=message;
 }
-async function sendRoomAction(path,data){
+function updateRoomOptions(){
+ const field=get('room-mandatory-stops');
+ if(!field)return;
+ get('room-testing-options').hidden=!lanRoom||roomDisconnected;
+ field.checked=mandatoryStops;
+ field.disabled=roomDisconnected||currentTrainer!==0||presenceBusy;
+ field.onchange=async()=>{
+  get('room-options-status').textContent='';
+  const pending=sendRoomAction('/room-options',{mandatoryStops:field.checked},'room-options-status');
+  field.disabled=true;
+  await pending;
+  updateRoomOptions();
+ };
+}
+document.addEventListener('gameoptionschange',updateRoomOptions);
+async function sendRoomAction(path,data,statusId='room-challenge-notice'){
  if(presenceBusy||roomDisconnected)return;
  presenceBusy=true;
  try{
   updateRoom(await roomPost(path,{room:lanRoom,token:lanToken,...data}));
- }catch(error){get('room-challenge-notice').textContent=error.message}
- finally{presenceBusy=false}
+ }catch(error){get(statusId).textContent=error.message}
+ finally{
+  presenceBusy=false;
+  updateRoomOptions();
+ }
 }
 function trainerSnapshot(){
  return {...state,log:state.log.slice(0,100),cleared:[...state.cleared],revealedWild:[...state.revealedWild]};
@@ -121,6 +147,7 @@ function trainerSnapshot(){
 function continueOffline(){
  clearInterval(syncTimer);
  roomDisconnected=true;
+ updateRoomOptions();
  trainers=trainers.map((trainer,slot)=>slot===currentTrainer?trainer:undefined);
  lanRevisions.clear();
  roomAfk.clear();
@@ -130,9 +157,11 @@ function continueOffline(){
  renderTrainers();
  renderMap();
 }
-async function syncRoom(){
+function syncRoom(){
  if(syncing||presenceBusy||roomDisconnected)return;
- syncing=true;
+ syncing=syncTrainer().finally(()=>{syncing=null});
+}
+async function syncTrainer(){
  try{
   const snapshot=trainerSnapshot();
   const serialized=JSON.stringify(snapshot);
@@ -144,7 +173,26 @@ async function syncRoom(){
  }catch(error){
   if(error.status===404||error.status===403)continueOffline();
   else get('lan-status').textContent='Sync paused · '+error.message;
- }finally{syncing=false}
+ }
+}
+async function backToRoomMenu(){
+ const button=get('room-menu'),status=get('lan-status');
+ button.disabled=true;
+ clearInterval(syncTimer);
+ try{
+  await syncing;
+  if(roomDisconnected){
+   if(!window.confirm('Return to the room menu? Download a room save first if you want to keep offline progress.'))return;
+  }else{
+   await roomPost('/sync',{room:lanRoom,token:lanToken,state:trainerSnapshot()});
+  }
+  const url=new URL(location.href);
+  url.searchParams.set('rooms','1');
+  location.replace(url);
+ }catch(error){
+  status.textContent='Could not return to the room menu. '+error.message;
+  if(!roomDisconnected)syncTimer=setInterval(syncRoom,750);
+ }finally{button.disabled=false}
 }
 async function downloadRoomSave(){
  const button=get('save-room'),status=get('room-save-status');
@@ -169,6 +217,7 @@ async function downloadRoomSave(){
 async function startGame(){
  const status=get('lan-status');
  const join=get('join-room');
+ const shared=get('join-shared-room');
  const create=get('create-room');
  const solo=get('play-solo');
  const load=get('load-room'),fileInput=get('room-save-file');
@@ -189,11 +238,11 @@ async function startGame(){
   loadCompiledCatalog(chips,trainers);
   applyMap(layout);
  }catch(error){status.textContent=error.message;return}
- join.disabled=create.disabled=load.disabled=solo.disabled=false;
- status.textContent='Join, create, or load a room.';
+ join.disabled=shared.disabled=create.disabled=load.disabled=solo.disabled=false;
+ status.textContent='Join the shared room or choose another session.';
  async function enterRoom(path,payload){
   if(join.disabled||create.disabled)return;
-  join.disabled=create.disabled=load.disabled=solo.disabled=true;
+  join.disabled=shared.disabled=create.disabled=load.disabled=solo.disabled=true;
   if(path==='/sync')status.textContent='Reconnecting to room '+payload.room+'...';
   try{
    const result=await roomPost(path,payload);
@@ -208,22 +257,31 @@ async function startGame(){
    trainers[result.slot]=own.state?restoreTrainer(own.state):newTrainer();
    get('lan-form').hidden=true;
    get('create-room-form').hidden=true;
+   shared.hidden=true;
    solo.hidden=true;
    get('room-capacity-help').hidden=true;
    get('load-room-controls').hidden=true;
    get('save-room-controls').hidden=result.slot!==0;
+   get('room-menu').hidden=false;
    get('lan-game').hidden=false;
    selectTrainer(result.slot);
    updateRoom(result);
    syncTimer=setInterval(syncRoom,750);
    void syncRoom();
+   const url=new URL(location.href);
+   if(url.searchParams.has('rooms')){
+    url.searchParams.delete('rooms');
+    history.replaceState(null,'',url);
+   }
   }catch(error){
    get('lan-game').hidden=true;
    get('save-room-controls').hidden=true;
+   get('room-menu').hidden=true;
    get('lan-form').hidden=false;
    get('create-room-form').hidden=false;
    get('room-capacity-help').hidden=false;
    get('load-room-controls').hidden=false;
+   shared.hidden=false;
    solo.hidden=false;
    if(lanRoom)code.value=lanRoom;
    if(path==='/sync'&&[403,404].includes(error.status)){
@@ -233,9 +291,10 @@ async function startGame(){
     }catch{}
    }
    status.textContent=error.message;
-   join.disabled=create.disabled=load.disabled=solo.disabled=false;
+   join.disabled=shared.disabled=create.disabled=load.disabled=solo.disabled=false;
   }
  }
+ shared.onclick=()=>void enterRoom('/join',{});
  get('lan-form').onsubmit=event=>{
   event.preventDefault();
   const room=code.value.trim().toUpperCase();
@@ -263,6 +322,7 @@ async function startGame(){
   }catch(error){status.textContent=error.message}
  };
  get('save-room').onclick=downloadRoomSave;
+ get('room-menu').onclick=backToRoomMenu;
  get('toggle-afk').onclick=()=>sendRoomAction('/presence',{afk:!roomAfk.has(currentTrainer)});
  get('send-challenge').onclick=()=>sendRoomAction('/challenge',{action:'send',target:Number(get('challenge-target').value)});
  for(const action of ['accept','decline'])get(action+'-challenge').onclick=()=>{
@@ -275,7 +335,7 @@ async function startGame(){
  }catch{}
  if(room&&token){
   code.value=room;
-  await enterRoom('/sync',{room,token});
+  if(!new URLSearchParams(location.search).has('rooms'))await enterRoom('/sync',{room,token});
  }
 }
 startGame();

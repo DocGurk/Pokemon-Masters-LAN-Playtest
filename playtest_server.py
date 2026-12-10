@@ -34,6 +34,7 @@ class Room:
     last_active: float = field(default_factory=monotonic)
     saved_states: dict = field(default_factory=dict)
     challenges: dict = field(default_factory=dict)
+    mandatory_stops: bool = False
 
     def connected_players(self, now):
         return [seat for seat in self.players.values()
@@ -169,7 +170,7 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
         self.serve_asset(super().do_HEAD)
 
     def do_POST(self):
-        if self.path not in {"/create-room", "/load-room", "/save-room", "/join", "/sync", "/presence", "/challenge"}:
+        if self.path not in {"/create-room", "/load-room", "/save-room", "/join", "/sync", "/presence", "/challenge", "/room-options"}:
             self.reply(404, {"error": "Unknown endpoint."})
             return
         if self.headers.get("Sec-Fetch-Site") not in {None, "same-origin", "none"}:
@@ -231,7 +232,7 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
                     code = secrets.token_hex(3).upper()
                 server.rooms[code] = Room(seats, saved_states=saved_states)
             else:
-                code = request.get("room")
+                code = request.get("room", server.room_code) if self.path == "/join" else request.get("room")
                 if not isinstance(code, str) or code not in server.rooms:
                     return 404, {"error": "Room code not found or the room expired."}
             room = server.rooms[code]
@@ -254,6 +255,13 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
             room.expire_challenges(now)
             slot = player["slot"]
             challenge = room.challenge_for(slot)
+            if self.path == "/room-options":
+                if slot != 0:
+                    return 403, {"error": "Only Trainer 1 can change room options."}
+                mandatory_stops = request.get("mandatoryStops")
+                if type(mandatory_stops) is not bool:
+                    return 400, {"error": "Choose whether to enable mandatory stops."}
+                room.mandatory_stops = mandatory_stops
             if self.path == "/presence":
                 afk = request.get("afk")
                 if type(afk) is not bool:
@@ -303,6 +311,7 @@ class PlaytestHandler(SimpleHTTPRequestHandler):
                 "token": token,
                 "slot": player["slot"],
                 "seats": room.seats,
+                "mandatoryStops": room.mandatory_stops,
                 "notice": player["notice"],
                 "challenge": {
                     "id": challenge.identifier, "sender": challenge.sender, "recipient": challenge.recipient,

@@ -30,20 +30,38 @@ function trainerLineup(location){
  return trainerCatalog.get(team);
 }
 function trainerPool(kind,color){
- const sheet=kind==='rocket-grunt'?'Evil Team':'VIP Trainers';
+ const sheet=kind==='trainer'?'Generic Trainers':kind==='rocket-grunt'?'Evil Team':'VIP Trainers';
  return [...trainerCatalog].filter(([,lineup])=>{
   const card=lineup[0];
   return card.sheet===sheet&&(!color||card.category===color)&&
    (kind!=='rocket-grunt'||/^Rocket Grunt\b/i.test(card.trainer));
  }).map(([key])=>key);
 }
+function trainerPoolForSpot(node){
+ const pool=trainerPool(node.kind,node.poolColor);
+ const layer=layerOf(node);
+ const configured=Object.hasOwn(layerTrainerPools,layer)?layerTrainerPools[layer]:[];
+ const local=pool.filter(key=>configured.includes(key));
+ return local.length?local:pool;
+}
+const usesTrainerPool=node=>['rocket-grunt','special-trainer'].includes(node.kind)||
+ (node.kind==='trainer'&&node.team===0&&Boolean(node.poolColor));
 function pooledTrainerEncounter(location){
- const assignments=state.trainerAssignments??={};
- const pool=trainerPool(location.kind,location.poolColor);
- const team=location.team??(pool.includes(assignments[state.location])?assignments[state.location]:pool.length?pick(pool):null);
- if(!team)return null;
+ const assignments=state.trainerAssignments;
+ let team=assignments[state.location];
+ if(team===undefined&&location.kind==='trainer'){
+  const legacy='Generic Trainers / Pink / Bugcatcher';
+  const pool=trainerPoolForSpot(location);
+  team=state.cleared.has(state.location)||!pool.length?legacy:pick(pool);
+ }else if(team===undefined)team=location.team;
+ if(team===undefined){
+  const pool=trainerPoolForSpot(location);
+  if(pool.length)team=pick(pool);
+ }
+ const lineup=trainerLineup({team});
+ if(!lineup?.length)return null;
  assignments[state.location]=team;
- return {kind:'trainer',team,label:trainerLineup({team})[0].trainer,key:state.location};
+ return {kind:'trainer',team,label:lineup[0].trainer,key:state.location};
 }
 function loadCompiledCatalog(chips,trainers){
  function registerMove(entry){

@@ -45,6 +45,7 @@ aside [role="tabpanel"]{padding:10px}
 <datalist id="special-trainer-options"><option value="VIP Trainers / Blue / Dawn"></option><option value="VIP Trainers / Blue / Eusine"></option><option value="VIP Trainers / Blue / Kiawe"></option><option value="VIP Trainers / Blue / Serena"></option><option value="VIP Trainers / Blue / Viola"></option><option value="VIP Trainers / Green / Ethan"></option><option value="VIP Trainers / Green / Ilima"></option><option value="VIP Trainers / Green / Lyra"></option><option value="VIP Trainers / Green / Mira"></option><option value="VIP Trainers / Green / Roxanne"></option><option value="VIP Trainers / Pink / Hau"></option><option value="VIP Trainers / Pink / Hop"></option><option value="VIP Trainers / Pink / Joey"></option><option value="VIP Trainers / Pink / Shauna"></option><option value="VIP Trainers / Pink / Trevor"></option><option value="VIP Trainers / Yellow / Buck"></option><option value="VIP Trainers / Yellow / Clemont"></option><option value="VIP Trainers / Yellow / Gladion"></option></datalist>
 <label>Special Event instructions<textarea id="special-event-text" rows="3" maxlength="1000" placeholder="Optional instructions shown when a player stops here"></textarea></label>
 <label class="stop-movement-field"><input id="stop-movement" type="checkbox"> Stop Movement</label>
+<p class="hint">Trainer spots stop movement on the first visit by default.</p>
 <div id="portal-field">
  <label>Search destinations<input id="portal-search" type="search" placeholder="Layer, node name, or ID" autocomplete="off"></label>
  <label>Portal destination<select id="portal-target"></select></label>
@@ -101,7 +102,7 @@ aside [role="tabpanel"]{padding:10px}
 </form>
 </section>
 <section id="tab-layers" role="tabpanel" aria-labelledby="inspector-layers" hidden>
-<h2>Layer settings</h2><button id="assign-layer-image" type="button">Assign JPG / PNG</button><input id="layer-image-file" type="file" accept=".jpg,.jpeg,.png" hidden><p id="layer-image-path" class="hint"></p><label>Layer sizing<select id="layer-sizing"><option value="board">Board dimensions (legacy)</option><option value="image">Snap to image proportions</option></select></label><p class="hint">The game uses this layer’s sizing when you export map-layout.json.</p><p id="image-dimensions" class="hint"></p><button id="delete-layer" class="danger" type="button">Delete layer</button><button id="import-maps" type="button">Import maps folder</button><input id="maps-folder" type="file" webkitdirectory multiple hidden><button id="add-layer" type="button">Add dungeon layer</button>
+<h2>Layer settings</h2><button id="assign-layer-image" type="button">Assign JPG / PNG</button><input id="layer-image-file" type="file" accept=".jpg,.jpeg,.png" hidden><p id="layer-image-path" class="hint"></p><label>Layer sizing<select id="layer-sizing"><option value="board">Board dimensions (legacy)</option><option value="image">Snap to image proportions</option></select></label><p class="hint">The game uses this layer’s sizing when you export map-layout.json.</p><p id="image-dimensions" class="hint"></p><label>Trainer pool<textarea id="layer-trainer-pool" rows="4" placeholder="Generic Trainers / Pink / Bugcatcher"></textarea></label><p class="hint">Enter one compiled lineup key per line. Matching trainer types and colors use this list. Other encounters use their standard pools.</p><button id="delete-layer" class="danger" type="button">Delete layer</button><button id="import-maps" type="button">Import maps folder</button><input id="maps-folder" type="file" webkitdirectory multiple hidden><button id="add-layer" type="button">Add dungeon layer</button>
 </section>
 <h2>Layout checks</h2><p id="checks"></p>
 </aside>
@@ -133,6 +134,8 @@ const past=[],future=[];
 const say=message=>{$('status').textContent=message};
 const inMap=point=>Array.isArray(point)&&point.length===2&&point.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=[width,height][i]);
 const layerOf=node=>node.layer||'Overworld';
+const trainerStopsByDefault=kind=>['trainer','gym','rival','rocket-grunt','special-trainer'].includes(kind);
+const stopsMovement=node=>node.stopMovement??trainerStopsByDefault(node.kind);
 let activeLayer='Overworld';
 const importedImages=new Map();
 const mapFilePattern=/^[^/\\]+\.(?:png|jpe?g|webp|gif|avif|bmp)$/i;
@@ -167,6 +170,8 @@ function validate(value){
  if(value.layerMaps!==undefined&&(!value.layerMaps||typeof value.layerMaps!=='object'||Array.isArray(value.layerMaps)||Object.entries(value.layerMaps).some(([name,file])=>!name.trim()||typeof file!=='string'||!mapFilePattern.test(file))))throw Error('Invalid map images in layout.');
  if(value.imageSizedLayers!==undefined&&(!Array.isArray(value.imageSizedLayers)||value.imageSizedLayers.some(name=>typeof name!=='string'||!name.trim())))throw Error('Invalid image-sized layers in layout.');
  if(value.extraLayers!==undefined&&(!Array.isArray(value.extraLayers)||value.extraLayers.some(name=>typeof name!=='string'||!name.trim())))throw Error('Invalid dungeon layers in layout.');
+ if(value.trainerPools!==undefined&&(!value.trainerPools||typeof value.trainerPools!=='object'||Array.isArray(value.trainerPools)||
+  Object.entries(value.trainerPools).some(([layer,keys])=>!layer.trim()||!Array.isArray(keys)||keys.some(key=>typeof key!=='string'||!key.trim()))))throw Error('Invalid layer trainer pools.');
  for(const [id,node] of Object.entries(value.locations)){
   if(!/^[a-z][a-z0-9-]*$/.test(id)||Object.hasOwn(Object.prototype,id)||!Object.hasOwn(kinds,node?.kind)||!inMap(node.point)||typeof node.label!=='string'||!node.label.trim()||(node.name!==undefined&&typeof node.name!=='string'))throw Error('Invalid node '+id+'.');
   if(node.layer!==undefined&&(typeof node.layer!=='string'||!node.layer.trim()))throw Error('Invalid map layer on '+id+'.');
@@ -304,6 +309,7 @@ function refresh(){
  optionList($('layer'),layers().map(name=>[name,name]),activeLayer);
  const file=layerImage();
  $('layer-sizing').value=layout.imageSizedLayers?.includes(activeLayer)?'image':'board';
+ $('layer-trainer-pool').value=Object.hasOwn(layout.trainerPools??{},activeLayer)?layout.trainerPools[activeLayer].join('\n'):'';
  $('layer-image-path').textContent=file?'assets/maps/'+file:activeLayer==='Overworld'?'assets/maps/map.jpg':'No map image assigned.';
  const source=file?(importedImages.get(file)??mapPath(file)):activeLayer==='Overworld'?mapPath('map.jpg'):'';
  if(art.dataset.source!==source){
@@ -361,7 +367,7 @@ function refresh(){
   refreshPortalTargets(id);
   $('special-team').value=node.kind==='special-trainer'?node.team??'':'';
   $('special-event-text').value=node.eventText??'';
-  $('stop-movement').checked=node.stopMovement===true;
+  $('stop-movement').checked=stopsMovement(node);
   $('kind').disabled=Object.hasOwn(required,id);
   $('delete-node').disabled=Object.hasOwn(required,id);
   encounterFields(node.poolColor??'');
@@ -460,7 +466,7 @@ function draw(){
    ctx.setLineDash([]);
   }
   const fill=poolColors[node.poolColor]??kinds[node.kind];
-  if(node.stopMovement)dot([x,y],selected?13:10,fill,'#ff746d');
+  if(stopsMovement(node))dot([x,y],selected?13:10,fill,'#ff746d');
   dot([x,y],selected?10:7,fill,selected?'#fff':'#172820');
   const marker=node.alpha?'α':nodeMarkers[node.kind];
   if(marker){
@@ -673,7 +679,7 @@ canvas.onpointermove=event=>{
   const id=closestNode(viewPoint(event)),node=layout.locations[id];
   const marker=node&&(node.alpha?'α':nodeMarkers[node.kind]);
   const hint=node?[marker,node.alpha?'Alpha encounter':descriptions[node.kind],node.name,
-   node.stopMovement?'Stops movement':'',node.eventText?'Has Special Event instructions':''].filter(Boolean).join(' · '):'';
+   stopsMovement(node)?(trainerStopsByDefault(node.kind)?'Stops movement on first visit':'Stops movement'):'',node.eventText?'Has Special Event instructions':''].filter(Boolean).join(' · '):'';
   if(canvas.title!==hint)canvas.title=hint;
   return;
  }
@@ -802,6 +808,13 @@ function previewMapFile(file){
  if(importedImages.has(file.name))URL.revokeObjectURL(importedImages.get(file.name));
  importedImages.set(file.name,URL.createObjectURL(file));
 }
+$('layer-trainer-pool').onchange=event=>{
+ const keys=[...new Set(event.target.value.split('\n').map(key=>key.trim()).filter(Boolean))];
+ edit(()=>{
+  if(keys.length)layout.trainerPools={...layout.trainerPools,[activeLayer]:keys};
+  else if(layout.trainerPools)delete layout.trainerPools[activeLayer];
+ });
+};
 $('assign-layer-image').onclick=()=>$('layer-image-file').click();
 $('layer-image-file').onchange=event=>{
  const file=event.target.files[0];
@@ -823,6 +836,7 @@ $('delete-layer').onclick=()=>{
  if(!confirm('Delete layer "'+name+'"? This removes '+ids.size+' nodes and their roads, and clears '+incoming.length+' incoming portal destinations. You can undo this.'))return;
  edit(()=>{
   if(layout.layerMaps)delete layout.layerMaps[name];
+  if(layout.trainerPools)delete layout.trainerPools[name];
   if(layout.imageSizedLayers)layout.imageSizedLayers=layout.imageSizedLayers.filter(layer=>layer!==name);
   if(layout.extraLayers)layout.extraLayers=layout.extraLayers.filter(layer=>layer!==name);
   removeNodes(ids);
@@ -891,7 +905,7 @@ function changeBatchNode(id,field,value){
   else delete node.poolColor;
  }else if(field==='stopMovement'){
   if(value==='true')node.stopMovement=true;
-  else delete node.stopMovement;
+  else node.stopMovement=false;
  }else if(field==='pool'&&node.kind==='wild'){
   node.pool=value.split(',').map(name=>name.trim()).filter(Boolean);
   delete node.poolColor;
@@ -937,6 +951,7 @@ function saveNode(event){
  const defaultLabel=type==='alpha'?'Alpha encounter':descriptions[kind];
  const previousLabel=current.alpha?'Alpha encounter':descriptions[current.kind];
  if(event?.target===$('kind')&&type!==(current.alpha?'alpha':current.kind)){
+  if(kind!==current.kind)$('stop-movement').checked=trainerStopsByDefault(kind);
   if($('label').value.trim()===previousLabel)$('label').value=defaultLabel;
   if(kind==='wild'&&!$('pool').value.trim()&&!$('pool-color').value)$('pool-color').value='Pink';
  }
@@ -965,6 +980,7 @@ function saveNode(event){
  if(kind==='special-trainer'&&$('special-team').value.trim())node.team=$('special-team').value.trim();
  if($('special-event-text').value.trim())node.eventText=$('special-event-text').value.trim();
  if($('stop-movement').checked)node.stopMovement=true;
+ else if(trainerStopsByDefault(kind))node.stopMovement=false;
  const draft={...layout,locations:{...layout.locations,[selection.node]:node}};
  try{
   validate(draft);

@@ -218,7 +218,7 @@ function renderMemberMoves(member){
   '<table class="move-table"><thead><tr><th scope="col">Move</th><th scope="col" data-ui-icon="ev">EV</th><th scope="col" data-ui-icon="roll-range">Roll range</th><th scope="col">Explanation</th></tr></thead><tbody>'+rows+'</tbody></table></details>';
 }
 function bindPartyPortrait(root,index){
- const portrait=root.querySelector('.compiled-chip-image');
+ const portrait=root.querySelector('.compiled-chip-image,.party-portrait-fallback');
  if(!portrait||isTrapped())return;
  const member=state.team[index],current=index===state.active;
  if(current?!state.team.some((candidate,slot)=>slot!==index&&candidate.hp):!member.hp)return;
@@ -237,6 +237,7 @@ function bindPartyPortrait(root,index){
    openPartyPicker();
   };
  }else button.onclick=()=>switchParty(index);
+ return button;
 }
 function openPartyPicker(){
  if(isTrapped())return;
@@ -249,7 +250,7 @@ function openPartyPicker(){
   button.textContent=member.name+' · Lv. '+member.level;
   button.dataset.uiIcon='switch';
   const detail=document.createElement('small');
-  detail.textContent=member.hp+'/'+member.max+' HP · Slot '+(index+1);
+   detail.textContent=(gameView==='overworld'?'':member.hp+'/'+member.max+' HP · ')+'Slot '+(index+1);
   button.append(detail);
   button.onclick=()=>{
    dialog.close();
@@ -268,15 +269,21 @@ function renderParties(){
  for(const [container,manage] of [[get('party'),false],[get('managed-party'),true]]){
   container.innerHTML=ordered.map(({member,index})=>{
    const current=index===state.active;
+   if(!manage){
+    const art=compiledChip(member)||'<span class="party-portrait-fallback">'+escapeChip(member.name)+'</span>';
+    return '<div class="party-entry '+(current?'overworld-active':'overworld-bench')+'" data-member-index="'+index+'">'+art+
+     '<strong>'+escapeChip(member.name)+'</strong><small>'+(current?'Active':'')+
+     (member.hp?'':(current?' · ':'')+'Fainted')+'</small></div>';
+   }
    const disabled=current||!member.hp||isTrapped();
    const switchIcon=!member.hp?'close':current?'confirm':'switch';
    const switchButton='<button class="secondary" type="button" data-ui-icon="'+switchIcon+'" data-party-index="'+index+'"'+(disabled?' disabled':'')+'>'+(current&&member.hp?'Active':member.hp?'Set active':'Fainted')+'</button>';
-   const moves=manage?renderMemberMoves(member):'';
-   return '<div class="party-entry'+(!manage&&!current?' bench':'')+'">'+hp(member,true,null,true,moves)+switchButton+'</div>';
+   return '<div class="party-entry" data-member-index="'+index+'">'+hp(member,true,null,true,renderMemberMoves(member))+switchButton+'</div>';
   }).join('')||'<p class="muted">Pick a starter to fill your first team slot.</p>';
   for(const entry of container.querySelectorAll('.party-entry')){
-   const index=Number(entry.querySelector('[data-party-index]').dataset.partyIndex);
-   bindPartyPortrait(entry,index);
+   const index=Number(entry.dataset.memberIndex);
+   const portrait=bindPartyPortrait(entry,index);
+   if(!manage&&portrait&&index!==state.active)labelShortcut(portrait,'shift+'+(index+1));
    const id=container.id+'-favorite-'+index;
    const favorite=favoriteButton(state.team[index],()=>{
     render();
